@@ -1,0 +1,31 @@
+import connectDB from "@/app/api/lib/mongodb";
+import { SubscriptionService } from "@/app/lib/SubscriptionService";
+import { NextRequest } from "next/server";
+
+
+
+ export async function PATCH(request: NextRequest, { params }: { params: { key: string; userId: string } }) {
+  await connectDB();
+  const {key, userId} = await(params);
+ 
+  if (!userId || !key) {
+    
+    return Response.json(
+      { error: 'User ID and API key are required' },
+      { status: 400 }
+    );
+  }
+
+  try {
+    const subscriptionService = SubscriptionService.getInstance();
+    const apiKey = await subscriptionService.regenerateApiKey(userId, key);
+
+    return Response.json({ apiKey });
+  } catch (error) {
+    console.error('API key regeneration error:', error);
+    return Response.json(
+      { error: 'Failed to regenerate API key' },
+      { status: 500 }
+    );
+  }
+}
