@@ -6,8 +6,12 @@ import { cn } from "../lib/utils"
 import { Button } from "./ui/button"
 import { axiosClient, config } from "../lib/axiosClient";
 import { useAppSelector } from "../store/hooks";
-import { use, useCallback, useEffect, useState } from "react";
+
+import {useCallback, useEffect, useState } from "react";
+import Ticker from "./Ticker";
+import { Tickerc } from "./Tickerc";
  // if you use the classnames util from ShadCN
+ 
  const plans = [
   {
     name: "Free",
@@ -19,7 +23,7 @@ import { use, useCallback, useEffect, useState } from "react";
   },
   {
     name: "Pro",
-    price: 12,
+    price: 400,
     description: "For growing teams and production use.",
     features: ["100,000 requests/month", "Email support", "Access to analytics"],
     buttonText: "Upgrade to Pro",
@@ -38,7 +42,8 @@ import { use, useCallback, useEffect, useState } from "react";
 export default function SubscriptionPlans() {
    const [isAuthenticated, setAuthenticated] = useState(false);
    const { user, loading} = useAppSelector((state) => state.piAuth);
-
+   
+   const tickerc = new Tickerc(process.env.NEXT_PUBLIC_CHAINTICKER_API_KEY ||'');
 
 
     const onIncompletePaymentFound = async (payment: unknown) => {
@@ -108,7 +113,9 @@ export default function SubscriptionPlans() {
   const handlePlanSelect = async (plan: typeof plans[number]) => {
     //console.log("Selected Plan:", plan)
    // authenticate()
-    const paymentData = { amount: plan.price, memo: "Upgrade to " + plan.name, metadata: { plan: plan.name, user: user }};
+    const price = await tickerc.getTicker("GHS", typeof plan.price === "number" ? plan.price : 0)
+    console.log("Price in Pi:", price);
+    const paymentData = { amount: price?.amountToPi, memo: "Upgrade to " + plan.name, metadata: { plan: plan.name, user: user }};
            console.log(paymentData)
            /* axiosPiClient.post('/orders',paymentData,config).then((re)=>{
 
@@ -160,7 +167,9 @@ export default function SubscriptionPlans() {
     
     if (!isAuthenticated) {
       authenticate();
+   
     }
+
 
     return () => {
        setAuthenticated(true);
@@ -187,11 +196,13 @@ export default function SubscriptionPlans() {
           <CardHeader>
             <CardTitle className="text-2xl font-bold text-foreground">{plan.name}</CardTitle>
             <p className="text-3xl mt-2 font-semibold text-foreground">
-              <span>{typeof plan.price === "number" && plan.price > 0 ? `π${plan.price}` : ""}</span>
-
+             
+              <span>{typeof plan.price === "number" && plan.price > 0 ?  <Ticker currency={'GHS'} amount={plan.price} /> : `${plan.name === "Free" ? "0" : ""}`}</span>
+              
               {plan.name !== "Enterprise" && (
                 <span className="text-sm text-muted-foreground"> /mo</span>
               )}
+
             </p>
             <p className="text-muted-foreground mt-2">{plan.description}</p>
           </CardHeader>
