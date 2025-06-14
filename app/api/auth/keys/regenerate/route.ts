@@ -2,10 +2,10 @@ import connectDB from "@/app/api/lib/mongodb";
 import { SubscriptionService } from "@/app/lib/SubscriptionService";
 import { NextRequest } from "next/server";
 
-export async function GET(request: NextRequest, { params }: { params: { key: string; userId: string } }) {  
+export async function GET(request: NextRequest, { params }: { params: Promise<{ key: string; userId: string }> }) {  
 
   await connectDB();    
-  const { userId, key } = await(params);
+  const { userId, key } = (await params);
 
   if (!userId || !key) {
     return Response.json(

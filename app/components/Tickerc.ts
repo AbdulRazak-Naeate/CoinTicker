@@ -24,14 +24,14 @@ export class Tickerc {
       return null;
     }
 
-    const apiUrl = `/api/ticker?currency=${encodeURIComponent(currency)}&amount=${encodeURIComponent(amount)}`;
+    const apiUrl = `/api/ticker?key=${this.apiKey}&currency=${encodeURIComponent(currency)}&amount=${encodeURIComponent(amount)}`;
 
     try {
       const response = await fetch(apiUrl, {
         method: 'GET',
-        headers: {
+      /*   headers: {
           'x-api-key': this.apiKey,
-        },
+        }, */
       });
 
       const data = await response.json();

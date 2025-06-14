@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Copy } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -8,11 +9,7 @@ import { Button } from "./ui/button";
 const codeSnippets = {
   javascript: `import axios from 'axios';
 
-axios.get('${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?currency=GHS&amount=500', {
-  headers: {
-    'x-api-key': 'f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369'
-  }
-}).then(response => {
+axios.get('${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?key=f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369&currency=GHS&amount=500').then(response => {
   console.log(response.data);
 }).catch(error => {
   console.error('Error:', error);
@@ -22,11 +19,7 @@ axios.get('${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?currency=GHS&amount=
 
 const fetchTicker = async () => {
   try {
-    const res = await axios.get('${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?currency=GHS&amount=500', {
-      headers: {
-        'x-api-key': 'f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369'
-      }
-    });
+    const res = await axios.get('${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?key=f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369&currency=GHS&amount=500');
     console.log(res.data);
   } catch (error) {
     console.error('Request failed', error);
@@ -37,23 +30,17 @@ fetchTicker();`,
 
   python: `import requests
 
-url = "${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?currency=GHS&amount=500"
-headers = {
-    "x-api-key": "f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369"
-}
+url = "${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?key=f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369&currency=GHS&amount=500"
 
 response = requests.get(url, headers=headers)
 print(response.json())`,
 
-  curl: `curl -X GET "${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?currency=GHS&amount=500" \
-  -H "x-api-key: f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369"`,
+  curl: `curl -X GET "${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?key=f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369&currency=GHS&amount=500" `,
 
   android: `OkHttpClient client = new OkHttpClient();
 
 Request request = new Request.Builder()
-    .url("${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?currency=GHS&amount=500")
-    .addHeader("x-api-key", "f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369")
-    .build();
+    .url("${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?key=f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369&currency=GHS&amount=500").build();
 
 client.newCall(request).enqueue(new Callback() {
     @Override
@@ -80,8 +67,7 @@ import (
 
 func main() {
   client := &http.Client{}
-  req, _ := http.NewRequest("GET", "${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?currency=GHS&amount=500", nil)
-  req.Header.Add("x-api-key", "f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369")
+  req, _ := http.NewRequest("GET", "${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?key=f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369&currency=GHS&amount=500", nil)
 
   res, _ := client.Do(req)
   body, _ := ioutil.ReadAll(res.Body)
@@ -93,11 +79,9 @@ func main() {
 $curl = curl_init();
 
 curl_setopt_array($curl, array(
-  CURLOPT_URL => "${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?currency=GHS&amount=500",
+  CURLOPT_URL => "${process.env.NEXT_PUBLIC_SERVER_URL}/api/ticker?key=f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369&currency=GHS&amount=500",
   CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_HTTPHEADER => array(
-    "x-api-key: f1756ed01efe1776fecda3f04761f4f2d99cb855d5d7130c7b248d2e8f18a369"
-  )
+ 
 ));
 
 $response = curl_exec($curl);
@@ -109,7 +93,7 @@ echo $response;
 export default function APIGuideTabs() {
   const [copied, setCopied] = useState<string | null>(null);
 
-  const handleCopy = (lang: string) => {
+  const handleCopy = (lang: keyof typeof codeSnippets) => {
     navigator.clipboard.writeText(codeSnippets[lang]);
     setCopied(lang);
     toast.success(`${lang.toUpperCase()} code copied!`);
@@ -140,7 +124,7 @@ export default function APIGuideTabs() {
                 size="icon"
                 variant="ghost"
                 className="absolute top-2 right-2"
-                onClick={() => handleCopy(lang)}
+                onClick={() => handleCopy(lang as keyof typeof codeSnippets)}
               >
                 <Copy className="h-4 w-4" />
               </Button>

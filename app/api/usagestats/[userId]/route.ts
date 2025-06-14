@@ -1,11 +1,12 @@
 import { Usage } from "@/app/models/Usage";
 import { SubscriptionServices } from "../../lib/SubscriptionService";
 import connectDB from "../../lib/mongodb";
+import { NextRequest } from "next/server";
 
-export async function GET(request: Request, { params }: { params: { userId: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ userId: string } >}) {
    await connectDB()
   // For example, fetch data from your DB here    
-  const { userId } = await params;    
+  const  userId  =( await params).userId;    
   if (!userId) {
     return Response.json(
       { error: 'User ID is required' },

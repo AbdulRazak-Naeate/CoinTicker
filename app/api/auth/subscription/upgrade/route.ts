@@ -1,8 +1,6 @@
 import { NextRequest } from 'next/server';
-import { SubscriptionService } from '@/lib/SubscriptionService';
-import { PiPaymentService } from '@/lib/PiPaymentService';
-import { User, SubscriptionPlan } from '@/models/User';
-import connectDB from '@/lib/mongodb';
+import connectDB from '@/app/api/lib/mongodb';
+import { SubscriptionPlan, User } from '@/app/models/User';
 
 export async function POST(request: NextRequest) {
   await connectDB();
@@ -45,13 +43,13 @@ export async function POST(request: NextRequest) {
     }
 
     // Create Pi payment
-    const piPaymentService = PiPaymentService.getInstance();
-    const paymentId = await piPaymentService.createPayment(userId, plan, await piPaymentService.getPlanPrice(plan));
+    /* const piPaymentService = PiPaymentService.getInstance();
+    const paymentId = await piPaymentService.createPayment(userId, plan, await piPaymentService.getPlanPrice(plan)); */
 
     return Response.json({
-      paymentId,
+      /* paymentId,
       plan,
-      priceInPi: await piPaymentService.getPlanPrice(plan)
+      priceInPi: await piPaymentService.getPlanPrice(plan) */
     });
 
   } catch (error) {
@@ -77,25 +75,25 @@ export async function PUT(request: NextRequest) {
     }
 
     // Verify payment
-    const piPaymentService = PiPaymentService.getInstance();
+/*     const piPaymentService = PiPaymentService.getInstance();
     const payment = await piPaymentService.verifyPayment(paymentId);
-
-    if (payment.status !== 'completed') {
+*/ 
+   /*  if (payment.status !== 'completed') {
       return Response.json(
         { error: 'Payment not completed' },
         { status: 400 }
       );
-    }
+    } */
 
     // Update subscription
-    const subscriptionService = SubscriptionService.getInstance();
+    /* const subscriptionService = SubscriptionService.getInstance();
     await subscriptionService.upgradePlan(userId, plan);
 
-    const user = await User.findById(userId);
+    const user = await User.findById(userId); */
     return Response.json({
-      userId: user?._id,
+      /* userId: user?._id,
       plan: user?.subscriptionPlan,
-      updatedAt: user?.updatedAt
+      updatedAt: user?.updatedAt */
     });
 
   } catch (error) {

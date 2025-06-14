@@ -2,7 +2,7 @@ import { SubscriptionServices } from "../lib/SubscriptionService";
 import connectDB from "../lib/mongodb";
 import { NextRequest } from "next/server";
 
-export async function GET(request: NextRequest, { params }: { params: { userId: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ userId: string }> }) {
   // For example, fetch data from your DB here    
   const { userId } = await params;    
   if (!userId) {

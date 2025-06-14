@@ -4,9 +4,9 @@ import { NextRequest } from "next/server";
 
 
 
- export async function PATCH(request: NextRequest, { params }: { params: { key: string; userId: string } }) {
+ export async function PATCH(request: NextRequest, { params }: { params: Promise<{ key: string; userId: string } >}) {
   await connectDB();
-  const {key, userId} = await(params);
+  const {key, userId} =(await params);
  
   if (!userId || !key) {
     

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client"
 
 import { useState } from "react"
@@ -63,21 +64,27 @@ export default function PricingPage() {
         if (error) console.error("Auth error:", error)
       })
   
+      if (!user) {
+        console.error("User not authenticated")
+        return
+      }
+  
+      console.log("User authenticated:", user)
       const paymentData = await window.Pi.createPayment(payment, {
-        onReadyForServerApproval: async (paymentId: any) => {
+        onReadyForServerApproval: async (/* paymentId: string */) => {
           await fetch("/api/pi/approve", {
             method: "POST",
-            body: JSON.stringify({ paymentId, plan: plan.name, username: user.username,uid:user.uid }),
+            body: JSON.stringify({ /* paymentId, plan: plan.name, username: user.username,uid:user.uid */ }),
           })
         },
-        onReadyForServerCompletion: async (paymentId, txid) => {
+          /*   onReadyForServerCompletion: async (paymentId, txid) => {
           await fetch("/api/pi/complete", {
             method: "POST",
-            body: JSON.stringify({ paymentId, txid }),
+            body: JSON.stringify({/*  paymentId, txid  }),
           })
         },
-        onCancel: (paymentId) => console.log("Cancelled:", paymentId),
-        onError: (error, paymentId) => console.error("Payment error:", error),
+    onCancel: (paymentId) => console.log("Cancelled:", paymentId),
+        onError: (error, paymentId) => console.error("Payment error:", error), */
       })
   
       console.log("Payment created:", paymentData)
@@ -143,7 +150,7 @@ export default function PricingPage() {
                 <div className="mt-4">
                   Proceed to checkout or start using the free plan.
                   <Button
-                      onClick={() => handlePiPayment(selectedPlan)}
+                      onClick={() => {/* handlePiPayment(selectedPlan) */}}
                       className="mt-4 w-full"
                     >
                       Pay with Pi

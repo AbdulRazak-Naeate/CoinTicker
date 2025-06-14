@@ -75,6 +75,7 @@ export async function POST(req: NextRequest) {
       );
   
       return NextResponse.json({ status: 200, completedPayment });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       console.error(err?.response?.data || err);
   

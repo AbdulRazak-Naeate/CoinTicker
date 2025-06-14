@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
-import { SubscriptionService } from '@/lib/SubscriptionService';
-import connectDB from '@/lib/mongodb';
-import { User, SubscriptionPlan, IUser } from '@/models/User';
+import { User, SubscriptionPlan, IUser } from '../../../models/User';
+import connectDB from '../../lib/mongodb';
+import { SubscriptionServices } from '../../lib/SubscriptionServices';
 
 export async function GET(request: NextRequest) {
   await connectDB();
@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
     }
     const user = userDoc.toObject() as IUser;
 
-    const subscriptionService = SubscriptionService.getInstance();
+    const subscriptionService = SubscriptionServices.getInstance();
     const [usageStats, remainingCredits] = await Promise.all([
       subscriptionService.getUsageStats(userId),
       subscriptionService.getRemainingCredits(userId)

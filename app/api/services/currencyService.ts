@@ -22,6 +22,7 @@ export class CurrencyService {
     try {
       const res = await fetch(url);
       const json = await res.json();
+      
       const currencies: Currencies = json.currencies;
       return await this.getRates(currencies);
     } catch (error) {

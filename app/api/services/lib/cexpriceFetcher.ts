@@ -1,5 +1,4 @@
-// lib/cexPriceFetcher.ts
-
+/* eslint-disable @typescript-eslint/no-unused-vars */
 export type OkxApiResponse = {
     data: { last: string }[];
   };
@@ -29,7 +28,6 @@ export type OkxApiResponse = {
     }
   }
   
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async function getBitgetPrice(): Promise<string | null> {
     try {
       const res = await fetch('https://api.bitget.com/api/v2/market/ticker?symbol=PI-USDT');
@@ -77,8 +75,9 @@ async function getMexcPrice() {
        return callRandomApi();
     }
     return price;
-  } catch (error :any) {
-    console.log('MEXC API Error:', error.message);
+  } catch (error :unknown) {
+    const message = (error instanceof Error) ? error.message : String(error);
+    console.log('MEXC API Error:', message);
     return callRandomApi();
   }
 }
@@ -94,7 +93,7 @@ async function getPionexPrice() {
       return callRandomApi();
     }
     return price;
-  } catch (error : any) {
+  } catch (error : unknown) {
     const message = (error instanceof Error) ? error.message : String(error);
     console.error(`Pionex API Error: ${message}`);
     return callRandomApi()
@@ -111,8 +110,9 @@ async function getCoingeckoPiPrice() {
     }
     console.log(`CoinGecko PI Price: ${price} USDT`);
     return price;
-  } catch (error: any) {
-    console.error('CoinGecko API Error:', error.message);
+  } catch (error: unknown) {
+    const message = (error instanceof Error) ? error.message : String(error);
+    console.error('CoinGecko API Error:', message);
     return callRandomApi();
   }
 }

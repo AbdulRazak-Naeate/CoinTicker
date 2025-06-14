@@ -1,9 +1,9 @@
 import { Order } from "@/app/models/Order"
-import { NextResponse } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
 import { platformAPIClient } from "../../services/platformApiClient"
 import connectDB from "../../lib/mongodb"
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   connectDB()
   const body = await req.json()
   const { paymentId} = body
@@ -15,9 +15,11 @@ export async function POST(req: Request) {
   const currentPayment = await platformAPIClient.get(`/v2/payments/${paymentId}`);  
     console.log("currentPayment", currentPayment)
     //return NextResponse.json({ currentPayment }, { status: 200 })
-
-     const user =  currentPayment.metadata.user
-     const plan =  currentPayment.metadata.plan
+    // console.log("currentPayment.data", currentPayment.data)
+     const { metadata } = currentPayment.data; // axios wraps server JSON in currentPayment.data
+     const user = metadata.user;
+     const plan = metadata.plan;
+     
      const userId = user.userId
      const username =  user.username
      

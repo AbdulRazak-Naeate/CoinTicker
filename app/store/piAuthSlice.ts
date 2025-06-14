@@ -133,7 +133,7 @@ export const deactivateApiKey = createAsyncThunk<
         userId: response.data.apiKey.userId as string,
       };
     } catch (error: any) {
-      return rejectWithValue(error.message || 'API key regeneration failed');
+      return rejectWithValue(error.message || 'API key deactivation failed');
     }
   }
 );

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 "use client";
 import { Check } from "lucide-react"
@@ -7,7 +8,7 @@ import { Button } from "./ui/button"
 import { axiosClient, config } from "../lib/axiosClient";
 import { useAppSelector } from "../store/hooks";
 
-import {useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Ticker from "./Ticker";
 import { Tickerc } from "./Tickerc";
  // if you use the classnames util from ShadCN
@@ -41,56 +42,27 @@ import { Tickerc } from "./Tickerc";
 
 export default function SubscriptionPlans() {
    const [isAuthenticated, setAuthenticated] = useState(false);
-   const { user, loading} = useAppSelector((state) => state.piAuth);
-   
+   interface PiAuthState {
+     user: any;
+     loading: boolean;
+   }
+   const { user, loading } = useAppSelector((state: { piAuth: PiAuthState }) => state.piAuth);
+  //const [accessToken,setAccessToken] = useState<string>("");
+
    const tickerc = new Tickerc(process.env.NEXT_PUBLIC_CHAINTICKER_API_KEY ||'');
 
 
-    const onIncompletePaymentFound = async (payment: unknown) => {
-      console.log("onIncompletePaymentFound", payment);
-      const response = await axiosClient.post('/api/pi/incomplete', { payment }, config);
-      if (response.status === 200) {
-        const completedorder = response.data.completedorder;
-      }
+  useEffect(() => {
+    if (loading) return;
+    if (user && user.userId) {
+      console.log("User authenticated:", user);
+      setAuthenticated(true);
+    } else {
+      console.log("User not authenticated");
+      setAuthenticated(false);
     }
-   
-    
-    
-    const onReadyForServerApproval = (paymentId: any) => {
-      console.log("onReadyForServerApproval", paymentId);
-      axiosClient.post('/api/pi/approve', {paymentId}, config);
-    };
-  
-    const onReadyForServerCompletion = (paymentId: any, txid: any) => {
-      
-       if(!loading && user){
-        const userid=user.userId
-         console.log("onReadyForServerCompletion", paymentId, txid);
-      axiosClient.post('/api/pi/complete', {paymentId, txid,userid}, config).then((response)=>{
-         
-        console.log(response)
-        if (response.data.status===200){
-
-         /* setMyOrders(response.data.orders);
-           composeAndSendNotification(response.data.orders)
-          sendMerchantOrderNotificationEmail(response.data.orders) */
-          //setMyOrderCount(response.data.orders.length);
-
-           
-       
-        //setOrder(neworder);
-         /* sendOrderConfirmationEmail(userid,neworder)  */
-         //sendOrderConfirmationSMS(response.data.orders)  
-                 
-         
-        }else if(response.data.status === 400){
-         /*  setMessage({body:response.data.message ,severity:'info'})
-          setOpenSnackBar(true) */
-        }
-      })
-      }
-    }
-
+  }, [user, loading]);
+/* 
     const onCancel = (paymentId: any) => {
       console.log("onCancel", paymentId);
       return axiosClient.post('/api/pi/cancelled_payment', {paymentId});
@@ -103,48 +75,15 @@ export default function SubscriptionPlans() {
         console.log(payment);
         // handle the error accordingly
       }
-    }
+    } */
   
   
 
 
 
 
-  const handlePlanSelect = async (plan: typeof plans[number]) => {
-    //console.log("Selected Plan:", plan)
-   // authenticate()
-    const price = await tickerc.getTicker("GHS", typeof plan.price === "number" ? plan.price : 0)
-    console.log("Price in Pi:", price);
-    const paymentData = { amount: price?.amountToPi, memo: "Upgrade to " + plan.name, metadata: { plan: plan.name, user: user }};
-           console.log(paymentData)
-           /* axiosPiClient.post('/orders',paymentData,config).then((re)=>{
 
-           }) */
-      
-      const callbacks = {
-        onReadyForServerApproval,
-        onReadyForServerCompletion,
-        onCancel,
-        onError
-      };
-
-      
-     try{
-      if (window.Pi) {
-         await window.Pi.createPayment(paymentData, callbacks);
-        //console.log(payment);
-      } else {
-        console.log("Pi SDK not loaded");
-      }
-     }catch(err){
-     /*  setMessage({body:` consent required`,severity:'info'})
-       setOpenSnackBar(true)  
-      const scopes = ["payments"];
-      signIn(scopes)*/
-       
-      console.log(err) 
-     }
-  }
+/* 
   const authenticate = useCallback(async () => {
     if (window.Pi) {
       const scopes =["payments","username","wallet_address"];    
@@ -157,30 +96,63 @@ export default function SubscriptionPlans() {
       }
     } else {
       console.log("Pi SDK not loaded");
-    }},[])
+    }},[]) */
 
-   useEffect(() => {
-     
-    if (window.Pi) {
-      window.Pi.init({ version: "2.0",sandbox: process.env.SANDBOX  || true });
+    useEffect(() => {
+    if (typeof window.Pi !== "undefined") {
+      window.Pi.init({ version: "2.0" }, { sandbox: process.env.NODE_ENV !== 'production' });
+      const onIncompletePaymentFound = (payment: any) => {
+        console.warn("Incomplete payment found:", payment);
+      };
+      window.Pi
+        .authenticate(["payments","username","wallet_address"], onIncompletePaymentFound)
+        .then((auth) => {
+          console.log("Authenticated:", auth);
+          //const typedAuth = auth as { accessToken: string };
+         // setAccessToken(typedAuth.accessToken);
+          setAuthenticated(true);
+        })
+        .catch((err) => console.error("Auth error:", err));
     }
-    
-    if (!isAuthenticated) {
-      authenticate();
-   
-    }
+  }, []);
+
+const createPayment = async (plan: typeof plans[number]) => {
+  /*   const paymentData = {
+      amount: 1.23,
+      memo: "Test purchase",
+      metadata: { itemId: 42 },
+    }; */
+      const price = await tickerc.getTicker("GHS", typeof plan.price === "number" ? plan.price : 0)
+    console.log("Price in Pi:", price);
+    const paymentData = { amount: price?.amountToPi, memo: "Upgrade to " + plan.name, metadata: { plan: plan.name, user: user }};
+           
 
 
-    return () => {
-       setAuthenticated(true);
-      // Cleanup if needed
-      const script = document.querySelector('script[src="https://sdk.minepi.com/pi-sdk.js"]');
-      if (script) {
-        document.body.removeChild(script);
-      }
+
+    const callbacks = {
+      onReadyForServerApproval: (paymentId: string) => {
+        console.log("Need server approval for:", paymentId);
+       axiosClient.post('/api/pi/approve', {paymentId}, config);
+      },
+      onReadyForServerCompletion: (paymentId: string, txid: string) => {
+        console.log("Completed:", paymentId, txid);
+        axiosClient.post('/api/pi/complete', {paymentId, txid,userId: user?.userId}, config);
+      },
+      onCancel: (paymentId: string) => console.log("Cancelled:", paymentId),
+      onError: (error: any, payment?: any) => console.error("Payment error:", error, payment),
     };
-  }, [authenticate, isAuthenticated]);
 
+    try {
+      if (window.Pi) {
+        const payment = await window.Pi.createPayment(paymentData, callbacks);
+        console.log("Payment resolved:", payment);
+      } else {
+        console.error("Pi SDK not loaded");
+      }
+    } catch (err) {
+      console.error("createPayment failed:", err);
+    }
+  };
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto p-6">
       {plans.map((plan) => (
@@ -218,9 +190,11 @@ export default function SubscriptionPlans() {
             <Button
               variant={plan.highlighted ? "default" : "outline"}
               className="w-full transition-all duration-200 group-hover:shadow-md"
-              onClick={() => {handlePlanSelect(plan)}}
+              onClick={() => {createPayment(plan)}}
+                  
+
             >
-              {plan.buttonText}
+               {isAuthenticated ? `${plan.buttonText}` : "Authenticating..."}
             </Button>
           </CardContent>
         </Card>

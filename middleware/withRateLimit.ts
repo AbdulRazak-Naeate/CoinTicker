@@ -10,8 +10,11 @@ export function withRateLimit(
 ) {
   return async (req: NextRequest, context: any) => {
     await connectDB();
+        const { searchParams } = new URL(req.url);
 
-    const apiKey = req.headers.get('x-api-key');
+      const apiKey = searchParams.get('key'); // getAoumt of product/service in fiat/stable coin
+
+    //const apiKey = req.headers.get('x-api-key');
     if (!apiKey) {
       return NextResponse.json({ error: 'API key required' }, { status: 401 });
     }

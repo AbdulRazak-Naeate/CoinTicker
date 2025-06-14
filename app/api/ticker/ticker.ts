@@ -19,6 +19,7 @@ export class Ticker {
   
     async getRates(): Promise<Rate[]> {
       const apiKey = process.env.CURRENCY_API_KEY || '';
+      if (!apiKey) return  []
       const service = new CurrencyService(apiKey);
 
        

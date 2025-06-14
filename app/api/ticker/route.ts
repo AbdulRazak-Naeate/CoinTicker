@@ -1,91 +1,39 @@
-import { Rate } from "../types";
-import { Ticker } from "./ticker";
 import { NextRequest, NextResponse } from "next/server";
+import { Ticker } from "./ticker";
 import { withRateLimit } from "@/middleware/withRateLimit";
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export async function handler(request: NextRequest) {
 
-
-   /* const authError = RateLimitMiddleware(request);
-    if (authError) {
-      return authError;
-    } */
-
+export const GET = withRateLimit(async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const currency = searchParams.get('currency'); //get curency symbol
-  const amountParam = searchParams.get('amount'); // getAoumt of product/service in fiat/stable coin
+  const currency = searchParams.get("currency");
+  const amountParam = searchParams.get("amount");
   const productAmount = amountParam ? parseFloat(amountParam) : 0;
-  let fiatValue = 0;
 
-   //console.log(currency)
-    // For example, fetch data from your DB here
-    const ticker = new Ticker('64883','GHS',345)
+  // early input validation
+  if (!currency) return NextResponse.json({ error: "Missing currency" }, { status: 400 });
+  if (productAmount <= 0) return NextResponse.json({ error: "Invalid product amount" }, { status: 400 });
+
+  try {
+    const ticker = new Ticker("64883", "GHS", 345);
     const rates = await ticker.getRates();
-    const piPricefromExchnage = await ticker.getPiPrice() || 0 ;
-    //const  currencysymbol: string;
-    const piPrice = piPricefromExchnage
+    const piPrice = (await ticker.getPiPrice()) || 0;
 
-  /*  const convertCurrentPiValueinProvidedFiat = (ratevalue: number,piPrice:  number)=>{
-    return ((ratevalue)*(piPrice)) //return the value of pi for the fiat currency provided
-   }; //muliply */
+    const rate = rates.find((r) => r.name === currency);
+    if (!rate) return NextResponse.json({ error: "Currency not found" }, { status: 404 });
+    if (rate.value <= 0) return NextResponse.json({ error: "Invalid fiat value" }, { status: 400 });
+    if (piPrice <= 0) return NextResponse.json({ error: "Invalid pi price" }, { status: 400 });
 
-    /* const convertPitoFiat =(pivalue: number,fiat: number)=>{
-      return pivalue*fiat
-    } */
-/* 
-    const convertFiattoPi =(productAmount: number,PiValueinProvidedFiat: number)=>{
-      
-      return productAmount/PiValueinProvidedFiat //return the product amount in pi.
-    }
- */
-  
-   try {
-    
-    const rate :Rate[] = rates.filter((rate) => rate.name === currency);  //get fiat value
-    console.log(rate)
+    const convertedPiValue = await ticker.convertCurrentPiValueinProvidedFiat(rate.value, piPrice);
+    const convertedAmountToPi = await ticker.convertFiattoPi(productAmount, convertedPiValue);
 
-    if(rate && rate.length >= 0){
-     fiatValue = rate[0].value
-   }else {
-    return new NextResponse('Currency not found', { status: 404 });
-
-   }
-  
-
-   
-
-  if(!productAmount || productAmount <= 0){
-    return new NextResponse('Invalid product amount', { status: 400 });
-   }
-   if(!fiatValue || fiatValue <= 0){
-    return new NextResponse('Invalid fiat value', { status: 400 });
-   }
-   if(!piPrice || piPrice <= 0){
-    return new NextResponse('Invalid pi price', { status: 400 });
-   }
-   console.log('fiatValue:', fiatValue);
-   console.log('piPrice:', piPrice);
-   const convertedPiValue =  await ticker.convertCurrentPiValueinProvidedFiat(fiatValue,piPrice).then((value) => {
-    console.log('Converted Pi Value:', value);
-    return value;
-   });
-   //console.log(convertedPiValue)
-   const convertedAmounttoPi = await ticker.convertFiattoPi(productAmount, convertedPiValue)
-
-   return new NextResponse(JSON.stringify({
-    currency:currency,
-    amount:productAmount,
-    amountToPi:convertedAmounttoPi,
-    [`Pi-USD`]:piPrice,
-    [`USD-${currency}`]: fiatValue,
-  }), {
-    status: 200,
-    headers: { 'Content-Type': 'application/json' }
-   });
-   
-   } catch (error) {
-    console.error('Error fetching data:', error);
-    return new NextResponse('Error fetching data', { status: 500 });
-   }
-    }
-export const GET = withRateLimit(handler);
+    return NextResponse.json({
+      currency,
+      amount: productAmount,
+      amountToPi: convertedAmountToPi,
+      ["Pi-USD"]: piPrice,
+      [`USD-${currency}`]: rate.value,
+    });
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ error: "Error fetching data" }, { status: 500 });
+  }
+});

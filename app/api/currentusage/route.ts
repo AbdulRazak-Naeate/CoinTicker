@@ -1,9 +1,9 @@
 import { Usage } from "@/app/models/Usage";
 import { SubscriptionServices } from "../lib/SubscriptionService";
 
-export async function GET(request: Request, { params }: { params: { userId: string } }) {
+export async function GET(request: Request, { params }: { params: Promise<{ userId: string } >}) {
   // For example, fetch data from your DB here    
-  const { userId } = await params;    
+  const { userId } = ( await params);    
   if (!userId) {
     return Response.json(
       { error: 'User ID is required' },

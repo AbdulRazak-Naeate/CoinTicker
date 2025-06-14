@@ -1,4 +1,4 @@
-import { Home, Settings, User,ListOrdered, HelpCircle, LogOut, User2, ChevronUp, Plus, Projector, ChevronDown, Inbox,CalendarClock, Webhook } from "lucide-react";
+import { Home, Settings,ListOrdered, HelpCircle, LogOut, User2, ChevronUp, Plus, Projector, ChevronDown,CalendarClock, Webhook } from "lucide-react";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarSeparator } from "./ui/sidebar";
 import Link from "next/link";
 import Image from "next/image";

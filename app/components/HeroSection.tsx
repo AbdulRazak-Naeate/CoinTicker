@@ -2,6 +2,7 @@
 
 import { Badge, RocketIcon, Sparkles, User2 } from 'lucide-react';
 import { Button } from './ui/button';
+import Link from 'next/link';
 
 interface DashboardHeroProps {
   username: string;
@@ -20,7 +21,7 @@ export default function HeroSection({ username, plan }: DashboardHeroProps) {
             Here&apos;s what&apos;s happening with your API account today.
           </p>
           <div className="mt-4 flex items-center gap-2">
-            <Badge variant="outline" className="text-sm px-3 py-1">
+            <Badge  className="text-sm px-3 py-1">
               <User2 className="w-4 h-4 mr-1" /> {plan.toUpperCase()} Plan
             </Badge>
             {plan === 'free' && (
@@ -34,9 +35,11 @@ export default function HeroSection({ username, plan }: DashboardHeroProps) {
 
         <div className="flex flex-col items-start md:items-end gap-2">
           <p className="text-sm text-muted-foreground">Need a new API key?</p>
-          <Button size="sm" className="bg-primary text-white">
-            <Sparkles className="w-4 h-4 mr-1" />
-            Generate API Key
+          <Button size="sm" className="bg-secondary text-white">
+            <div className="flex items-center gap-1">
+              <Sparkles className="w-4 h-4" />
+              <Link href="/apikey">Generate API Key</Link>
+            </div>
           </Button>
         </div>
       </div>

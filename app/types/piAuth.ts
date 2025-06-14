@@ -11,7 +11,7 @@ export interface AuthResult {
   export interface Payment {
     amount: number;
     memo: string;
-    metadata: any;
+    metadata: object;
     to_address: string;
   }
   

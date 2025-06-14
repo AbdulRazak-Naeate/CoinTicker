@@ -1,10 +1,11 @@
 import { SubscriptionServices } from "@/app/api/lib/SubscriptionServices";
+import { NextRequest } from "next/server";
 
 
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     // For example, fetch data from your DB here    
-    const { id } = await params;    
+    const  id  = (await params).id;    
     if (!id) {
         return Response.json(
             { error: 'User ID is required' },

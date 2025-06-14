@@ -2,9 +2,9 @@ import { Usage } from "@/app/models/Usage";
 import { SubscriptionServices } from "../../lib/SubscriptionService";
 import { NextRequest } from "next/server";
 
-export async function GET(request: NextRequest, { params }: { params: { userId: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ userId: string }> }) {
   // For example, fetch data from your DB here    
-  const { userId } = await params;    
+  const { userId } =  (await params);    
   if (!userId) {
     return Response.json(
       { error: 'User ID is required' },

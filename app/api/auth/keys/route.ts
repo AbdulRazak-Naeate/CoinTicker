@@ -3,9 +3,9 @@ import connectDB from '../../lib/mongodb';
 import { SubscriptionServices } from '../../lib/SubscriptionService';
 
 
-export async function GET(request: Request, { params }: { params: { id: string } }) {
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   // For example, fetch data from your DB here    
-  const { id } = await params;    
+  const { id } =(await params);    
   if (!id) {
       return Response.json(
           { error: 'User ID is required' },
@@ -87,6 +87,7 @@ export async function PUT(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   await connectDB();
   const { userId, key } = await request.json();
+   console.log(`userId ${userId}, key ${key}`);
 
   if (!userId || !key) {
     return Response.json(

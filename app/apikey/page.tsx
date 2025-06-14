@@ -58,7 +58,7 @@ export default function APIKeyPage() {
     if (!apiKey) return
     //setLoading(true)
     try {
-      dispatch(regenerateApiKey({ userId: user?._id ? user?._id.toString() : '', oldKey: apiKey.key }))
+      dispatch(regenerateApiKey({ userId: user?.userId ? user?.userId.toString() : '', oldKey: apiKey.key }))
       
       toast("Success", {
         description: "Regenerate new API key,remember to copy the new key and replace in your app."
@@ -81,7 +81,7 @@ export default function APIKeyPage() {
 
   const handleActivateKey = async () => {
     if (!apiKey) return
-    dispatch(activateApiKey({ userId: '6820f37ce6da957c85cd7b8c', key: apiKey.key }))
+    dispatch(activateApiKey({ userId: user?.userId ? user.userId.toString() : '', key: apiKey.key }))
     
     setApiKey(apiKey)
     
@@ -90,13 +90,16 @@ export default function APIKeyPage() {
   }
   }
   const handleDeactivateKey = async () => {
-    
+      
     try {
       if (!apiKey) return
-        dispatch(deactivateApiKey({ userId: '6820f37ce6da957c85cd7b8c', key: apiKey.key }))
+        console.log('userId', user?.userId ? user.userId.toString() : '')
+        dispatch(deactivateApiKey({ userId: user?.userId ? user.userId.toString() : '', key: apiKey.key }))
       setApiKey(apiKey)
 
-      toast( "API Key deactivated")
+      if(!apiKey.isActive){
+         toast( "API Key deactivated")
+      }
     } catch (err) { 
       toast( "Error",{ description: "Failed to deactivate API key. "+err })
     } finally {
@@ -111,9 +114,10 @@ export default function APIKeyPage() {
   }
    useEffect(() => {
     console.log("API Key:", apikey)
+    console.log("user:",  user?.userId)
     if(!loading && apikey) setApiKey(apikey)
 
-   }, [apikey, loading])
+   }, [apikey, loading, user])
   return (
    <div className="grid lg:grid-cols-2 md:grid-cols-2 gap-4">
         <div className="bg-primary-foreground p-4 rounded-lg">

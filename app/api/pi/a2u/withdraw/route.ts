@@ -1,12 +1,11 @@
-import dbConnect from "@/app/api/lib/dbConnect";
-import { updateBalance } from "@/app/api/lib/updatebalance";
-import Payment from "@/app/api/models/Payment";
+import connectDB from "@/app/api/lib/mongodb";
+import { Payment } from "@/app/models/Payment";
 import { NextResponse,NextRequest } from "next/server";
 import PiNetwork from "pi-backend";
 
 
 export async function POST(req: NextRequest) {
-  await dbConnect();
+  await connectDB();
   const apiKey = process.env.PI_API_KEY
   const walletPrivateSeed = process.env.WALLET_PRIVATE_SEED
     if (!apiKey || !walletPrivateSeed) {
@@ -15,10 +14,10 @@ export async function POST(req: NextRequest) {
      const pi = new PiNetwork(apiKey, walletPrivateSeed);
 
   try {
-    const { uid, amount, ourpay, memo, storeId } = await req.json();
+    const { uid, amount, /* ourpay ,*/ memo, storeId } = await req.json();
     const productid = null;
     const ordernumber = null;
-    const debitAmount = -amount;
+    //const debitAmount = -amount;
 
     const paymentData = {
       amount,
@@ -46,12 +45,12 @@ export async function POST(req: NextRequest) {
           await Payment.updateOne({ uid, payment_id: paymentId }, { $set: { txid } });
 
           const completedPayment = await pi.completePayment(paymentId, txid);
-          const storeBalance = await updateBalance(debitAmount, storeId);
+         // const storeBalance = await updateBalance(debitAmount, storeId);
 
           return NextResponse.json({
             status: 201,
             completedPayment,
-            account: storeBalance,
+            account: 'storeBalance',
           });
         }
       }
@@ -79,17 +78,21 @@ export async function POST(req: NextRequest) {
         );
 
         const completedPayment = await pi.completePayment(paymentId, txid);
-        const storeBalance = await updateBalance(debitAmount, storeId);
+      //  const storeBalance = await updateBalance(debitAmount, storeId);
         const withdrawalHistory = await Payment.findOne({ uid });
 
         return NextResponse.json({
           status: 200,
           completedPayment,
-          account: storeBalance,
+          account: 'storeBalance',
           withdrawalHistory,
         });
-      } catch (error: any) {
-        const errRes = error.response?.data?.error ?? 'unknown_error';
+      } catch (error: unknown) {
+        let errRes = 'unknown_error';
+        if (typeof error === 'object' && error !== null && 'response' in error) {
+          const errObj = error as { response?: { data?: { error?: string } } };
+          errRes = errObj.response?.data?.error ?? 'unknown_error';
+        }
 
         if (errRes === 'too_many_payments') {
           return NextResponse.json({ status: 501, completedPayment: null, error: errRes });
