@@ -1,6 +1,14 @@
+
 import { useEffect, useState } from 'react';
 
-
+declare global {
+  interface Window {
+    Pi?: {
+      init: ({ version }: { version: string }, { sandbox }: { sandbox: boolean }) => void;
+      authenticate: (scopes: string[], onIncompletePaymentFound: (payment: unknown) => void) => Promise<unknown>;
+    };
+  }
+}
 
 export function usePiNetwork() {
   const [sdkLoaded, setSdkLoaded] = useState(false);
@@ -14,10 +22,7 @@ export function usePiNetwork() {
       script.onload = () => {
         if (window.Pi) {
           
-          window.Pi.init(
-            { version: "2.0" },
-            { sandbox: process.env.SANDBOX === "true" }
-          );
+          window.Pi.init({ version: "2.0",sandbox: true });
           setSdkLoaded(true);
         }
       };

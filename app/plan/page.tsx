@@ -1,10 +1,14 @@
 
 import React from 'react'
 import SubscriptionPlans from '../components/SubscriptionPlans'
+import AuthLayout from '../components/AuthLayout';
 
 const page = () => {
+        
   return (
-    <div className='h-full mb-8 px-4 py-20 bg-secondary rounded-md'><SubscriptionPlans/></div>
+      <AuthLayout defaultOpen={true}>
+      <SubscriptionPlans />
+    </AuthLayout>
   )
 }
 

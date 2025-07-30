@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '../../lib/mongodb';
 import { User } from '../../../models/User';
@@ -7,12 +8,22 @@ import { SubscriptionServices } from '../../lib/SubscriptionServices';
 
 
 export async function POST(request: NextRequest) {
-  try {
+  
     
     await connectDB();
-    const body = await request.json();
+   
+     let body: any = {};
+    try {
+      body = await request.json();
+    } catch (error : any) {
+      return new Response(JSON.stringify({ error: error.message || "Invalid or empty JSON body" }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
     const authResult = body.authResult;
-    console.log(authResult)
+    console.log("authResult : "+authResult)
   try {
     /* const { email, password, piWallet } = await request.json();
 
@@ -63,7 +74,7 @@ export async function POST(request: NextRequest) {
           
         }, { status: 200 });
 
-  /*    const response = NextResponse.json({ error: 'User already exists' }, { status: 400, headers: { 'Content-Type': 'application/json' } });   */
+      /*    const response = NextResponse.json({ error: 'User already exists' }, { status: 400, headers: { 'Content-Type': 'application/json' } });   */
      response.cookies.set("auth_token", authResult.accessToken, {
       httpOnly: false,
       secure: true/* process.env.NODE_ENV === "production" */,
@@ -107,12 +118,7 @@ export async function POST(request: NextRequest) {
     });
 
     return response
-  } catch (error) {
-    console.log(error)
-    return new Response(JSON.stringify({ "error": JSON.stringify(error) }), { status: 500, headers: { 'Content-Type': 'application/json' } });
-
-   
-  }
+  
 }
 
 

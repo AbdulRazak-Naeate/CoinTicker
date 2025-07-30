@@ -4,7 +4,15 @@ import { LoginForm } from "../components/login-form";
 import Image from "next/image";
 
 
-export default function LoginPage() {
+interface LoginPageProps {
+  onLogin: () => void;
+  loading: boolean;
+}
+
+export default function LoginPage({ onLogin, loading }: LoginPageProps) {
+  // Define handleLogin function here if needed
+  // const handleLogin = () => { /* handle login logic */ };
+
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
       <div className="flex flex-col gap-4 p-6 md:p-10">
@@ -18,7 +26,7 @@ export default function LoginPage() {
         </div>
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs">
-            <LoginForm />
+            <LoginForm onLogin={onLogin} loading={loading}/>
           </div>
         </div>
       </div>

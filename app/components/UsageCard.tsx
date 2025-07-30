@@ -10,6 +10,7 @@ interface UsageData {
     thisMonth: number;
     total: number;
   };
+  remainingCredits: number;
 }
 
 export default function UsageCard({ userId }: { userId: string }) {
@@ -49,7 +50,7 @@ export default function UsageCard({ userId }: { userId: string }) {
             <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
           </div>
         ) : data ? (
-          <div className="grid grid-cols-3 gap-4 text-center">
+          <div className="grid grid-cols-4 gap-2 text-center">
             <div>
               <div className="text-sm text-muted-foreground">Today</div>
               <div className="text-lg font-medium">{data.usage.today}</div>
@@ -62,6 +63,12 @@ export default function UsageCard({ userId }: { userId: string }) {
               <div className="text-sm text-muted-foreground">Total</div>
               <div className="text-lg font-medium">{data.usage.total}</div>
             </div>
+
+             <div>
+              <div className="text-sm text-muted-foreground">Remaining Credits</div>
+              <div className="text-lg font-medium">{data.remainingCredits}</div>
+            </div>
+            
           </div>
         ) : (
           <div className="text-sm text-red-500">Failed to load usage stats</div>

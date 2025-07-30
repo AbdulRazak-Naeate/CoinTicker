@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// store/piAuthSlice.ts
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { APIKey, AuthResult } from '../types/piAuth';
-import { axiosClient } from '../lib/axiosClient';
+import { axiosClient, axiosPiClient, config } from '../lib/axiosClient';
 import { IUser } from '../models/User';
+
 interface PiAuthState {
   authResult: AuthResult | null;
   user: IUser | null;
@@ -12,80 +12,105 @@ interface PiAuthState {
   error: string | null;
 }
 
-const initialState: PiAuthState = {
+// ...existing imports...
+
+const getInitialState = (): PiAuthState => {
+  if (typeof window !== 'undefined') {
+    const saved = localStorage.getItem('piAuth');
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        return {
+          ...parsed,
+          loading: false,
+          error: null,
+        };
+      } catch {
+        // ignore parse errors
+      }
+    }
+  }
+  return {
+    authResult: null,
+    user: null,
+    apikey: null,
+    loading: false,
+    error: null,
+  };
+};
+
+const initialState: PiAuthState = getInitialState();
+
+/* const initialState: PiAuthState = {
   authResult: null,
   user: null,
   apikey: null,
   loading: false,
   error: null,
+}; */
+
+// Helpers
+const setPending = (state: PiAuthState) => {
+  state.loading = true;
+  state.error = null;
 };
 
+const setRejected = (state: PiAuthState, action: PayloadAction<string | undefined>) => {
+  state.loading = false;
+  state.error = action.payload || 'Something went wrong';
+};
 
-// Async thunk to call the server logout endpoint
+// Logout from server
 export const logoutFromServer = createAsyncThunk<void, void, { rejectValue: string }>(
   'piAuth/logoutFromServer',
   async (_, { rejectWithValue }) => {
     try {
-     const response = await axiosClient.get('/api/auth/signout'); // Assumes you're clearing the cookie here
-      if (typeof window === 'undefined') return undefined; // ✅ SSR guard
-
-    localStorage.removeItem('piAuth');
-     return response.data;
+      await axiosClient.get('/api/auth/signout');
+      if (typeof window !== 'undefined') localStorage.removeItem('piAuth');
     } catch (error: any) {
       return rejectWithValue(error.message || 'Logout failed');
     }
   }
 );
 
-
-// Async thunk to call the server create api key endpoint// Async thunk to call the server create API key endpoint
+// Create API key
 export const createApiKey = createAsyncThunk<
-{ apikey: APIKey; userId: string },  //  expected return
-string,                           //  input argument (userId)
-{ rejectValue: string }           //  error type
+  { apikey: APIKey; userId: string },
+  string,
+  { rejectValue: string }
 >(
-'piAuth/apiKey/create',
-async (userId, { rejectWithValue }) => {
-  try {
-    const response = await axiosClient.post('/api/auth/keys', {
-      userId: userId
-    });
-       console.log(response.data.apiKey.key);
-    return {
-      apikey: response.data.apiKey,
-      userId: response.data.apiKey.userId
-    };
-  } catch (error: any) {
-    return rejectWithValue(error.message || 'API key creation failed');
+  'piAuth/apiKey/create',
+  async (userId, { rejectWithValue }) => {
+    try {
+      const response = await axiosClient.post('/api/auth/keys', { userId });
+      return {
+        apikey: response.data.apiKey,
+        userId: response.data.apiKey.userId,
+      };
+    } catch (error: any) {
+      return rejectWithValue(error.message || 'API key creation failed');
+    }
   }
-}
 );
 
-
+// Regenerate API key
 interface RegenerateApiKeyArgs {
   userId: string;
   oldKey: string;
 }
-interface deactivateApiKeyArgs {
-  userId: string;
-  key: string;
-}
+
 export const regenerateApiKey = createAsyncThunk<
-  { apikey: APIKey; userId: string },       // ✅ return type
-  RegenerateApiKeyArgs,                     // ✅ input argument
-  { rejectValue: string }                   // ✅ error handling
+  { apikey: APIKey; userId: string },
+  RegenerateApiKeyArgs,
+  { rejectValue: string }
 >(
   'piAuth/apiKey/regenerate',
   async ({ userId, oldKey }, { rejectWithValue }) => {
     try {
-      const response = await axiosClient.put(`/api/auth/keys`,{
-        userId: userId,
-        oldKey: oldKey
-      });
-
+      const response = await axiosClient.put('/api/auth/keys', { userId, oldKey });
       return {
-        apikey: response.data.apiKey as APIKey,
-        userId: response.data.apiKey.userId as string,
+        apikey: response.data.apiKey,
+        userId: response.data.apiKey.userId,
       };
     } catch (error: any) {
       return rejectWithValue(error.message || 'API key regeneration failed');
@@ -93,44 +118,24 @@ export const regenerateApiKey = createAsyncThunk<
   }
 );
 
+// Deactivate and Activate API key
+interface DeactivateApiKeyArgs {
+  userId: string;
+  key: string;
+}
 
-export const activateApiKey = createAsyncThunk<
-  { apikey: APIKey; userId: string },       // ✅ return type
-  deactivateApiKeyArgs,                     // ✅ input argument
-  { rejectValue: string }                   // ✅ error handling
->(
-  'piAuth/apiKey/activate',
-  async ({ userId, key }, { rejectWithValue }) => {
-    try {
-      const response = await axiosClient.patch(`/api/auth/keys/activate`,{
-        userId: userId,
-        key: key
-      });
-
-      return {
-        apikey: response.data.apiKey as APIKey,
-        userId: response.data.apiKey.userId as string,
-      };
-    } catch (error: any) {
-      return rejectWithValue(error.message || 'API key regeneration failed');
-    }
-  }
-);
 export const deactivateApiKey = createAsyncThunk<
-  { apikey: APIKey; userId: string },       // ✅ return type
-  deactivateApiKeyArgs,                     // ✅ input argument
-  { rejectValue: string }                   // ✅ error handling
+  { apikey: APIKey; userId: string },
+  DeactivateApiKeyArgs,
+  { rejectValue: string }
 >(
   'piAuth/apiKey/deactivate',
   async ({ userId, key }, { rejectWithValue }) => {
     try {
-      const response = await axiosClient.patch(`/api/auth/keys`,{
-        userId: userId,
-        key: key
-      });
+      const response = await axiosClient.patch('/api/auth/keys', { userId, key });
       return {
-        apikey: response.data.apiKey as APIKey,
-        userId: response.data.apiKey.userId as string,
+        apikey: response.data.apiKey,
+        userId: response.data.apiKey.userId,
       };
     } catch (error: any) {
       return rejectWithValue(error.message || 'API key deactivation failed');
@@ -138,37 +143,105 @@ export const deactivateApiKey = createAsyncThunk<
   }
 );
 
+export const activateApiKey = createAsyncThunk<
+  { apikey: APIKey; userId: string },
+  DeactivateApiKeyArgs,
+  { rejectValue: string }
+>(
+  'piAuth/apiKey/activate',
+  async ({ userId, key }, { rejectWithValue }) => {
+    try {
+      const response = await axiosClient.patch('/api/auth/keys/activate', { userId, key });
+      return {
+        apikey: response.data.apiKey,
+        userId: response.data.apiKey.userId,
+      };
+    } catch (error: any) {
+      return rejectWithValue(error.message || 'API key activation failed');
+    }
+  }
+);
+
+// ...existing code...
+
 export const authenticateWithPi = createAsyncThunk<
-  { authResult: AuthResult; user: IUser, apikey: APIKey | null }, // expected return type
+  { authResult: AuthResult; user: IUser; apikey: APIKey | null },
   void,
   { rejectValue: string }
 >('piAuth/authenticate', async (_, { rejectWithValue }) => {
+ 
   try {
-    if (!window.Pi) throw new Error('Pi Network SDK not loaded');
+    if (typeof window === 'undefined') {
+      return rejectWithValue('Window is undefined, cannot access Pi SDK');
+    }
+      
+    console.log("window.Pi: ", window.Pi);
+    if (!window.Pi) {
+      throw new Error('Pi Network SDK not loaded');
+    }
+
+    const onIncompletePaymentFound = async (payment: any) => {
+      try {
+        console.log('onIncompletePaymentFound', payment);
+        const response = await axiosPiClient.post('/api/pi/incomplete', { payment }, config);
+        if (response.status === 200) {
+          console.log('Completed order:', response.data.completedorder);
+        }
+      } catch (err) {
+        console.error('Incomplete payment handler error', err);
+      }
+    };
 
     const authResult = await window.Pi.authenticate(
       ['payments', 'username', 'wallet_address'],
-      async function (payment: any) {
-        console.log('Incomplete payment:', payment);
-      }
-    );
-   
+      onIncompletePaymentFound
+    ) as AuthResult;
+          console.log("Auth Result: ", authResult);
+    // Register or login the user
     const response = await axiosClient.post('/api/auth/register', { authResult });
-     console.log(response.data);
-    if (response.data.uid){
-      const apiKey =  await axiosClient.get(`/api/auth/keys/byuserId/${response.data.userId}`);
-      console.log(apiKey.data.apiKey);
+    console.log("Register response:", response.data);
+    // Handle backend errors
+    if (response.data?.error) {
+      throw new Error(response.data.error);
+    }
 
-          return { authResult: authResult as AuthResult, user: response.data as IUser, apikey: apiKey.data.apiKey as APIKey };
+    // Normalize user object
+    const user: IUser = {
+      ...response.data,
+      userId: response.data.userId || response.data._id || response.data.uid,
+      uid: response.data.uid || response.data.userId || response.data._id,
+      username: response.data.username,
+      email: response.data.email,
+      scopes: response.data.scopes,
+      subscriptionPlan: response.data.subscriptionPlan,
+    };
 
-  }else{
-        return { authResult: authResult as AuthResult, user: response.data as IUser, apikey: null };
+    if (!user || !user.userId) {
+      throw new Error('User registration failed: missing userId');
+    }
 
-  }
+    // Fetch API key if userId is present and valid
+    let apikey: APIKey | null = null;
+    if (user.userId) {
+      try {
+        const keyRes = await axiosClient.get(`/api/auth/keys/byuserId/${user.userId}`);
+        apikey = keyRes.data?.apiKey || null;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      } catch (err: any) {
+        // Optionally log or handle API key fetch error, but don't block login
+        apikey = null;
+      }
+    }
 
+    const result = { authResult, user, apikey };
 
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('piAuth', JSON.stringify(result));
+    }
+
+    return result;
   } catch (error: any) {
-    return rejectWithValue(error.message || 'Authentication failed');
+    return rejectWithValue(error?.message || 'Authentication failed');
   }
 });
 
@@ -180,74 +253,59 @@ const piAuthSlice = createSlice({
     logout: (state) => {
       state.authResult = null;
       state.user = null;
+      state.apikey = null;
+      state.loading = false;
+      state.error = null;
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('piAuth');
+      }
     },
   },
   extraReducers: (builder) => {
     builder
-      .addCase(authenticateWithPi.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      }).addCase(authenticateWithPi.fulfilled, (state, action: PayloadAction<{ authResult: AuthResult; user: IUser; apikey: APIKey | null}>) => {
+      .addCase(authenticateWithPi.pending, setPending)
+      .addCase(authenticateWithPi.fulfilled, (state, action) => {
         state.loading = false;
         state.authResult = action.payload.authResult;
         state.user = action.payload.user;
         state.apikey = action.payload.apikey;
-      })
-      .addCase(authenticateWithPi.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload || 'Unknown error';
-      }).addCase(logoutFromServer.fulfilled, (state) => {
+      }).addCase(authenticateWithPi.rejected, setRejected)
+      .addCase(logoutFromServer.fulfilled, (state) => {
         state.authResult = null;
         state.user = null;
         state.apikey = null;
         state.loading = false;
         state.error = null;
+        if (typeof window !== 'undefined') localStorage.removeItem('piAuth');
+
+        state.error = null;
+      }).addCase(createApiKey.pending, setPending)
+      .addCase(createApiKey.fulfilled, (state, action) => {
+        state.loading = false;
+        state.apikey = action.payload.apikey;
       })
-      .addCase(logoutFromServer.rejected, (state, action) => {
-        state.error = action.payload || 'Logout failed';
-      }).addCase(createApiKey.fulfilled, (state, action) => {
-        console.log(action.payload);
+      .addCase(createApiKey.rejected, setRejected)
+
+      .addCase(regenerateApiKey.pending, setPending)
+      .addCase(regenerateApiKey.fulfilled, (state, action) => {
         state.loading = false;
         state.apikey = action.payload.apikey;
-      }).addCase(createApiKey.rejected, (state, action) => {
-         state.loading = false;
-         state.error = action.payload || 'Api key creation error';
-      }).addCase(createApiKey.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      }).addCase(regenerateApiKey.fulfilled, (state, action) => {
-        console.log(action.payload);
+      })
+      .addCase(regenerateApiKey.rejected, setRejected)
+
+      .addCase(deactivateApiKey.pending, setPending)
+      .addCase(deactivateApiKey.fulfilled, (state, action) => {
         state.loading = false;
         state.apikey = action.payload.apikey;
-      }).addCase(regenerateApiKey.rejected, (state, action) => {
-         state.loading = false;
-         state.error = action.payload || 'Api key creation error';
-      }).addCase(regenerateApiKey.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      }).addCase(deactivateApiKey.fulfilled, (state, action) => { 
+      })
+      .addCase(deactivateApiKey.rejected, setRejected)
+
+      .addCase(activateApiKey.pending, setPending)
+      .addCase(activateApiKey.fulfilled, (state, action) => {
         state.loading = false;
         state.apikey = action.payload.apikey;
-      }
-      ).addCase(deactivateApiKey.rejected, (state, action) => {
-         state.loading = false;
-         state.error = action.payload || 'Api key creation error';
-      }
-      ).addCase(deactivateApiKey.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      }).addCase(activateApiKey.fulfilled, (state, action) => {
-        state.loading = false;
-        state.apikey = action.payload.apikey;
-      }).addCase(activateApiKey.rejected, (state, action) => {
-         state.loading = false;
-         state.error = action.payload || 'Api key creation error';
-      }).addCase(activateApiKey.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      }
-    )
-    
+      })
+      .addCase(activateApiKey.rejected, setRejected);
   },
 });
 

@@ -1,18 +1,17 @@
-import { Home, Settings,ListOrdered, HelpCircle, LogOut, User2, ChevronUp, Plus, Projector, ChevronDown,CalendarClock, Webhook } from "lucide-react";
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarSeparator } from "./ui/sidebar";
+import { Home, HelpCircle, User2, ChevronUp,CalendarClock, Webhook } from "lucide-react";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarSeparator } from "./ui/sidebar";
 import Link from "next/link";
 import Image from "next/image";
 import { DropdownMenu, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { DropdownMenuContent, DropdownMenuItem } from "@radix-ui/react-dropdown-menu";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
     const items = [
-        { name: "Dashboard",url: "/", icon: Home },
+        { name: "Dashboard",url: "/dashboard", icon: Home },
          {name :"Plan Upgrade", url: "/plan", icon: CalendarClock},
          {name :"Api", url: "/apikey", icon: Webhook },
-        { name: "Settings",url: "/settings", icon: Settings },
-        { name: "Reports", url: "/reports", icon: ListOrdered },
+       /*  { name: "Settings",url: "/settings", icon: Settings }, */
+        /* { name: "Reports", url: "/reports", icon: ListOrdered }, */
         { name: "Help", url: "/help", icon: HelpCircle},
-        { name: "Logout",url: "/logout", icon: LogOut },
+       /*  { name: "Logout",url: "/logout", icon: LogOut }, */
     ];
 const AppSidebar = () => {
 
@@ -22,7 +21,7 @@ const AppSidebar = () => {
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton asChild>
-                        <Link href="/">
+                        <Link href="/dashboard">
                            <Image src="/globe.svg" alt="Logo" width={10} height={10} className="w-10 h-10 rounded-full" />
                            Naeate Dev
                         </Link>
@@ -56,7 +55,7 @@ const AppSidebar = () => {
                 </SidebarGroupContent>
               </SidebarGroup>
 
-              <SidebarGroup>
+             {/*  <SidebarGroup>
                 <SidebarGroupLabel >Projects
                 </SidebarGroupLabel> 
                 <SidebarGroupAction>
@@ -84,7 +83,7 @@ const AppSidebar = () => {
                     </SidebarGroupContent>
                 </SidebarGroup>
               {/* COLLAPSIBLE */}
-              <Collapsible defaultOpen className="group/collapsible" >
+                {/* <Collapsible defaultOpen className="group/collapsible" >
                  
                 <SidebarGroup>
                 <SidebarGroupLabel asChild> 
@@ -118,12 +117,12 @@ const AppSidebar = () => {
                 </CollapsibleContent>
                 </SidebarGroup>
             </Collapsible>
-
+          */}
              {/* NESTED */}
-              <SidebarGroup>
+             
+                {/* <SidebarGroup>
                 <SidebarGroupLabel >Nested Items 
                 </SidebarGroupLabel> 
-               
                 <SidebarGroupContent>
                         <SidebarMenu>
                             <SidebarMenuItem>
@@ -169,10 +168,10 @@ const AppSidebar = () => {
                             </SidebarMenuItem>
                         </SidebarMenu>
                     </SidebarGroupContent>
-                </SidebarGroup>
+                </SidebarGroup>*/}
 
 
-            </SidebarContent>
+            </SidebarContent> 
 
             <SidebarFooter>
                <SidebarMenu>

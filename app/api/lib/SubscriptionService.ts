@@ -18,8 +18,8 @@ export class SubscriptionServices {
 
   getPlanLimit(plan: SubscriptionPlan): number {
     const limits: Record<SubscriptionPlan, number> = {
-      free: 100,
-      pro: 5000,
+      free: 500,
+      pro: 20000,
       enterprise: Infinity
     };
     return limits[plan];
@@ -28,7 +28,13 @@ export class SubscriptionServices {
   async upgradePlan(userId: string, newPlan: SubscriptionPlan): Promise<void> {
     await User.findByIdAndUpdate(userId, { subscriptionPlan: newPlan });
   }
-
+  
+  async resetFreePlan(userId: string): Promise<void> {
+    const user = await User.findById(userId).lean() as IUser | null;
+    if (!user || user.subscriptionPlan !== 'free') return;
+    await Usage.deleteMany({ userId: new mongoose.Types.ObjectId(userId) });
+    await User.findByIdAndUpdate(userId, { dailyRequestCount: 0 });
+  }
   async getCurrentUsage(userId: string, timeWindow: Date = new Date(Date.now() - 24 * 60 * 60 * 1000)): Promise<number> {
     const usage = await Usage.countDocuments({
       userId: new mongoose.Types.ObjectId(userId),
@@ -106,6 +112,16 @@ export class SubscriptionServices {
     return Array.from(bytes)
       .map(b => b.toString(16).padStart(2, '0'))
       .join('');
+  }
+
+  async resetFreePlanMonthly() {
+    const today = new Date();
+    const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    const users = await User.find({ subscriptionPlan: 'free' }).lean();
+    for (const user of users) {
+      await this.resetFreePlan(user.uid.toString());
+    }
+    setTimeout(() => this.resetFreePlanMonthly(), firstDayOfMonth.getTime() - Date.now());
   }
 
   async getUsageStats(userId: string): Promise<{

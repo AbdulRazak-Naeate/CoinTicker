@@ -23,9 +23,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         { status: 404 }
       );
     }
+    const remainingCredits = await subscribeService.getRemainingCredits(userId);
     console.log('Usage  found:', Usage.length);
 
-    return Response.json({ usage });
+    return Response.json({ usage ,remainingCredits});
   } catch (error) {
     console.error('API key retrieval error:', error);
     return Response.json(

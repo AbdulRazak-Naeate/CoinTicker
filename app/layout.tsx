@@ -51,7 +51,7 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <AuthLayout defaultOpen={defaultOpen}>{children}</AuthLayout>
+          {children}
           <Toaster />
 
         </ThemeProvider>
