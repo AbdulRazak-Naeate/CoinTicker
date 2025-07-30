@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 import { Terminal, ShieldCheck, Zap, BarChart3, FileText } from "lucide-react";
 import { Button } from "../components/ui/button";
