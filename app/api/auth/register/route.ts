@@ -72,17 +72,17 @@ export async function POST(request: NextRequest) {
           apiKey:userExists.apiKey,
           subscriptionPlan: userExists.subscriptionPlan,
           
-        }, { status: 200 });
+          }, { status: 200 });
 
-      /*    const response = NextResponse.json({ error: 'User already exists' }, { status: 400, headers: { 'Content-Type': 'application/json' } });   */
-     response.cookies.set("auth_token", authResult.accessToken, {
-      httpOnly: false,
-      secure: true/* process.env.NODE_ENV === "production" */,
-      path: "/",
-      maxAge: 60 * 60 * 24,
-      sameSite: "none",
-        });
-        return response;
+            /*    const response = NextResponse.json({ error: 'User already exists' }, { status: 400, headers: { 'Content-Type': 'application/json' } });   */
+            response.cookies.set("auth_token", authResult.accessToken, {
+            httpOnly: false,
+            secure: true/* process.env.NODE_ENV === "production" */,
+            path: "/",
+            maxAge: 60 * 60 * 24,
+            sameSite: "none",
+              });
+              return response;
       }
       const user = await createUser(authResult)
       
@@ -128,7 +128,7 @@ const createUser = async(auth: { user: { credentials: unknown; username: string;
   const scopes = cred.scopes;
   const uid = auth.user.uid;
   const username = auth.user.username;
-  const email = 'abdulrazakneate@gmail.com  ';
+  const email = 'null';
    
     const user = await User.create({
           uid,

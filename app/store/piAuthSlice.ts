@@ -162,6 +162,28 @@ export const activateApiKey = createAsyncThunk<
   }
 );
 
+interface UpdateUserData {
+  userId: string;
+  [key: string]: any;
+}
+
+export const updateUser = createAsyncThunk<
+  { user: IUser },
+  { data: UpdateUserData },
+  { rejectValue: string }
+>(
+  'piAuth/user/update',
+  async ({ data }, { rejectWithValue }) => {
+    try {
+      console.log("data", data);
+      const response = await axiosClient.put(`/api/user`, data);
+      return { user: response.data };
+    } catch (error: any) {
+      return rejectWithValue(error.message || 'User update failed');
+    }
+  }
+);
+
 // ...existing code...
 
 export const authenticateWithPi = createAsyncThunk<
@@ -270,6 +292,11 @@ const piAuthSlice = createSlice({
         state.user = action.payload.user;
         state.apikey = action.payload.apikey;
       }).addCase(authenticateWithPi.rejected, setRejected)
+      .addCase(updateUser.pending, setPending)
+      .addCase(updateUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.user = action.payload.user;
+      }).addCase(updateUser.rejected, setRejected)
       .addCase(logoutFromServer.fulfilled, (state) => {
         state.authResult = null;
         state.user = null;

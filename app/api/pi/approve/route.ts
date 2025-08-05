@@ -14,9 +14,14 @@ export async function POST(req: NextRequest) {
   
   const currentPayment = await platformAPIClient.get(`/v2/payments/${paymentId}`);  
     console.log("currentPayment", currentPayment)
+    if (!currentPayment.data || !currentPayment.data.metadata) {
+  return NextResponse.json({ error: "Missing metadata in payment response" }, { status: 400 });
+}
+
     //return NextResponse.json({ currentPayment }, { status: 200 })
     // console.log("currentPayment.data", currentPayment.data)
      const { metadata } = currentPayment.data; // axios wraps server JSON in currentPayment.data
+     console.log("metadata", metadata)
      const user = metadata.user;
      const plan = metadata.plan;
      

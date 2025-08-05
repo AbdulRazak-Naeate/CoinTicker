@@ -10,7 +10,8 @@ import { useAppSelector } from "../store/hooks";
 
 import { useEffect, useState } from "react";
 import Ticker from "./Ticker";
-import { Tickerc } from "./Tickerc";
+import { Tickerts } from "./Tickerts";
+import { useRouter } from "next/navigation";
  // if you use the classnames util from ShadCN
  
  const plans = [
@@ -18,15 +19,15 @@ import { Tickerc } from "./Tickerc";
     name: "Free",
     price: 0,
     description: "For developers exploring our API.",
-    features: ["100 requests/day", "Basic support", "Community access"],
+    features: ["500 requests/month", "Basic support", "Community access"],
     buttonText: "Get Started",
     highlighted: false,
   },
   {
     name: "Pro",
-    price: 400,
+    price: 120, /*  in GHS */
     description: "For growing teams and production use.",
-    features: ["100,000 requests/month", "Email support", "Access to analytics"],
+    features: ["20,000 requests/month", "Email support", "Access to analytics"],
     buttonText: "Upgrade to Pro",
     highlighted: true,
   },
@@ -42,6 +43,9 @@ import { Tickerc } from "./Tickerc";
 
 export default function SubscriptionPlans() {
    const [isAuthenticated, setAuthenticated] = useState(false);
+   
+
+   const router = useRouter();
    interface PiAuthState {
      user: any;
      loading: boolean;
@@ -49,7 +53,7 @@ export default function SubscriptionPlans() {
    const { user, loading } = useAppSelector((state: { piAuth: PiAuthState }) => state.piAuth);
   //const [accessToken,setAccessToken] = useState<string>("");
 
-   const tickerc = new Tickerc(process.env.NEXT_PUBLIC_CHAINTICKER_API_KEY ||'');
+   const tickerts = new Tickerts(process.env.NEXT_PUBLIC_CHAINTICKER_API_KEY ||'');
 
 
   useEffect(() => {
@@ -122,9 +126,17 @@ const createPayment = async (plan: typeof plans[number]) => {
       memo: "Test purchase",
       metadata: { itemId: 42 },
     }; */
-      const price = await tickerc.getTicker("GHS", typeof plan.price === "number" ? plan.price : 0)
+
+     if (!user || !user.userId) {
+       router.push('/login');
+      console.error("User not authenticated");
+      return;
+    }
+      const price = await tickerts.getTicker("GHS",  plan.price)
     console.log("Price in Pi:", price);
-    const paymentData = { amount: price?.amountToPi, memo: "Upgrade to " + plan.name, metadata: { plan: plan.name, user: user }};
+    const paymentData = {
+       amount: price?.amountToPi, memo: "Upgrade to " + plan.name, metadata: { plan: plan.name, user: user }
+    };
            
 
 
@@ -191,10 +203,8 @@ const createPayment = async (plan: typeof plans[number]) => {
               variant={plan.highlighted ? "default" : "outline"}
               className="w-full transition-all duration-200 group-hover:shadow-md"
               onClick={() => {createPayment(plan)}}
-                  
-
-            >
-               {isAuthenticated ? `${plan.buttonText}` : "Authenticating..."}
+              >
+               {isAuthenticated ? `${plan.buttonText}` : <>{user ? "Get Started" : "Authenticating ..." }</>}
             </Button>
           </CardContent>
         </Card>

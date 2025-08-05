@@ -14,11 +14,10 @@ import { axiosClient, axiosPiClient, config } from "../lib/axiosClient";
  */
 interface LoginFormProps {
   onLogin: () => void;
-  loading: boolean;
 }
 
-export function LoginForm() {
-   
+export function LoginForm({ onLogin }: LoginFormProps) {
+
   const { sdkLoaded } = usePiNetwork();
   const { user, loading, error } = useAppSelector((state) => state.piAuth);
   const [ready, setReady] = useState(false);
@@ -53,10 +52,10 @@ const handleLogin = async() => {
           <form>
             <div className="grid gap-6">
               <div className="flex flex-col gap-4">
-              
-                <Button variant="outline" className="w-full" onClick={()=> handleLogin()  } disabled={ loading || !sdkLoaded}>
+ 
+                <Button type="button" variant="outline" className="w-full" onClick={()=> handleLogin()  } disabled={ loading || !sdkLoaded}>
                 <Pi strokeWidth={3} />
-{sdkLoaded ? 'Login with Pi Network' : 'Loading Pi SDK...'}     
+                 {sdkLoaded ? 'Login with Pi Network' : 'Loading Pi SDK...'}     
                 </Button>
                 {error && <p className="text-red-500">{error}</p>}
                 {user && <p className="text-green-600">Welcome, {user.username}</p>}

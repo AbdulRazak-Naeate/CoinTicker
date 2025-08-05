@@ -1,0 +1,765 @@
+{
+  "response": [
+    {
+      "name": "AED",
+      "value": 3.67302038,
+      "country": "United Arab Emirates Dirham"
+    },
+    {
+      "name": "AFN",
+      "value": 68.76261,
+      "country": "Afghan Afghani"
+    },
+    {
+      "name": "ALL",
+      "value": 84.17615,
+      "country": "Albanian Lek"
+    },
+    {
+      "name": "AMD",
+      "value": 384.0122,
+      "country": "Armenian Dram"
+    },
+    {
+      "name": "ANG",
+      "value": 1.78902046,
+      "country": "Netherlands Antillean Guilder"
+    },
+    {
+      "name": "AOA",
+      "value": 917,
+      "country": "Angolan Kwanza"
+    },
+    {
+      "name": "ARS",
+      "value": 1357.506,
+      "country": "Argentine Peso"
+    },
+    {
+      "name": "AUD",
+      "value": 1.54801158,
+      "country": "Australian Dollar"
+    },
+    {
+      "name": "AWG",
+      "value": 1.80244451,
+      "country": "Aruban Florin"
+    },
+    {
+      "name": "AZN",
+      "value": 1.7,
+      "country": "Azerbaijani Manat"
+    },
+    {
+      "name": "BAM",
+      "value": 1.68999,
+      "country": "Bosnia-Herzegovina Convertible Mark"
+    },
+    {
+      "name": "BBD",
+      "value": 2.019208,
+      "country": "Barbadian Dollar"
+    },
+    {
+      "name": "BCH",
+      "value": 0.00178046318,
+      "country": "Bitcoin Cash"
+    },
+    {
+      "name": "BDT",
+      "value": 121.894806,
+      "country": "Bangladeshi Taka"
+    },
+    {
+      "name": "BGN",
+      "value": 1.69016217,
+      "country": "Bulgarian Lev"
+    },
+    {
+      "name": "BHD",
+      "value": 0.376946978,
+      "country": "Bahraini Dinar"
+    },
+    {
+      "name": "BIF",
+      "value": 2981.36083,
+      "country": "Burundian Franc"
+    },
+    {
+      "name": "BMD",
+      "value": 1,
+      "country": "Bermudan Dollar"
+    },
+    {
+      "name": "BND",
+      "value": 1.287636,
+      "country": "Brunei Dollar"
+    },
+    {
+      "name": "BOB",
+      "value": 6.92144027,
+      "country": "Bolivian Boliviano"
+    },
+    {
+      "name": "BRL",
+      "value": 5.49690057,
+      "country": "Brazilian Real"
+    },
+    {
+      "name": "BSD",
+      "value": 1.000056,
+      "country": "Bahamian Dollar"
+    },
+    {
+      "name": "BTC",
+      "value": 0.00000875197685,
+      "country": "Bitcoin"
+    },
+    {
+      "name": "BTG",
+      "value": 1.666821468,
+      "country": "Bitcoin Gold"
+    },
+    {
+      "name": "BWP",
+      "value": 14.2922152,
+      "country": "Botswanan Pula"
+    },
+    {
+      "name": "BZD",
+      "value": 2.00782369,
+      "country": "Belize Dollar"
+    },
+    {
+      "name": "CAD",
+      "value": 1.37853076,
+      "country": "Canadian Dollar"
+    },
+    {
+      "name": "CDF",
+      "value": 2912.03641,
+      "country": "Congolese Franc"
+    },
+    {
+      "name": "CHF",
+      "value": 0.809665,
+      "country": "Swiss Franc"
+    },
+    {
+      "name": "CLP",
+      "value": 966.183575,
+      "country": "Chilean Peso"
+    },
+    {
+      "name": "CNH",
+      "value": 7.18845247,
+      "country": "Chinese Yuan (offshore)"
+    },
+    {
+      "name": "CNY",
+      "value": 7.17875,
+      "country": "Chinese Yuan"
+    },
+    {
+      "name": "COP",
+      "value": 4098.25,
+      "country": "Colombian Peso"
+    },
+    {
+      "name": "CRC",
+      "value": 505.3075,
+      "country": "Costa Rican Colón"
+    },
+    {
+      "name": "CUC",
+      "value": 1,
+      "country": "Cuban Convertible Peso"
+    },
+    {
+      "name": "CUP",
+      "value": 24.00145,
+      "country": "Cuban Peso"
+    },
+    {
+      "name": "CVE",
+      "value": 95.28151,
+      "country": "Cape Verdean Escudo"
+    },
+    {
+      "name": "CZK",
+      "value": 21.2879191,
+      "country": "Czech Republic Koruna"
+    },
+    {
+      "name": "DASH",
+      "value": 0.047,
+      "country": "DASH"
+    },
+    {
+      "name": "DJF",
+      "value": 178.0815,
+      "country": "Djiboutian Franc"
+    },
+    {
+      "name": "DKK",
+      "value": 6.46132573,
+      "country": "Danish Krone"
+    },
+    {
+      "name": "DOP",
+      "value": 60.1744819,
+      "country": "Dominican Peso"
+    },
+    {
+      "name": "DZD",
+      "value": 130.149258,
+      "country": "Algerian Dinar"
+    },
+    {
+      "name": "EGP",
+      "value": 48.4357904,
+      "country": "Egyptian Pound"
+    },
+    {
+      "name": "EOS",
+      "value": 1.970903766,
+      "country": "EOS"
+    },
+    {
+      "name": "ETB",
+      "value": 138.624,
+      "country": "Ethiopian Birr"
+    },
+    {
+      "name": "ETH",
+      "value": 0.000274073568,
+      "country": "Ethereum"
+    },
+    {
+      "name": "EUR",
+      "value": 0.865729659,
+      "country": "Euro"
+    },
+    {
+      "name": "FJD",
+      "value": 2.26447686,
+      "country": "Fijian Dollar"
+    },
+    {
+      "name": "GBP",
+      "value": 0.75321056,
+      "country": "British Pound Sterling"
+    },
+    {
+      "name": "GEL",
+      "value": 2.7,
+      "country": "Georgian Lari"
+    },
+    {
+      "name": "GHS",
+      "value": 10.50139,
+      "country": "Ghanaian Cedi"
+    },
+    {
+      "name": "GIP",
+      "value": 0.75321056,
+      "country": "Gibraltar Pound"
+    },
+    {
+      "name": "GMD",
+      "value": 72.5,
+      "country": "Gambian Dalasi"
+    },
+    {
+      "name": "GNF",
+      "value": 8674.389,
+      "country": "Guinean Franc"
+    },
+    {
+      "name": "GTQ",
+      "value": 7.675191,
+      "country": "Guatemalan Quetzal"
+    },
+    {
+      "name": "GYD",
+      "value": 209.2329,
+      "country": "Guyanaese Dollar"
+    },
+    {
+      "name": "HKD",
+      "value": 7.84980497,
+      "country": "Hong Kong Dollar"
+    },
+    {
+      "name": "HNL",
+      "value": 26.27916,
+      "country": "Honduran Lempira"
+    },
+    {
+      "name": "HRK",
+      "value": 6.8253273,
+      "country": "Croatian Kuna"
+    },
+    {
+      "name": "HTG",
+      "value": 131.227982,
+      "country": "Haitian Gourde"
+    },
+    {
+      "name": "HUF",
+      "value": 345.771,
+      "country": "Hungarian Forint"
+    },
+    {
+      "name": "IDR",
+      "value": 16381.7337,
+      "country": "Indonesian Rupiah"
+    },
+    {
+      "name": "ILS",
+      "value": 3.42339,
+      "country": "Israeli New Sheqel"
+    },
+    {
+      "name": "INR",
+      "value": 87.8398855,
+      "country": "Indian Rupee"
+    },
+    {
+      "name": "IQD",
+      "value": 1310.135,
+      "country": "Iraqi Dinar"
+    },
+    {
+      "name": "IRR",
+      "value": 42125,
+      "country": "Iranian Rial"
+    },
+    {
+      "name": "ISK",
+      "value": 123.81,
+      "country": "Icelandic Króna"
+    },
+    {
+      "name": "JMD",
+      "value": 160.0032,
+      "country": "Jamaican Dollar"
+    },
+    {
+      "name": "JOD",
+      "value": 0.709,
+      "country": "Jordanian Dinar"
+    },
+    {
+      "name": "JPY",
+      "value": 147.316628,
+      "country": "Japanese Yen"
+    },
+    {
+      "name": "KES",
+      "value": 129.194576,
+      "country": "Kenyan Shilling"
+    },
+    {
+      "name": "KGS",
+      "value": 87.45,
+      "country": "Kyrgystani Som"
+    },
+    {
+      "name": "KHR",
+      "value": 4010.11,
+      "country": "Cambodian Riel"
+    },
+    {
+      "name": "KMF",
+      "value": 425.499323,
+      "country": "Comorian Franc"
+    },
+    {
+      "name": "KRW",
+      "value": 1389.57,
+      "country": "South Korean Won"
+    },
+    {
+      "name": "KWD",
+      "value": 0.305772153,
+      "country": "Kuwaiti Dinar"
+    },
+    {
+      "name": "KYD",
+      "value": 0.833043157,
+      "country": "Cayman Islands Dollar"
+    },
+    {
+      "name": "KZT",
+      "value": 540.389524,
+      "country": "Kazakhstani Tenge"
+    },
+    {
+      "name": "LAK",
+      "value": 21633.7365,
+      "country": "Laotian Kip"
+    },
+    {
+      "name": "LBP",
+      "value": 89604.129,
+      "country": "Lebanese Pound"
+    },
+    {
+      "name": "LKR",
+      "value": 300.830593,
+      "country": "Sri Lankan Rupee"
+    },
+    {
+      "name": "LRD",
+      "value": 200.5314,
+      "country": "Liberian Dollar"
+    },
+    {
+      "name": "LSL",
+      "value": 18.01527,
+      "country": "Lesotho Loti"
+    },
+    {
+      "name": "LTC",
+      "value": 0.008139617028,
+      "country": "Litecoin"
+    },
+    {
+      "name": "LYD",
+      "value": 5.4632897,
+      "country": "Libyan Dinar"
+    },
+    {
+      "name": "MAD",
+      "value": 9.06110629,
+      "country": "Moroccan Dirham"
+    },
+    {
+      "name": "MDL",
+      "value": 17.10049,
+      "country": "Moldovan Leu"
+    },
+    {
+      "name": "MKD",
+      "value": 53.16754,
+      "country": "Macedonian Denar"
+    },
+    {
+      "name": "MMK",
+      "value": 3247.83199,
+      "country": "Myanma Kyat"
+    },
+    {
+      "name": "MOP",
+      "value": 8.086513,
+      "country": "Macanese Pataca"
+    },
+    {
+      "name": "MUR",
+      "value": 46,
+      "country": "Mauritian Rupee"
+    },
+    {
+      "name": "MVR",
+      "value": 15.4,
+      "country": "Maldivian Rufiyaa"
+    },
+    {
+      "name": "MWK",
+      "value": 1734.10816,
+      "country": "Malawian Kwacha"
+    },
+    {
+      "name": "MXN",
+      "value": 18.92834,
+      "country": "Mexican Peso"
+    },
+    {
+      "name": "MYR",
+      "value": 4.22899858,
+      "country": "Malaysian Ringgit"
+    },
+    {
+      "name": "MZN",
+      "value": 63.9523581,
+      "country": "Mozambican Metical"
+    },
+    {
+      "name": "NAD",
+      "value": 18.01573,
+      "country": "Namibian Dollar"
+    },
+    {
+      "name": "NGN",
+      "value": 1520.96922,
+      "country": "Nigerian Naira"
+    },
+    {
+      "name": "NIO",
+      "value": 36.7956304,
+      "country": "Nicaraguan Córdoba"
+    },
+    {
+      "name": "NOK",
+      "value": 10.2880129,
+      "country": "Norwegian Krone"
+    },
+    {
+      "name": "NPR",
+      "value": 140.1917,
+      "country": "Nepalese Rupee"
+    },
+    {
+      "name": "NZD",
+      "value": 1.69774963,
+      "country": "New Zealand Dollar"
+    },
+    {
+      "name": "OMR",
+      "value": 0.384490425,
+      "country": "Omani Rial"
+    },
+    {
+      "name": "PAB",
+      "value": 0.999633135,
+      "country": "Panamanian Balboa"
+    },
+    {
+      "name": "PEN",
+      "value": 3.58170807,
+      "country": "Peruvian Nuevo Sol"
+    },
+    {
+      "name": "PGK",
+      "value": 4.21206571,
+      "country": "Papua New Guinean Kina"
+    },
+    {
+      "name": "PHP",
+      "value": 57.6805,
+      "country": "Philippine Peso"
+    },
+    {
+      "name": "PKR",
+      "value": 283.696152,
+      "country": "Pakistani Rupee"
+    },
+    {
+      "name": "PLN",
+      "value": 3.702505,
+      "country": "Polish Zloty"
+    },
+    {
+      "name": "PYG",
+      "value": 7488.80237,
+      "country": "Paraguayan Guarani"
+    },
+    {
+      "name": "QAR",
+      "value": 3.64074842,
+      "country": "Qatari Rial"
+    },
+    {
+      "name": "RON",
+      "value": 4.394,
+      "country": "Romanian Leu"
+    },
+    {
+      "name": "RSD",
+      "value": 101.450478,
+      "country": "Serbian Dinar"
+    },
+    {
+      "name": "RUB",
+      "value": 79.99931,
+      "country": "Russian Ruble"
+    },
+    {
+      "name": "RWF",
+      "value": 1446.637,
+      "country": "Rwandan Franc"
+    },
+    {
+      "name": "SAR",
+      "value": 3.751899,
+      "country": "Saudi Riyal"
+    },
+    {
+      "name": "SBD",
+      "value": 8.237372,
+      "country": "Solomon Islands Dollar"
+    },
+    {
+      "name": "SCR",
+      "value": 14.6421803,
+      "country": "Seychellois Rupee"
+    },
+    {
+      "name": "SDG",
+      "value": 600.5,
+      "country": "Sudanese Pound"
+    },
+    {
+      "name": "SEK",
+      "value": 9.68537073,
+      "country": "Swedish Krona"
+    },
+    {
+      "name": "SGD",
+      "value": 1.2881535,
+      "country": "Singapore Dollar"
+    },
+    {
+      "name": "SLL",
+      "value": 22789,
+      "country": "Sierra Leonean Leone"
+    },
+    {
+      "name": "SOS",
+      "value": 571.5002,
+      "country": "Somali Shilling"
+    },
+    {
+      "name": "SRD",
+      "value": 36.9,
+      "country": "Surinamese Dollar"
+    },
+    {
+      "name": "SVC",
+      "value": 8.750502,
+      "country": "Salvadoran Colón"
+    },
+    {
+      "name": "SZL",
+      "value": 18.01553,
+      "country": "Swazi Lilangeni"
+    },
+    {
+      "name": "THB",
+      "value": 32.375,
+      "country": "Thai Baht"
+    },
+    {
+      "name": "TJS",
+      "value": 9.426343,
+      "country": "Tajikistani Somoni"
+    },
+    {
+      "name": "TMT",
+      "value": 3.51,
+      "country": "Turkmenistani Manat"
+    },
+    {
+      "name": "TND",
+      "value": 2.948702,
+      "country": "Tunisian Dinar"
+    },
+    {
+      "name": "TOP",
+      "value": 2.3421,
+      "country": "Tongan Paʻanga"
+    },
+    {
+      "name": "TRY",
+      "value": 40.6810992,
+      "country": "Turkish Lira"
+    },
+    {
+      "name": "TTD",
+      "value": 6.77868,
+      "country": "Trinidad and Tobago Dollar"
+    },
+    {
+      "name": "TWD",
+      "value": 29.9313,
+      "country": "New Taiwan Dollar"
+    },
+    {
+      "name": "TZS",
+      "value": 2534.46364,
+      "country": "Tanzanian Shilling"
+    },
+    {
+      "name": "UAH",
+      "value": 41.7694892,
+      "country": "Ukrainian Hryvnia"
+    },
+    {
+      "name": "UGX",
+      "value": 3579.097,
+      "country": "Ugandan Shilling"
+    },
+    {
+      "name": "USD",
+      "value": 1,
+      "country": "United States Dollar"
+    },
+    {
+      "name": "UYU",
+      "value": 40.21655,
+      "country": "Uruguayan Peso"
+    },
+    {
+      "name": "UZS",
+      "value": 12726.34,
+      "country": "Uzbekistan Som"
+    },
+    {
+      "name": "VND",
+      "value": 26190,
+      "country": "Vietnamese Dong"
+    },
+    {
+      "name": "XAF",
+      "value": 566.79703,
+      "country": "CFA Franc BEAC"
+    },
+    {
+      "name": "XAG",
+      "value": 0.02678430332687832,
+      "country": "Silver (troy ounce)"
+    },
+    {
+      "name": "XAU",
+      "value": 0.00029698949176930746,
+      "country": "Gold (troy ounce)"
+    },
+    {
+      "name": "XCD",
+      "value": 2.70255,
+      "country": "East Caribbean Dollar"
+    },
+    {
+      "name": "XLM",
+      "value": 2.462243314,
+      "country": "Stellar Lumens"
+    },
+    {
+      "name": "XOF",
+      "value": 566.7823,
+      "country": "CFA Franc BCEAO"
+    },
+    {
+      "name": "XRP",
+      "value": 0.330581116,
+      "country": "Ripple"
+    },
+    {
+      "name": "YER",
+      "value": 240.349487,
+      "country": "Yemeni Rial"
+    },
+    {
+      "name": "ZAR",
+      "value": 17.9654,
+      "country": "South African Rand"
+    },
+    {
+      "name": "ZMW",
+      "value": 22.92595,
+      "country": "Zambian Kwacha"
+    }
+  ],
+  "updatedAt": "2025-08-05T07:40:01.233Z"
+}

@@ -6,10 +6,9 @@ import Image from "next/image";
 
 interface LoginPageProps {
   onLogin: () => void;
-  loading: boolean;
 }
 
-export default function LoginPage({ onLogin, loading }: LoginPageProps) {
+export default function LoginPage({ onLogin }: LoginPageProps) {
   // Define handleLogin function here if needed
   // const handleLogin = () => { /* handle login logic */ };
 
@@ -21,12 +20,12 @@ export default function LoginPage({ onLogin, loading }: LoginPageProps) {
             <div className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <GalleryVerticalEnd className="size-4" />
             </div>
-            Acme Inc.
+            CoinTicker Inc.
            </a>
         </div>
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs">
-            <LoginForm onLogin={onLogin} loading={loading}/>
+            <LoginForm onLogin={onLogin} />
           </div>
         </div>
       </div>

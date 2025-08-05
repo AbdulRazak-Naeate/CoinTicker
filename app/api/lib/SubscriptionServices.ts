@@ -20,8 +20,8 @@ export class SubscriptionServices {
 
   getPlanLimit(plan: SubscriptionPlan): number {
     const limits: Record<SubscriptionPlan, number> = {
-      free: 100,
-      pro: 5000,
+      free: 500,
+      pro: 20000,
       enterprise: Infinity
     };
     return limits[plan];

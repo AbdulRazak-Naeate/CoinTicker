@@ -4,6 +4,7 @@ import { APIKey } from '@/app/models/APIKey';
 import { SubscriptionService } from '@/app/lib/SubscriptionService';
 import { withLogger } from './logger';
 import connectDB from '@/app/api/lib/mongodb';
+import { sendEmail } from '@/app/api/lib/EmailService';
 
 export function withRateLimit(
   handler: (req: NextRequest, context: any) => Promise<NextResponse>
@@ -36,6 +37,60 @@ export function withRateLimit(
         return NextResponse.json({ error: 'Rate limit exceeded' }, { status: 429 });
       }
       console.log('User:',  subscriptionService.getPlanLimit(user.subscriptionPlan));
+      const checkAndSendEmail = async () => {
+        const balance = remainingCredits / subscriptionService.getPlanLimit(user.subscriptionPlan);
+        const percentage = Math.floor(balance * 100);
+        const brandHeader = `<div style="background:#0a2540;padding:24px 0;text-align:center;"><img src='https://cointicker.com/logo.png' alt='CoinTicker' style='height:40px;'/></div>`;
+         
+         
+        if (percentage <= 50 && percentage > 10) {
+          await sendEmail(
+            user.email,
+            'API Key Low Credits Warning',
+            `${brandHeader}
+            <div style='font-family:sans-serif;background:#f9f9f9;padding:32px;'>
+              <h2 style='color:#0a2540;'>API Key Usage Alert</h2>
+              <p>Dear ${user.name || user.email},</p>
+              <p>Your API key <b>${apiKey}</b> is running low on credits.</p>
+              <p><b>${percentage}%</b> of your monthly quota remains.</p>
+              <p>Please consider upgrading your plan or monitoring your usage to avoid service interruption.</p>
+              <hr style='margin:24px 0;border:none;border-top:1px solid #eee;'>
+              <p style='font-size:12px;color:#888;'>This is an automated message from CoinTicker.</p>
+            </div>`
+          );
+        } else if (percentage <= 10 && percentage > 0) {
+          await sendEmail(
+            user.email,
+            'API Key Critical Credits Warning',
+            `${brandHeader}
+            <div style='font-family:sans-serif;background:#fff3cd;padding:32px;'>
+              <h2 style='color:#856404;'>Critical API Key Usage Alert</h2>
+              <p>Dear ${user.name || user.email},</p>
+              <p>Your API key <b>${apiKey}</b> is <b>critically low</b> on credits.</p>
+              <p>Only <b>${percentage}%</b> of your monthly quota remains.</p>
+              <p>Immediate action is recommended to avoid disruption.</p>
+              <hr style='margin:24px 0;border:none;border-top:1px solid #eee;'>
+              <p style='font-size:12px;color:#888;'>This is an automated message from CoinTicker.</p>
+            </div>`
+          );
+        } else if (percentage <= 0) {
+          await sendEmail(
+            user.email,
+            'API Key Credits Exhausted',
+            `${brandHeader}
+            <div style='font-family:sans-serif;background:#f8d7da;padding:32px;'>
+              <h2 style='color:#721c24;'>API Key Credits Exhausted</h2>
+              <p>Dear ${user.name || user.email},</p>
+              <p>Your API key <b>${apiKey}</b> has <b>exhausted all credits</b> for this period.</p>
+              <p>Service is now restricted until your quota resets or you upgrade your plan.</p>
+              <hr style='margin:24px 0;border:none;border-top:1px solid #eee;'>
+              <p style='font-size:12px;color:#888;'>This is an automated message from CoinTicker.</p>
+            </div>`
+          );
+        }
+      };
+    //  await checkAndSendEmail();
+      
       // Wrap handler with logger
       const loggedHandler = withLogger(
         async (req: NextRequest) => {

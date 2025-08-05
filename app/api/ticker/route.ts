@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Ticker } from "./ticker";
 import { withRateLimit } from "@/middleware/withRateLimit";
+import path from "path";
+import fs from 'fs/promises';
+
 
 export const GET = withRateLimit(async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -16,10 +19,18 @@ export const GET = withRateLimit(async function GET(request: NextRequest) {
 
   try {
     const ticker = new Ticker("64883", "GHS", 345);
-    const rates = await ticker.getRates();
+    //const rates = await ticker.getRates();
+
+    const CACHE_PATH = path.resolve(process.cwd(),'lib/cache/tickerCache.json');
+
+    const content = await fs.readFile(CACHE_PATH, 'utf-8');
+    const rates = JSON.parse(content).response;
+
+    //console.log(rates);
+   // return NextResponse.json(rates, { status: 200 });
     const piPrice = (await ticker.getPiPrice()) || 0;
 
-    const rate = rates.find((r) => r.name === from);
+    const rate = rates.find((r: { name: string; }) => r.name === from);
     if (!rate) return NextResponse.json({ error: "Currency not found" }, { status: 404 });
     if (rate.value <= 0) return NextResponse.json({ error: "Invalid fiat value" }, { status: 402 });
     if (piPrice <= 0) return NextResponse.json({ error: "Invalid pi price" }, { status: 401 });

@@ -17,7 +17,7 @@ const _platformAPIWidrawClient = platformAPIWidrawClient;
 
 _platformAPIClient.interceptors.response.use(
   response => {
-    return response.data;
+    return response;
   },
   error => {
     console.error('Error in API call:', error);

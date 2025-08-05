@@ -8,7 +8,7 @@ export interface TickerResponse {
   "USD-GHS": number;
 }
 
-export class Tickerc {
+export class Tickerts {
   private apiKey: string;
 
   constructor(apiKey: string) {
@@ -18,7 +18,7 @@ export class Tickerc {
     this.apiKey = apiKey;
   }
 
-  async getTicker(currency: string, amount: number): Promise<TickerResponse | null> {
+  async getTicker(currency: string, amount: number | string): Promise<TickerResponse | null> {
     if (!currency || !amount) {
       console.error("Currency and amount are required");
       return null;

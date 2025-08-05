@@ -7,7 +7,6 @@ import "./globals.css";
 import { cookies } from "next/headers";
 import { ThemeProvider,  } from "./components/ui/providers/ThemeProvider";
 import { ReduxProvider } from "./components/ui/providers/ReduxProvider";
-import AuthLayout from "./components/AuthLayout";
 import { Toaster } from "@/components/ui/sonner";
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,7 +31,6 @@ export default async function RootLayout({
 
   const cookieStore = await cookies()
   const nonce =  (await cookies()).get('csp-nonce')?.value;
-  const defaultOpen = cookieStore.get("sidebar_state")?.value === "true"
   //const isLoggedIn = !!cookieStore.get("auth_token"); // Or whatever you use
   console.log(cookieStore.get("auth_token"))
    //if(!nonce) return <div>nonce not found</div> 

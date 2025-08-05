@@ -6,46 +6,59 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from './ui/form'
 import { Input } from './ui/input'
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-  } from "./ui/select"
 import { Button } from './ui/button'
 import { ScrollArea } from './ui/scroll-area'
+
+import { useAppDispatch, useAppSelector } from '../store/hooks'
+import { updateUser } from '../store/piAuthSlice'
+
+const EditUser = () => {
+  const dispatch = useAppDispatch();
+    const {user} = useAppSelector((state) => state.piAuth);
+
+    async function onSubmit(values: z.infer<typeof formSchema>) {
+        if (!user?.userId) {
+            // Optionally handle the error, e.g. show a message or return early
+            return;
+        }
+        const payload = {
+            data: {
+                userId: user.userId,
+                email: values.email,
+            }
+        };
+        dispatch(updateUser(payload));
+    };
 const formSchema = z.object({
-    username: z.string().min(2,{message: "Username must be at least 2 characters!"}).max(50),
+   // username: z.string().min(2,{message: "Username must be at least 2 characters!"}).max(50),
     email: z.string().email({message: "Invalid email address!"}).max(50),
-    phone: z.string().min(10,{message: "Phone number must be at least 10 characters!"}).max(50),
-    location: z.string().min(2,{message: "Location must be at least 2 characters!"}).max(50),
-    role: z.enum(["admin","user"],{required_error: "Please select a role"}), 
+   // phone: z.string().min(10,{message: "Phone number must be at least 10 characters!"}).max(50),
+   // location: z.string().min(2,{message: "Location must be at least 2 characters!"}).max(50),
+    //role: z.enum(["admin","user"],{required_error: "Please select a role"}), 
 
   })
-const EditUser = () => {
     // 1. Define your form.
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
-          username: "Abdul Razak",
-          email: "abdulrazak@example.com",
-          phone: "0547738991",
+          //username: "Abdul Razak",
+          email: user?.email,
+          /* phone: "0547738991",
           location: "Tamale",
-          role: "admin"
+          role: "admin" */
         },
       });
 
   return (
        <SheetContent>
             <SheetHeader>
-            <SheetTitle className='mb-4'>Eidt User</SheetTitle>
+            <SheetTitle className='mb-4'>Edit User</SheetTitle>
             <SheetDescription asChild>
               <ScrollArea className="h-[500px]">
 
               <Form {...form}>
-                <form className='space-y-8'>
-                 <FormField control={form.control} name="username"  render={({ field }) => (
+                <form onSubmit={form.handleSubmit((values) => onSubmit(values))} className='space-y-8'>
+                {/*  <FormField control={form.control} name="username"  render={({ field }) => (
                     <FormItem>
                     <FormLabel>Username</FormLabel>
                     <FormControl>
@@ -57,52 +70,25 @@ const EditUser = () => {
                     <FormMessage />
                     </FormItem>
                  )}
-                  />{/* @Technical0814_ */}
+                  /> */}{/* @Technical0814_ */}
 
                     <FormField control={form.control} name="email"  render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Eamil</FormLabel>
+                    <FormLabel>Email</FormLabel>
                     <FormControl>
                         <Input  {...field} />
                     </FormControl>
                     <FormDescription>
-                        Only admin can see your email.
+                        get usage stats updates.
                     </FormDescription>
                     <FormMessage />
                     </FormItem>
                  )}
                   />
 
-                <FormField control={form.control} name="phone"  render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Phone</FormLabel>
-                    <FormControl>
-                        <Input  {...field} />
-                    </FormControl>
-                    <FormDescription>
-                        Only admin can see your email.
-                    </FormDescription>
-                    <FormMessage />
-                    </FormItem>
-                 )}
-                  />
-
-            <FormField control={form.control} name="location"  render={({ field }) => (
-                    <FormItem>
-                    <FormLabel>Location</FormLabel>
-                    <FormControl>
-                        <Input  {...field} />
-                    </FormControl>
-                    <FormDescription>
-                        This is a public information.
-                    </FormDescription>
-                    <FormMessage />
-                    </FormItem>
-                 )}
-                  />
 
                   
-            <FormField control={form.control} name="role"  render={({ }) => (
+           {/*  <FormField control={form.control} name="role"  render={({ }) => (
                     <FormItem>
                     <FormLabel>Role</FormLabel>
                     <FormControl>
@@ -123,7 +109,7 @@ const EditUser = () => {
                     <FormMessage />
                     </FormItem>
                  )}
-                  />
+                  /> */}
                    
                    <Button type='submit'>Submit</Button>
                     
