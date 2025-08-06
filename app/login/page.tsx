@@ -4,11 +4,9 @@ import { LoginForm } from "../components/login-form";
 import Image from "next/image";
 
 
-interface LoginPageProps {
-  onLogin: () => void;
-}
 
-export default function LoginPage({ onLogin }: LoginPageProps) {
+
+export default function LoginPage() {
   // Define handleLogin function here if needed
   // const handleLogin = () => { /* handle login logic */ };
 
@@ -25,7 +23,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         </div>
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs">
-            <LoginForm onLogin={onLogin} />
+            <LoginForm />
           </div>
         </div>
       </div>

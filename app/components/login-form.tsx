@@ -16,7 +16,7 @@ interface LoginFormProps {
   onLogin: () => void;
 }
 
-export function LoginForm({ onLogin }: LoginFormProps) {
+export function LoginForm() {
 
   const { sdkLoaded } = usePiNetwork();
   const { user, loading, error } = useAppSelector((state) => state.piAuth);

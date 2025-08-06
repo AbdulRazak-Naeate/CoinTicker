@@ -104,7 +104,7 @@ export default function SubscriptionPlans() {
 
     useEffect(() => {
     if (typeof window.Pi !== "undefined") {
-      window.Pi.init({ version: "2.0" }, { sandbox: process.env.NODE_ENV !== 'production' });
+      window.Pi.init({ version: "2.0" ,sandbox: process.env.NODE_ENV !== 'production' });
       const onIncompletePaymentFound = (payment: any) => {
         console.warn("Incomplete payment found:", payment);
       };

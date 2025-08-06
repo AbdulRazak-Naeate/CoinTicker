@@ -7,14 +7,13 @@ import { usePiNetwork } from "../hooks/usePiNetwork";
 import { Pi } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { authenticateWithPi } from "../store/piAuthSlice";
 import { axiosPiClient, config } from "../lib/axiosClient";
 
 interface LoginFormProps {
   onLogin?: () => void;
 }
 
-export function LoginForm({ onLogin }: LoginFormProps) {
+export function LoginForm() {
    
   const { sdkLoaded } = usePiNetwork();
   const dispatch = useAppDispatch();
@@ -68,7 +67,7 @@ export function LoginForm({ onLogin }: LoginFormProps) {
             <div className="grid gap-6">
               <div className="flex flex-col gap-4">
               
-                <Button variant="outline" className="w-full" onClick={() => { if (onLogin) onLogin(); }} disabled={!ready}>
+                <Button variant="outline" className="w-full"  disabled={!ready}>
                 <Pi strokeWidth={3} />
 {sdkLoaded ? 'Login with Pi Network' : 'Loading Pi SDK...'}     
                 </Button>

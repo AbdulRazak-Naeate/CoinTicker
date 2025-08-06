@@ -4,11 +4,10 @@
 import { useEffect, useState } from "react";
 import { usePiNetwork } from "../hooks/usePiNetwork";
 import LoginPage from "../login/page";
-import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { useAppSelector } from "../store/hooks";
 import AppSidebar from "./AppSidebar";
 import Navbar from "./Navbar";
 import { SidebarProvider } from "./ui/sidebar";
-import { authenticateWithPi } from "../store/piAuthSlice";
 
 
 interface AuthLayoutProps {
@@ -18,8 +17,7 @@ interface AuthLayoutProps {
   
   export default function AuthLayout({ children, defaultOpen }: AuthLayoutProps) {
    const { sdkLoaded } = usePiNetwork()
-  const { user, loading } = useAppSelector((state) => state.piAuth);
-  const dispatch = useAppDispatch();
+  const { user } = useAppSelector((state) => state.piAuth);
 
   const [hydrated, setHydrated] = useState(false);
 
@@ -28,10 +26,7 @@ interface AuthLayoutProps {
         setHydrated(true); // Client-side hydration complete
       
   }, []);
-   const handleLogin = () => {
-    dispatch(authenticateWithPi());
-  };
-
+  
   // Wait until hydrated to avoid flickering
   if (!hydrated || !sdkLoaded) {
     return (
@@ -45,7 +40,7 @@ interface AuthLayoutProps {
     return (
       <SidebarProvider defaultOpen={defaultOpen}>
         <main className="w-full">
-          <LoginPage onLogin={handleLogin} loading={loading}/>
+          <LoginPage />
         </main>
       </SidebarProvider>
     );

@@ -17,7 +17,7 @@ declare global {
   interface Window {
   Pi?: {
 
-       init: ({ version }: { version: string },{ sandbox }: { sandbox: boolean }) => void;
+       init: ({ version: string, sandbox: boolean }) => void;
         authenticate: (scopes: string[], onIncompletePaymentFound: (payment: unknown) => void) => Promise<unknown>;
       [x: string]: any;
     };
