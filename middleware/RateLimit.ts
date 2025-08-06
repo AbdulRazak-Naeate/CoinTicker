@@ -4,7 +4,7 @@ import mongoose from 'mongoose';
 import { APIKey } from '@/app/models/APIKey';
 import { SubscriptionService } from '@/app/lib/SubscriptionService';
 import { Usage } from '@/app/models/Usage';
-import connectDB from '@/app/api/lib/mongodb';
+import connectDB from '@/app/api/v1/lib/mongodb';
 
 export async function RateLimitMiddleware(request: NextRequest) {
    await connectDB();

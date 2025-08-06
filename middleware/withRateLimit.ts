@@ -3,8 +3,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { APIKey } from '@/app/models/APIKey';
 import { SubscriptionService } from '@/app/lib/SubscriptionService';
 import { withLogger } from './logger';
-import connectDB from '@/app/api/lib/mongodb';
-import { sendEmail } from '@/app/api/lib/EmailService';
+import { sendEmail } from '@/app/api/v1/lib/EmailService';
+import connectDB from '@/app/api/v1/lib/mongodb';
 
 export function withRateLimit(
   handler: (req: NextRequest, context: any) => Promise<NextResponse>

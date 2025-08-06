@@ -144,17 +144,18 @@ const createPayment = async (plan: typeof plans[number]) => {
     const callbacks = {
       onReadyForServerApproval: (paymentId: string) => {
         console.log("Need server approval for:", paymentId);
-       axiosClient.post('/api/pi/approve', {paymentId}, config);
+       axiosClient.post('/api/v1/pi/approve', {paymentId}, config);
       },
       onReadyForServerCompletion: (paymentId: string, txid: string) => {
         console.log("Completed:", paymentId, txid);
-        axiosClient.post('/api/pi/complete', {paymentId, txid,userId: user?.userId}, config);
+        axiosClient.post('/api/v1/pi/complete', {paymentId, txid,userId: user?.userId}, config);
       },
       onCancel: (paymentId: string) => console.log("Cancelled:", paymentId),
       onError: (error: any, payment?: any) => console.error("Payment error:", error, payment),
     };
 
     try {
+      
       if (window.Pi) {
         const payment = await window.Pi.createPayment(paymentData, callbacks);
         console.log("Payment resolved:", payment);

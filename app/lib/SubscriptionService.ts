@@ -2,7 +2,7 @@ import { User, SubscriptionPlan, IUser } from '../models/User';
 import { Usage } from '../models/Usage';
 import { APIKey } from '../models/APIKey';
 import mongoose from 'mongoose';
-import connectDB from '../api/lib/mongodb';
+import connectDB from '../api/v1/lib/mongodb';
 
 export class SubscriptionService {
   private static instance: SubscriptionService;

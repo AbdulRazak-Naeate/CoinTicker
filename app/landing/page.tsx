@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Terminal, ShieldCheck, Zap, BarChart3, FileText } from "lucide-react";
+import { Terminal, ShieldCheck, Zap, BarChart3 } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
@@ -18,17 +18,18 @@ export default function ApiLandingPage() {
      
     
   return (
-    <section className="min-h-screen bg-background py-20 px-6 md:px-16">
-      {/* Hero Section */}
+    <section className="min-h-screen  bg-background py-20 px-6 md:px-16">
+      
       <motion.div 
         initial={{ opacity: 0, y: -20 }} 
-        animate={{ opacity: 1, y: 0 }} 
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         className="max-w-5xl mx-auto text-center"
       >
         <h1 className="text-4xl md:text-5xl font-bold mb-4">Real-time Currency Conversion & Dynamic Pricing API</h1>
         <p className="text-muted-foreground text-lg mb-6">
-          Easily convert product prices into crypto or fiat currencies using our powerful REST API.
+          Easily convert product prices into its crypto equivalent using our powerful REST API.
+          
         </p>
         <div className="flex justify-center gap-4 mb-10 flex-wrap">
           
@@ -108,13 +109,13 @@ export default function ApiLandingPage() {
           access from anywhere in the world. We use bank-grade security practices and offer full audit
           logs and key rotation features.
         </p>
-        <div className="mt-8">
+       {/*  <div className="mt-8">
           <Link href="/whitepaper.pdf" target="_blank">
             <Button variant="outline" size="lg">
               <FileText className="w-4 h-4 mr-2" /> View Full Whitepaper
             </Button>
           </Link>
-        </div>
+        </div> */}
       </motion.div>
 
       {/* Pricing */}

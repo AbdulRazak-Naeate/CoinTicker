@@ -21,7 +21,7 @@ async function TickerClient(currency: string, amount: number, apiKey: string) {
     console.error('Invalid input parameters');
     return null;
   }
-    const apiUrl = `/api/ticker?key=${apiKey}&from=${encodeURIComponent(currency)}&to=PI&amount=${encodeURIComponent(amount)}`;
+    const apiUrl = `/api/v1/ticker?key=${apiKey}&from=${encodeURIComponent(currency)}&to=PI&amount=${encodeURIComponent(amount)}`;
 
   try {
     const response = await fetch(apiUrl, {

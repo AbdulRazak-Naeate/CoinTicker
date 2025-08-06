@@ -65,7 +65,7 @@ export const logoutFromServer = createAsyncThunk<void, void, { rejectValue: stri
   'piAuth/logoutFromServer',
   async (_, { rejectWithValue }) => {
     try {
-      await axiosClient.get('/api/auth/signout');
+      await axiosClient.get('/api/v1/auth/signout');
       if (typeof window !== 'undefined') localStorage.removeItem('piAuth');
     } catch (error: any) {
       return rejectWithValue(error.message || 'Logout failed');
@@ -82,7 +82,7 @@ export const createApiKey = createAsyncThunk<
   'piAuth/apiKey/create',
   async (userId, { rejectWithValue }) => {
     try {
-      const response = await axiosClient.post('/api/auth/keys', { userId });
+      const response = await axiosClient.post('/api/v1/auth/keys', { userId });
       return {
         apikey: response.data.apiKey,
         userId: response.data.apiKey.userId,
@@ -107,7 +107,7 @@ export const regenerateApiKey = createAsyncThunk<
   'piAuth/apiKey/regenerate',
   async ({ userId, oldKey }, { rejectWithValue }) => {
     try {
-      const response = await axiosClient.put('/api/auth/keys', { userId, oldKey });
+      const response = await axiosClient.put('/api/v1/auth/keys', { userId, oldKey });
       return {
         apikey: response.data.apiKey,
         userId: response.data.apiKey.userId,
@@ -132,7 +132,7 @@ export const deactivateApiKey = createAsyncThunk<
   'piAuth/apiKey/deactivate',
   async ({ userId, key }, { rejectWithValue }) => {
     try {
-      const response = await axiosClient.patch('/api/auth/keys', { userId, key });
+      const response = await axiosClient.patch('/api/v1/auth/keys', { userId, key });
       return {
         apikey: response.data.apiKey,
         userId: response.data.apiKey.userId,
@@ -151,7 +151,7 @@ export const activateApiKey = createAsyncThunk<
   'piAuth/apiKey/activate',
   async ({ userId, key }, { rejectWithValue }) => {
     try {
-      const response = await axiosClient.patch('/api/auth/keys/activate', { userId, key });
+      const response = await axiosClient.patch('/api/v1/auth/keys/activate', { userId, key });
       return {
         apikey: response.data.apiKey,
         userId: response.data.apiKey.userId,
@@ -176,7 +176,7 @@ export const updateUser = createAsyncThunk<
   async ({ data }, { rejectWithValue }) => {
     try {
       console.log("data", data);
-      const response = await axiosClient.put(`/api/user`, data);
+      const response = await axiosClient.put(`/api/v1/user`, data);
       return { user: response.data };
     } catch (error: any) {
       return rejectWithValue(error.message || 'User update failed');
@@ -205,7 +205,7 @@ export const authenticateWithPi = createAsyncThunk<
     const onIncompletePaymentFound = async (payment: any) => {
       try {
         console.log('onIncompletePaymentFound', payment);
-        const response = await axiosPiClient.post('/api/pi/incomplete', { payment }, config);
+        const response = await axiosPiClient.post('/api/v1/pi/incomplete', { payment }, config);
         if (response.status === 200) {
           console.log('Completed order:', response.data.completedorder);
         }
@@ -220,7 +220,7 @@ export const authenticateWithPi = createAsyncThunk<
     ) as AuthResult;
           console.log("Auth Result: ", authResult);
     // Register or login the user
-    const response = await axiosClient.post('/api/auth/register', { authResult });
+    const response = await axiosClient.post('/api/v1/auth/register', { authResult });
     console.log("Register response:", response.data);
     // Handle backend errors
     if (response.data?.error) {
@@ -246,7 +246,7 @@ export const authenticateWithPi = createAsyncThunk<
     let apikey: APIKey | null = null;
     if (user.userId) {
       try {
-        const keyRes = await axiosClient.get(`/api/auth/keys/byuserId/${user.userId}`);
+        const keyRes = await axiosClient.get(`/api/v1/auth/keys/byuserId/${user.userId}`);
         apikey = keyRes.data?.apiKey || null;
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (err: any) {

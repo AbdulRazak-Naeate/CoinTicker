@@ -24,7 +24,7 @@ export class Tickerts {
       return null;
     }
 
-    const apiUrl = `/api/ticker?key=${this.apiKey}&from=${encodeURIComponent(currency)}&to=PI&amount=${encodeURIComponent(amount)}`;
+    const apiUrl = `/api/v1/ticker?key=${this.apiKey}&from=${encodeURIComponent(currency)}&to=PI&amount=${encodeURIComponent(amount)}`;
 
     try {
       const response = await fetch(apiUrl, {

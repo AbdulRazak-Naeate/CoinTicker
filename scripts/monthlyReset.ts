@@ -1,6 +1,6 @@
 import cron from 'node-cron';
-import { SubscriptionServices } from '../app/api/lib/SubscriptionService';
-import connectDB from '../app/api/lib/mongodb';
+import { SubscriptionServices } from '../app/api/v1/lib/SubscriptionService';
+import connectDB from '../app/api/v1/lib/mongodb';
 
 
 async function startMonthlyReset() {
