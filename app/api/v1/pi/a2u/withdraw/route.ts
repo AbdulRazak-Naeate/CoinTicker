@@ -1,4 +1,4 @@
-import connectDB from "@/app/api/lib/mongodb";
+import connectDB from "@/app/api/v1/lib/mongodb";
 import { Payment } from "@/app/models/Payment";
 import { NextResponse,NextRequest } from "next/server";
 import PiNetwork from "pi-backend";

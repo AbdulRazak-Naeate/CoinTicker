@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import connectDB from '@/app/api/lib/mongodb';
+import connectDB from '@/app/api/v1/lib/mongodb';
 import { SubscriptionPlan, User } from '@/app/models/User';
 
 export async function POST(request: NextRequest) {

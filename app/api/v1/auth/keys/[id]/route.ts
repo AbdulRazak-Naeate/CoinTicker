@@ -1,4 +1,4 @@
-import { SubscriptionServices } from "@/app/api/lib/SubscriptionServices";
+import { SubscriptionServices } from "@/app/api/v1/lib/SubscriptionServices";
 import { NextRequest } from "next/server";
 
 

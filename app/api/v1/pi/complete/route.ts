@@ -1,4 +1,4 @@
-import { platformAPIClient } from "@/app/api/services/platformApiClient";
+import { platformAPIClient } from "@/app/api/v1/services/platformApiClient";
 import { Order } from "@/app/models/Order";
 import { User } from "@/app/models/User";
 import { NextResponse } from "next/server"

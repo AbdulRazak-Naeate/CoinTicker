@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '../../lib/mongodb';
-import { User } from '../../../models/User';
 import { platformAPIClient } from '../../services/platformApiClient';
 import { SubscriptionServices } from '../../lib/SubscriptionServices';
+import { User } from '@/app/models/User';
 
 
 

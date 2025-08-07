@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
-import { User, SubscriptionPlan, IUser } from '../../../models/User';
 import connectDB from '../../lib/mongodb';
 import { SubscriptionServices } from '../../lib/SubscriptionServices';
+import { IUser, SubscriptionPlan, User } from '@/app/models/User';
 
 export async function GET(request: NextRequest) {
   await connectDB();

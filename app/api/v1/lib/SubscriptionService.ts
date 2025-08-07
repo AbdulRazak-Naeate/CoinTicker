@@ -1,8 +1,9 @@
 
+import { APIKey } from '@/app/models/APIKey';
+import { Usage } from '@/app/models/Usage';
+import { IUser, SubscriptionPlan, User } from '@/app/models/User';
 import mongoose from 'mongoose';
-import { IUser, SubscriptionPlan, User } from '../../models/User';
-import { Usage } from '../../models/Usage';
-import { APIKey } from '../../models/APIKey';
+
 
 export class SubscriptionServices {
   private static instance: SubscriptionServices;
