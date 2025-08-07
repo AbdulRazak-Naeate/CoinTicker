@@ -20,7 +20,7 @@ export async function PUT(request: NextRequest) {
     );
 
     if (!user) {
-      return new NextResponse(JSON.stringify({ error: "User not found" }), {
+      return new NextResponse(JSON.stringify({ error: "User not found"}), {
         status: 404,
         headers: { 'Content-Type': 'application/json' },
       });
