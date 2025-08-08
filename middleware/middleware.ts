@@ -1,27 +1,29 @@
-import { NextResponse } from "next/server";
-import { getCSPHeader } from "../app/lib/csp";
+// middleware.ts
+import { NextResponse } from 'next/server';
+import { getCSPHeader } from '../app/lib/csp';
 
 export function middleware() {
-  const nonce = Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString("base64");
-  const response = NextResponse.next();
 
-  if (!nonce) return response;
+    const nonce = Buffer.from(
+        crypto.getRandomValues(new Uint8Array(16))
+      ).toString('base64');  const response = NextResponse.next();
+   
+      if(!nonce) return 
+      const cspHeader = getCSPHeader(nonce);
+  // Set CSP header with nonce
+  response.headers.set('Content-Security-Policy', cspHeader);
 
-  const cspHeader = getCSPHeader(nonce);
-  response.headers.set("Content-Security-Policy", cspHeader);
-
-  response.cookies.set("csp-nonce", nonce, {
+  // Optionally set the nonce in a cookie for access in the app
+  response.cookies.set('csp-nonce', nonce, {
     httpOnly: false,
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
   });
 
   return response;
 }
 
 export const config = {
-  // Skip middleware for .txt files and static assets
-  matcher: [
-    "/((?!.*\\.txt$|_next/static|_next/image|favicon\\.ico|.*\\.svg).*)",
-  ],
-};
+  matcher: '/:path*',
+/*   matcher: ['/', '/((?!api|_next/static|_next/image|favicon.ico).*)'],
+ */};
