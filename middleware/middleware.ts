@@ -24,9 +24,16 @@ export function middleware() {
 }
 
 export const config = {
+  async rewrites() {
+  return [
+    { source: '/((?!validation-key\\.txt).*)', destination: '/' }
+  ]
+},
    matcher: [
     '/((?!validation-key\\.txt).*)', // exclude the validation file
   ],
  /*  matcher: '/:path*',
   matcher: ['/', '/((?!api|_next/static|_next/image|favicon.ico).*)'],
  */};
+
+ 
