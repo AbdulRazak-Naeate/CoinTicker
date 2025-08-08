@@ -55,13 +55,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/(.*)",
+        // Apply CSP to everything except .txt files
+        source: "/((?!.*\\.txt$).*)",
         headers: [
           {
             key: "Content-Security-Policy",
             value: `
               default-src 'self';
               script-src 'self' 'unsafe-eval' 'unsafe-inline' https://sdk.minepi.com https://vercel.live https://vercel.app cointickerapi.com testnet.cointickerapi.com;
+              script-src-elem 
               style-src 'self' 'unsafe-inline';
               img-src * blob: data:;
               font-src 'self' https: data:;
