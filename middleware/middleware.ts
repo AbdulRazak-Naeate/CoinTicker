@@ -24,6 +24,9 @@ export function middleware() {
 }
 
 export const config = {
-  matcher: '/:path*',
-/*   matcher: ['/', '/((?!api|_next/static|_next/image|favicon.ico).*)'],
+   matcher: [
+    '/((?!validation-key\\.txt).*)', // exclude the validation file
+  ],
+ /*  matcher: '/:path*',
+  matcher: ['/', '/((?!api|_next/static|_next/image|favicon.ico).*)'],
  */};
