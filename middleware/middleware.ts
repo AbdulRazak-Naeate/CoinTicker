@@ -25,7 +25,7 @@ export function middleware() {
 
 export const config = {
   matcher: [
-    '/((?!validation-key\\.txt|_next/static|_next/image|favicon\\.ico|.*\\.svg).*)',
+    '/((?!.*\\.txt|_next/static|_next/image|favicon\\.ico).*)',
   ],
 /*   matcher: ['/', '/((?!api|_next/static|_next/image|favicon.ico).*)'],
  */};
