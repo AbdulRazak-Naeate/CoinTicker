@@ -15,7 +15,7 @@ export function usePiNetwork() {
       script.onload = () => {
         if (window.Pi) {
           
-          window.Pi.init({ version: "2.0",sandbox: true });
+          window.Pi.init({ version: "2.0",sandbox: false });
           setSdkLoaded(true);
         }
       };
