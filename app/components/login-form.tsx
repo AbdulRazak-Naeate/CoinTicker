@@ -55,7 +55,14 @@ const handleLogin = async() => {
  
                 <Button type="button" variant="outline" className="w-full" onClick={()=> handleLogin()  } disabled={ loading || !sdkLoaded}>
                 <Pi strokeWidth={3} />
-                 {sdkLoaded ? 'Login with Pi Network' : 'Loading Pi SDK...'}     
+                 {loading ? (
+                    <span className="flex items-center justify-center">
+                      <span className="animate-spin h-4 w-4 border-b-2 border-primary rounded-full mr-2" />
+                      Authenticating...
+                    </span>
+                  ) : (
+                    sdkLoaded ? 'Login with Pi Network' : 'Loading Pi SDK...'
+                  )}
                 </Button>
                 {error && <p className="text-red-500">{error}</p>}
                 {user && <p className="text-green-600">Welcome, {user.username}</p>}
