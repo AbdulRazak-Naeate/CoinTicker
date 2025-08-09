@@ -5,9 +5,9 @@ import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
 import { Check } from "lucide-react"
 import { Button } from "../components/ui/button"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { cn } from "@/app/lib/utils"
 import { usePiNetwork } from "../hooks/usePiNetwork"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 const plans = [
   {
     name: "Free",
