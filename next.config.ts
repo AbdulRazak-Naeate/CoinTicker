@@ -61,7 +61,7 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: `
               default-src 'self';
-              script-src 'self' 'unsafe-eval' 'unsafe-inline' https://sdk.minepi.com https://vercel.live https://vercel.app cointickerapi.com testnet.cointickerapi.com;
+              script-src 'self' 'unsafe-eval' 'unsafe-inline' https://sdk.minepi.com https://vercel.live https://vercel.app https://cointickerapi.com https://testnet.cointickerapi.com;
               style-src 'self' 'unsafe-inline';
               img-src * blob: data:;
               font-src 'self' https: data:;
