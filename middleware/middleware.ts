@@ -1,9 +1,11 @@
+
 // middleware.ts
 import { NextResponse, type NextRequest } from "next/server";
 import { getCSPHeader } from "../app/lib/csp";
 
 export function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
+  console.log("MIDDLEWARE PATH", req.nextUrl.pathname);
 
   // --- BYPASS middleware for static assets & validation files ---
   // adjust as needed: this skips .txt, .svg, favicon, _next, static, api
