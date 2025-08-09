@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '../../components/ui/avatar'
 import CardList from '../../components/CardList'
 import { AppLineChart } from '../../components/AppLineChart'
 import { useAppSelector } from '../../store/hooks'
-import UserProfile from '@/app/components/UserProfile'
+import UserProfile from '../../components/UserProfile'
 const Page = () => {
 
   const { user } = useAppSelector((state) => state.piAuth);
