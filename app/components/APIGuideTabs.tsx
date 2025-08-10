@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
 import { Button } from "./ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@radix-ui/react-tabs";
 
 const codeSnippets = {
   javascript: `import axios from 'axios';
@@ -20,7 +20,7 @@ axios.get('${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/ticker?key=<APIkey>&from
 
 const fetchTicker = async () => {
   try {
-    const res = await axios.get('${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/ticker?key=APiKey&from=GHS&to=PI&amount=500');
+    const res = await axios.get('${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/ticker?key=<APiKey>&from=GHS&to=PI&amount=500');
     console.log(res.data);
   } catch (error) {
     console.error('Request failed', error);
