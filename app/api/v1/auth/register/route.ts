@@ -16,6 +16,7 @@ export async function POST(request: NextRequest) {
     try {
       body = await request.json();
     } catch (error : any) {
+      console.log("Error parsing JSON body:", error);
       return new Response(JSON.stringify({ error: error.message || "Invalid or empty JSON body" }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' },
