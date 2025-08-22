@@ -1,6 +1,6 @@
 import connectDB from "@/app/api/v1/lib/mongodb";
-import { SubscriptionService } from "@/app/lib/SubscriptionService";
 import { NextRequest } from "next/server";
+import { SubscriptionServices } from "../../../lib/SubscriptionServices";
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ key: string; userId: string }> }) {  
 
@@ -15,7 +15,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
 
   try {
-    const subscriptionService = SubscriptionService.getInstance();
+    const subscriptionService = SubscriptionServices.getInstance();
     const apiKey = await subscriptionService.regenerateApiKey(userId, key);
 
     return Response.json({ apiKey });

@@ -1,5 +1,5 @@
 import connectDB from "@/app/api/v1/lib/mongodb";
-import { SubscriptionServices } from "@/app/api/v1/lib/SubscriptionService";
+import { SubscriptionServices } from "@/app/api/v1/lib/SubscriptionServices";
 import { NextRequest } from "next/server";
 
 export async function PATCH(request: NextRequest) {
