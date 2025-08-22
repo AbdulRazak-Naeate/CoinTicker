@@ -10,7 +10,7 @@ async function startMonthlyReset() {
    // await SubscriptionServices.getInstance().resetFreePlanMonthly();
   });
 
-  console.log('Monthly reset cron job scheduled.');
+   console.log('Monthly reset cron job scheduled.');
 }
 
 startMonthlyReset();
