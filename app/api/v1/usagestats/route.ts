@@ -1,4 +1,4 @@
-import { SubscriptionServices } from "../lib/SubscriptionService";
+import { SubscriptionServices } from "../lib/SubscriptionServices";
 import connectDB from "../lib/mongodb";
 import { NextRequest } from "next/server";
 

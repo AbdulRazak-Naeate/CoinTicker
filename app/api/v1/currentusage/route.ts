@@ -1,5 +1,5 @@
 import { Usage } from "@/app/models/Usage";
-import { SubscriptionServices } from "../lib/SubscriptionService";
+import { SubscriptionServices } from "../lib/SubscriptionServices";
 
 export async function GET(request: Request, { params }: { params: Promise<{ userId: string } >}) {
   // For example, fetch data from your DB here    
