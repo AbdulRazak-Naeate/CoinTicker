@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import connectDB from '../../lib/mongodb';
-import { SubscriptionServices } from '../../lib/SubscriptionService';
+import { SubscriptionServices } from '../../lib/SubscriptionServices';
 
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
