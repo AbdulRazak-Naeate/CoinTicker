@@ -7,7 +7,8 @@ import "./globals.css";
 import { cookies } from "next/headers";
 import { ThemeProvider,  } from "./components/ui/providers/ThemeProvider";
 import { ReduxProvider } from "./components/ui/providers/ReduxProvider";
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "./components/ui/sonner";
+import { SidebarProvider } from "./components/ui/sidebar";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -20,7 +21,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "CoinTicker API",
-  description: "CoinTicker is a dynamic pricing and monitoring tool that provides current updates on the Pi price in relation to the product value in fiat, as provided by the merchant."
+  description: "CoinTicker is a dynamic pricing and monitoring tool that provides current updates on the Pi price in relation to the product value in fiat, as provided by the merchant.",
+    icons: {
+    icon: '/cointickerapilogo.png', // or '/my-logo.png'
+    
+  },
 };
 
 export default async function RootLayout({
@@ -33,6 +38,8 @@ export default async function RootLayout({
   const nonce =  (await cookies()).get('csp-nonce')?.value;
   //const isLoggedIn = !!cookieStore.get("auth_token"); // Or whatever you use
   console.log(cookieStore.get("auth_token"))
+    const defaultOpen = cookieStore.get("sidebar_state")?.value === "true"
+
    //if(!nonce) return <div>nonce not found</div> 
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
@@ -43,6 +50,8 @@ export default async function RootLayout({
       <body className="antialiased">
         
         <ReduxProvider>
+          <SidebarProvider defaultOpen={defaultOpen}>
+
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -53,6 +62,7 @@ export default async function RootLayout({
           <Toaster />
 
         </ThemeProvider>
+        </SidebarProvider>
         </ReduxProvider>
       </body>
     </html>

@@ -1,6 +1,5 @@
 'use client';
 
-import { formatDistanceToNow } from "date-fns";
 import { CardTitle } from "./ui/card";
 import { Separator } from "./ui/separator";
 import { Label } from "./ui/label";
@@ -10,6 +9,7 @@ import { IUser } from "../models/User";
 
 
 export default function UserProfile({ user }: { user: IUser }) {
+  console.log('isActive',user.isActive)
   if (!user) {
     return null;
   }
@@ -52,8 +52,7 @@ export default function UserProfile({ user }: { user: IUser }) {
               ? formatDistanceToNow(new Date(user.lastRequestDate), { addSuffix: true })
               : "Never"}
           </span>
-        </div> */}
-
+        </div> 
         <div className="flex items-center justify-between">
           <Label>Joined</Label>
           <span>
@@ -70,7 +69,8 @@ export default function UserProfile({ user }: { user: IUser }) {
               ? formatDistanceToNow(new Date(user.updatedAt), { addSuffix: true })
               : "Unknown"}
           </span>
-        </div>
+        </div>*/}
+
       </div>
     </div>
   );

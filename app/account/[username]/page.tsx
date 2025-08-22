@@ -4,17 +4,18 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { Sheet, SheetTrigger } from '../../components/ui/sheet'
 import { Button } from '../../components/ui/button'
 import EditUser from '../../components/EditUser'
-import { Avatar, AvatarFallback, AvatarImage } from '../../components/ui/avatar'
-import CardList from '../../components/CardList'
-import { AppLineChart } from '../../components/AppLineChart'
+import TransactionList from '../../components/TransactionList'
 import { useAppSelector } from '../../store/hooks'
 import UserProfile from '../../components/UserProfile'
+import AuthLayout from '@/app/components/AuthLayout'
 const Page = () => {
 
-  const { user } = useAppSelector((state) => state.piAuth);
+  const { user ,loading} = useAppSelector((state) => state.piAuth);
      console.log(user)
   return (
-    <div>
+
+     <AuthLayout defaultOpen={true}>
+              <div>
             <Breadcrumb>
             <BreadcrumbList>
                 <BreadcrumbItem>
@@ -45,7 +46,7 @@ const Page = () => {
     <h1 className='text-xl  font-semibold'>User Information</h1>
       <Sheet>
         <SheetTrigger asChild>
-            <Button>Edit User
+            <Button>Update
             </Button></SheetTrigger>
          <EditUser/>
        </Sheet>
@@ -74,36 +75,34 @@ const Page = () => {
     </div>
 
     </div>
-    {/*  CARD LIST  CONTAINER  */}
-    <div className='bg-primary-foreground p-4 rounded-lg'>
+   
+   {/*  <div className='bg-primary-foreground p-4 rounded-lg'>
      <CardList title="Latest Transactions" />
 
-   </div>
+   </div> */}
    </div>
 
     {/*  RIGHT  */}
    <div className='w--full xl:w-2/3 space-y-6'>
-     {/*  USER CARD  CONTAINER  */}
+
+      {/*  CARD LIST  CONTAINER  */}
       <div className='bg-primary-foreground p-4 rounded-lg space-y-2' >
-       <div className='flex items-center gap-2'>
-        <Avatar className='size-12'>   
-             <AvatarImage src='https://avatars.github.com/u/1486366'/>
-             <AvatarFallback>AR</AvatarFallback>
-        </Avatar>
-        <h1 className='text-xl font-semibold'>Abdul Razak</h1>
-       </div>
-       <p className='text-sm text-muted-foreground'>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolores dolore facilis, repellat maxime totam praesentium, velit id veniam nobis ab quos fugiat dolorem vel repellendus impedit. Nostrum quia dolores aspernatur!</p>
+
+        {user && !loading && <TransactionList user={ String(user.userId) } />}
       </div>
 
-      {/*   CHART CONTAINER  */}
+      {/*   CHART CONTAINER 
      <div className='bg-primary-foreground p-4 rounded-lg'>
         <h1 className='text-xl font-semibold'>User Activity</h1>
        <AppLineChart />
-     </div>
+     </div> */}
   </div>
 
     </div>
     </div>
+         
+       </AuthLayout>
+    
   )
 }
 

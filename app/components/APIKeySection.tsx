@@ -6,7 +6,7 @@ import APIGuideTabs from "./APIGuideTabs"
 import UsageCard from "./UsageCard"
 import { useEffect, useState } from "react"
 import { useAppDispatch, useAppSelector } from "../store/hooks"
-import { activateApiKey, createApiKey, deactivateApiKey, regenerateApiKey } from "../store/piAuthSlice"
+import { activateApiKey, createApiKey, regenerateApiKey } from "../store/piAuthSlice"
 import { toast } from "sonner"
 import { APIKey } from "../types/piAuth"
 import { cn } from "../lib/utils"
@@ -72,7 +72,7 @@ const APIKeySection = () => {
     toast( "API Key activated")
   }
   }
-  const handleDeactivateKey = async () => {
+  /* const handleDeactivateKey = async () => {
       
     try {
       if (!apiKey) return
@@ -88,7 +88,7 @@ const APIKeySection = () => {
     } finally {
       //setLoading(false)
     }
-  }
+  } */
 
   const handleCopy = () => {
     if (!apiKey) return
@@ -147,9 +147,9 @@ const APIKeySection = () => {
                 <Button onClick={handleRegenerateKey} variant="secondary" disabled={loading}>
                   <RefreshCcw className="w-4 h-4 mr-1" /> Regenerate
                 </Button>
-                <Button onClick={handleDeactivateKey} variant="destructive" disabled={loading}>
+                {/* <Button onClick={handleDeactivateKey} variant="destructive" disabled={loading}>
                   <ShieldOff className="w-4 h-4 mr-1" /> Deactivate
-                </Button>
+                </Button> */}
               </>
             ) : (
               <Button onClick={handleActivateKey} disabled={loading}>

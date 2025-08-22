@@ -3,9 +3,12 @@ import { Ticker } from "./ticker";
 import { withRateLimit } from "@/middleware/withRateLimit";
 import path from "path";
 import fs from 'fs/promises';
+import { withCors } from "../../lib/cors";
 
 
 export const GET = withRateLimit(async function GET(request: NextRequest) {
+
+
   const { searchParams } = new URL(request.url);
   const from = searchParams.get("from");
   const to = searchParams.get("to") || "PI";
@@ -35,19 +38,27 @@ export const GET = withRateLimit(async function GET(request: NextRequest) {
     if (rate.value <= 0) return NextResponse.json({ error: "Invalid fiat value" }, { status: 402 });
     if (piPrice <= 0) return NextResponse.json({ error: "Invalid pi price" }, { status: 401 });
 
-    const convertedPiValue = await ticker.convertCurrentPiValueinProvidedFiat(rate.value, piPrice);
+    const convertedPiValue = await ticker.convertCurrentPiValueinProvidedFiat(rate.value, piPrice); // Convert current Pi value equivalent to provided fiat
     const convertedAmountToPi = await ticker.convertFiattoPi(productAmount, convertedPiValue);
-
-    return NextResponse.json({
+    //const convertedPiToFiat   = await ticker.convertPitoFiat(productAmount, convertedPiValue);
+    /* return NextResponse.json({
       from,
       to,
       amount: productAmount,
       amountToPi: convertedAmountToPi,
       ["Pi-USD"]: piPrice,
       [`USD-${from}`]: rate.value,
-    });
+    }); */
+    return withCors(request, {
+      from,
+      to,
+      amount: productAmount,
+      amountToPi: convertedAmountToPi,
+      ["Pi-USD"]: piPrice,
+      [`USD-${from}`]: rate.value,
+    }, 200);
   } catch (err) {
     console.error(err);
-    return NextResponse.json({ error: "Error fetching data" }, { status: 500 });
+    return withCors(request, { error: "Error fetching data" }, 500);
   }
 });

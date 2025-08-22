@@ -20,31 +20,6 @@ export function LoginForm() {
   const { user, loading, error } = useAppSelector((state) => state.piAuth);
   const [ready, setReady] = useState(false);
 
- const onIncompletePaymentFound = async (payment: unknown) => {
-      console.log("onIncompletePaymentFound", payment);
-      const response = await axiosPiClient.post('/api/pi/incomplete', { payment }, config);
-   if (response.status === 200) {
-     const completedorder = response.data.completedorder;
-     console.log("Completed order:", completedorder);
-   }
-    }
-/*   const handleLogin = async () => {
-    //dispatch(authenticateWithPi());
-    if (typeof window !== "undefined" && window.Pi && typeof window.Pi.authenticate === "function") {
-      try {
-        const authResult = await window.Pi.authenticate(
-          ['payments', 'username', 'wallet_address'],
-          onIncompletePaymentFound // Callback for incomplete payments
-        );
-        console.log('authResult:', authResult);
-      } catch (err) {
-        console.error('Authentication failed:', err);
-      }
-    } else {
-      console.error('Pi SDK is not loaded.');
-    }
-  } */
-  
   useEffect(() => {
     console.log("SDK Loaded: ", sdkLoaded);
     if (sdkLoaded) setReady(true);

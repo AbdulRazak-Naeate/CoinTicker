@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import SubscriptionPlans from "../components/SubscriptionPlans";
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "../store/hooks";
+import { useEffect, useState } from "react";
 
  // Import showAuthLayout action creator if needed
      
@@ -16,7 +17,14 @@ export default function ApiLandingPage() {
      const { user } = useAppSelector((state) => state.piAuth);
      const router = useRouter();
      
-    
+      const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
+
+  if (!hydrated) return null; // Prevents hydration mismatch
+
   return (
     <section className="min-h-screen  bg-background py-20 px-6 md:px-16">
       

@@ -9,8 +9,9 @@ interface UsageData {
     today: number;
     thisMonth: number;
     total: number;
+    remainingMonthCredits: number;
   };
-  remainingCredits: number;
+  remainingMonthCredits: number;
 }
 
 export default function UsageCard({ userId }: { userId: string }) {
@@ -20,10 +21,12 @@ export default function UsageCard({ userId }: { userId: string }) {
   useEffect(() => {
     const fetchUsage = async () => {
       try {
-        const res = await fetch(`http://localhost:3000/api/usagestats/${userId}`, {
+        const res = await fetch(`/api/v1/usagestats/${userId}`, {
           cache: 'no-store',
         });
         const usage = await res.json();
+            console.log("data", usage)
+
         setData(usage);
       } catch (error) {
         console.error('Failed to fetch usage stats:', error);
@@ -36,7 +39,7 @@ export default function UsageCard({ userId }: { userId: string }) {
       return;
     }
     fetchUsage();
-  }, [userId]);
+  }, [userId,]);
 
   return (
     <Card className="w-full  shadow-md rounded-2xl">
@@ -66,7 +69,7 @@ export default function UsageCard({ userId }: { userId: string }) {
 
              <div>
               <div className="text-sm text-muted-foreground">Remaining Credits</div>
-              <div className="text-lg font-medium">{data.remainingCredits}</div>
+              <div className="text-lg font-medium">{data.usage.remainingMonthCredits}</div>
             </div>
             
           </div>

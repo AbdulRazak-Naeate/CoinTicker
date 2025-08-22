@@ -1,8 +1,10 @@
+import { NextRequest } from "next/server";
+import { withCors } from "../../lib/cors";
 import { startCronJob } from "../lib/utils/cron";
 
 let cronStarted = false;
 
-export function GET() {
+export function GET(request: NextRequest) {
  if (!cronStarted) {
     startCronJob();
     cronStarted = true;
@@ -12,5 +14,5 @@ export function GET() {
   }
 
 
-  return new Response('Cron started');
+  return withCors(request, { message: "Cron job started" }, 200);
 }

@@ -25,8 +25,9 @@ export class SubscriptionServices {
       pro: 20000,
       enterprise: Infinity
     };
-    return limits[plan];
+    return limits[plan.toLocaleLowerCase() as SubscriptionPlan];
   }
+
 
   async upgradePlan(userId: string, newPlan: SubscriptionPlan): Promise<void> {
     await User.findByIdAndUpdate(userId, { subscriptionPlan: newPlan });
@@ -45,7 +46,7 @@ export class SubscriptionServices {
     if (!userDoc) throw new Error('User not found');
     
     const user = userDoc.toObject() as IUser;
-    return Math.max(0, this.getPlanLimit(user.subscriptionPlan) - await this.getCurrentUsage(userId));
+    return Math.max(0, this.getPlanLimit(user.subscriptionPlan) - await this.getUsageStats(userId).then((usage) => usage.total));
   }
 
   async createApiKey(userId: string): Promise<string> {
@@ -138,6 +139,7 @@ async activateApikey(userId: string, key: string): Promise<APIKeyType> {
     today: number;
     thisMonth: number;
     total: number;
+    remainingMonthCredits: number;
   }> {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -159,11 +161,22 @@ async activateApikey(userId: string, key: string): Promise<APIKeyType> {
         userId: new mongoose.Types.ObjectId(userId)
       })
     ]);
-
+        const userDoc = await User.findById(userId);
+        if (!userDoc) throw new Error('User not found');
+        const user = userDoc.toObject() as IUser;
+        console.log(user.subscriptionPlan)
+    console.log('Usage stats:', {
+      today: todayCount,
+      thisMonth: monthCount,
+      total: totalCount,
+      remainingMonthCredits:  this.getPlanLimit(user.subscriptionPlan) - monthCount
+    });
+    
     return {
       today: todayCount,
       thisMonth: monthCount,
-      total: totalCount
+      total: totalCount,
+      remainingMonthCredits:  this.getPlanLimit(user.subscriptionPlan) - monthCount
     };
   }
 }

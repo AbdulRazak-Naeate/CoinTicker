@@ -58,6 +58,12 @@ export class Ticker {
       
       return productAmount/PiValueinProvidedFiat //return the product amount in pi.
     }
+
+    async convertPitoFiat (productAmount: number,PiValueinProvidedFiat: number): Promise<number>{
+
+      return productAmount*PiValueinProvidedFiat //return the Pi amount in fiat.
+    }
+     
      
 }
   

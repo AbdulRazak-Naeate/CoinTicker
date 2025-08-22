@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 import { usePiNetwork } from "../hooks/usePiNetwork";
 import LoginPage from "../login/page";
 import { useAppSelector } from "../store/hooks";
-import AppSidebar from "./AppSidebar";
 import Navbar from "./Navbar";
 import { SidebarProvider } from "./ui/sidebar";
+import AppSidebar from "./ui/AppSidebar";
 
 
 interface AuthLayoutProps {
@@ -36,13 +36,12 @@ interface AuthLayoutProps {
     );
   }
   const isLoggedIn = !!user;
+  
   if (!isLoggedIn){
     return (
-      <SidebarProvider defaultOpen={defaultOpen}>
         <main className="w-full">
           <LoginPage />
         </main>
-      </SidebarProvider>
     );
   }
   

@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
      console.log("metadata", metadata)
      const user = metadata.user;
      const plan = metadata.plan;
-     
+     const amount = metadata.amount;
      const userId = user.userId
      const username =  user.username
      
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     }
     console.log("username", username)
     console.log("userId", userId)
-   const savedPayment = {user:userId,username:username, plan:plan, quantity: 1, status: "Pending", pi_payment_id: paymentId, txid: "null", createdAt: new Date(), updatedAt: new Date()}
+   const savedPayment = {user:userId,username:username, plan:plan,amount:amount, quantity: 1, status: "Pending", pi_payment_id: paymentId, txid: "null", createdAt: new Date(), updatedAt: new Date()}
        console.log("savedPayment", savedPayment)
      Order.create(savedPayment)
   // Store this info temporarily or log it

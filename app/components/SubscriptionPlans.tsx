@@ -13,7 +13,6 @@ import Ticker from "./Ticker";
 import { Tickerts } from "./Tickerts";
 import { useRouter } from "next/navigation";
  // if you use the classnames util from ShadCN
- 
  const plans = [
   {
     name: "Free",
@@ -23,6 +22,7 @@ import { useRouter } from "next/navigation";
     buttonText: "Get Started",
     highlighted: false,
   },
+  
   {
     name: "Pro",
     price: 120, /*  in GHS */
@@ -103,6 +103,7 @@ export default function SubscriptionPlans() {
     }},[]) */
 
     useEffect(() => {
+      //const ticker = cointickerapi.getTicker();
     if (typeof window.Pi !== "undefined") {
       window.Pi.init({ version: "2.0" ,sandbox: process.env.NODE_ENV !== 'production' });
       const onIncompletePaymentFound = (payment: any) => {

@@ -48,11 +48,9 @@ const Navbar = () => {
   <DropdownMenuContent sideOffset={10}>
     <DropdownMenuLabel>My Account</DropdownMenuLabel>
     <DropdownMenuSeparator />
-    <DropdownMenuItem > 
-     <Link href={`/users/${user?.username}`}><User className='h-[1.2rem] w-[1.2rem] mr-2'/> Profile</Link>
-      
+    <DropdownMenuItem > <Link href={`/account/${user?.username}`}><User className='h-[1.2rem] w-[1.2rem] mr-2'/> Profile</Link>
       </DropdownMenuItem>
-    <DropdownMenuItem><Settings className='h-[1.2rem] w-[1.2rem] mr-2'/> Settings</DropdownMenuItem>
+    <DropdownMenuItem><Link href={`/settings`}><Settings className='h-[1.2rem] w-[1.2rem] mr-2'/> Settings</Link></DropdownMenuItem>
     <DropdownMenuItem variant='destructive'  onClick={()=>{handleLogout()}}><LogOut className='h-[1.2rem] w-[1.2rem] mr-2' /> Log out</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>

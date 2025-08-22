@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 
 import { Button } from "./ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@radix-ui/react-tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 
 const codeSnippets = {
   javascript: `import axios from 'axios';
@@ -137,23 +137,20 @@ export default function APIGuideTabs() {
           <p className="text-sm text-muted-foreground mb-2">
             The API returns a JSON object with the following properties:
           </p>
-          <pre>
-            <code>
-              <p>
-                {
-                  `
-                  {
-                    "from": "GHS",
-                    "to": "PI",
-                    "amount": 345,
-                    "amountToPi": 59.50461117617332,
-                    "Pi-USD": 0.5629,
-                    "USD-GHS": 10.3
-                  }`
-                }
-              </p>
-            </code>
-          </pre>
+          <div className="text-left">
+            <pre className="overflow-x-auto whitespace-pre max-w-full">
+              <code>
+                {`{
+  "from": "GHS",
+  "to": "PI",
+  "amount": 345,
+  "amountToPi": 59.50,
+  "Pi-USD": 0.5629,
+  "USD-GHS": 10.3
+}`}
+              </code>
+            </pre>
+          </div>
         </div>
       </CardContent>
     </Card>

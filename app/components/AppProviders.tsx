@@ -3,7 +3,7 @@ import { Provider } from 'react-redux';
 import { ThemeProvider } from 'next-themes';
 import { store } from '../store';
 import { SidebarProvider } from './ui/sidebar';
-import AppSidebar from './AppSidebar';
+import AppSidebar from './ui/AppSidebar';
 import Navbar from './Navbar';
 import LoginPage from '../login/page';
 

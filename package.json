@@ -35,6 +35,7 @@
     "axios": "^1.9.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cointickerapi": "^1.0.0",
     "date-fns": "^3.6.0",
     "framer-motion": "^12.22.0",
     "lucide-react": "^0.507.0",

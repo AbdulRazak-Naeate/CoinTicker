@@ -1,5 +1,4 @@
-import { Usage } from "@/app/models/Usage";
-import { SubscriptionServices } from "../../lib/SubscriptionService";
+import { SubscriptionServices } from "../../lib/SubscriptionServices";
 import connectDB from "../../lib/mongodb";
 import { NextRequest } from "next/server";
 
@@ -16,17 +15,19 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   try {
     const subscribeService = SubscriptionServices.getInstance();
       const usage = await subscribeService.getUsageStats(userId);
-    
+      const remainingCredits = await subscribeService.getRemainingCredits(userId);
+      console.log('Remaining credits:', remainingCredits);
+         console.log('Usage stats:', usage);
     if (!usage) {
       return Response.json(
         { error: 'API key not found' },
         { status: 404 }
       );
     }
-    const remainingCredits = await subscribeService.getRemainingCredits(userId);
-    console.log('Usage  found:', Usage.length);
+    //const remainingCredits = await subscribeService.getRemainingCredits(userId);
+    console.log('Usage  found:', usage);
 
-    return Response.json({ usage ,remainingCredits});
+    return Response.json({ usage });
   } catch (error) {
     console.error('API key retrieval error:', error);
     return Response.json(
