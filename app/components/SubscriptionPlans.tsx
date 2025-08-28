@@ -22,6 +22,14 @@ import { useRouter } from "next/navigation";
     buttonText: "Get Started",
     highlighted: false,
   },
+  {
+    name: "Basic",
+    price: 1,
+    description: "For developers exploring our API.",
+    features: ["500 requests/month", "Basic support", "Community access"],
+    buttonText: "Get Started",
+    highlighted: false,
+  },
   
   {
     name: "Pro",
