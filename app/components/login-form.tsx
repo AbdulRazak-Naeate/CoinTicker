@@ -53,7 +53,7 @@ const handleLogin = async() => {
             <div className="grid gap-6">
               <div className="flex flex-col gap-4">
  
-                <Button type="button" variant="outline" className="w-full" onClick={()=> handleLogin()  } disabled={ loading || !sdkLoaded}>
+                <Button type="button" variant="outline" className="w-full" onClick={()=> handleLogin()  } disabled={ /* loading || */ !sdkLoaded}>
                 <Pi strokeWidth={3} />
                  {loading ? (
                     <span className="flex items-center justify-center">

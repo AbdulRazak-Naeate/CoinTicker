@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import Ticker from "./Ticker";
 import { Tickerts } from "./Tickerts";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
  // if you use the classnames util from ShadCN
  const plans = [
   {
@@ -24,16 +25,16 @@ import { useRouter } from "next/navigation";
   },
   {
     name: "Basic",
-    price: 1,
+    price: 20,
     description: "For developers exploring our API.",
-    features: ["500 requests/month", "Basic support", "Community access"],
+    features: ["1000 requests/month", "Basic support", "Community access"],
     buttonText: "Get Started",
     highlighted: false,
   },
   
   {
     name: "Pro",
-    price: 120, /*  in GHS */
+    price: 1, /*  in GHS */
     description: "For growing teams and production use.",
     features: ["20,000 requests/month", "Email support", "Access to analytics"],
     buttonText: "Upgrade to Pro",
@@ -143,10 +144,12 @@ const createPayment = async (plan: typeof plans[number]) => {
     }
       const price = await tickerts.getTicker("GHS",  plan.price)
     console.log("Price in Pi:", price);
+    
     const paymentData = {
        amount: price?.amountToPi, memo: "Upgrade to " + plan.name, metadata: { plan: plan.name, user: user }
     };
-           
+
+    toast.info(JSON.stringify(paymentData) + " Pi will be deducted from your Pi wallet.", {duration: 8000})
 
 
 
