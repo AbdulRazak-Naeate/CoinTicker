@@ -34,7 +34,7 @@ import { toast } from "sonner";
   
   {
     name: "Pro",
-    price: 1, /*  in GHS */
+    price: 120, /*  in GHS */
     description: "For growing teams and production use.",
     features: ["20,000 requests/month", "Email support", "Access to analytics"],
     buttonText: "Upgrade to Pro",

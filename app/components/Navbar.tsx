@@ -41,7 +41,7 @@ const Navbar = () => {
     
        <DropdownMenuTrigger asChild> 
             <Avatar>
-            <AvatarImage src="https://github.com/shadcn.png" />
+            <AvatarImage src="/favicon.ico" />
             <AvatarFallback>CN</AvatarFallback>
             </Avatar>
         </DropdownMenuTrigger>

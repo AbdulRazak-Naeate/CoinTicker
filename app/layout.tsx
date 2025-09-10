@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   title: "CoinTicker API",
   description: "CoinTicker is a dynamic pricing and monitoring tool that provides current updates on the Pi price in relation to the product value in fiat, as provided by the merchant.",
     icons: {
-    icon: '/cointickerapilogo.png', // or '/my-logo.png'
+    icon: '/favicon.ico', // or '/my-logo.png'
     
   },
 };
