@@ -4,7 +4,7 @@ import AuthLayout from "../components/AuthLayout";
 export default function page() {
     return (
         <div>
-            <AuthLayout defaultOpen={false} >
+            <AuthLayout>
               {/* Add children here or leave empty fragment if nothing to render */}
               <>
               </>

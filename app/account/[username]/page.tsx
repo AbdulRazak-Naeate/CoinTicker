@@ -14,7 +14,7 @@ const Page = () => {
      console.log(user)
   return (
 
-     <AuthLayout defaultOpen={true}>
+     <AuthLayout >
               <div>
             <Breadcrumb>
             <BreadcrumbList>

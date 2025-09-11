@@ -22,10 +22,10 @@ const APIKeySection = () => {
       /* const res = await axiosClient.post("/api/auth/keys",{userId:user?.userId})
       
       const data = await res.data */
-     if (user) {
+     if (user && user.email) {
+        
         dispatch(createApiKey( user.userId /**/))
       }
-      
 
        if(!loading && apikey) setApiKey(apikey)
 
@@ -137,7 +137,7 @@ const APIKeySection = () => {
         </CardContent>
         <CardFooter className="flex gap-2 flex-wrap">
           {!apiKey ? (
-            <Button onClick={handleCreateKey} disabled={loading}>
+            <Button onClick={() => { handleCreateKey() }} disabled={loading}>
               Create API Key
             </Button>
           ) : (
