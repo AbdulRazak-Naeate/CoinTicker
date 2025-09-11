@@ -6,16 +6,14 @@ import { usePiNetwork } from "../hooks/usePiNetwork";
 import LoginPage from "../login/page";
 import { useAppSelector } from "../store/hooks";
 import Navbar from "./Navbar";
-import { SidebarProvider } from "./ui/sidebar";
 import AppSidebar from "./ui/AppSidebar";
 
 
 interface AuthLayoutProps {
     children: React.ReactNode;
-    defaultOpen: boolean;
   }
   
-  export default function AuthLayout({ children, defaultOpen }: AuthLayoutProps) {
+  export default function AuthLayout({ children}: AuthLayoutProps) {
    const { sdkLoaded } = usePiNetwork()
   const { user } = useAppSelector((state) => state.piAuth);
 
@@ -47,13 +45,13 @@ interface AuthLayoutProps {
   
   
   return /* isLoggedIn ? */ (
-    <SidebarProvider defaultOpen={defaultOpen}>
+      <>
       <AppSidebar />
       <main className="w-full">
         <Navbar />
         <div className="px-4">{children}</div>
       </main>
-    </SidebarProvider>
+      </>
   ) /* : (
     <SidebarProvider defaultOpen={true}>
       <main className="w-full">
