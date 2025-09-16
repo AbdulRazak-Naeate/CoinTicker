@@ -10,6 +10,8 @@ import { activateApiKey, createApiKey, regenerateApiKey } from "../store/piAuthS
 import { toast } from "sonner"
 import { APIKey } from "../types/piAuth"
 import { cn } from "../lib/utils"
+/* import { Sheet, SheetTrigger } from "./ui/sheet"
+import EditUser from "./EditUser" */
 
 const APIKeySection = () => {
      const [apiKey, setApiKey] = useState<APIKey | null>(null)
@@ -20,11 +22,17 @@ const APIKeySection = () => {
    // setLoading(true)
     try {
       /* const res = await axiosClient.post("/api/auth/keys",{userId:user?.userId})
-      
+      c
       const data = await res.data */
      if (user && user.email) {
-        
-        dispatch(createApiKey( user.userId /**/))
+          if(user._id) {
+             console.log("User ID:", user._id);
+             
+             dispatch(createApiKey( user._id.toString() /**/))
+          }
+      }else{
+        toast("Error",{description: "Update email and try again." })
+        return
       }
 
        if(!loading && apikey) setApiKey(apikey)
@@ -95,6 +103,26 @@ const APIKeySection = () => {
     navigator.clipboard.writeText(apiKey.key)
     toast( "Copied to clipboard")
   }
+
+   
+/* const ShowUserUpdate = () => {
+  return (
+    <>
+      {user && user.email ? (
+        <Button onClick={() => { handleCreateKey() }} disabled={loading}>
+          Create API Key
+        </Button>
+      ) : (
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button>Create Key</Button>
+          </SheetTrigger>
+            <EditUser />
+        </Sheet>
+      )}
+    </>
+  );
+}; */
    useEffect(() => {
     console.log("API Key:", apikey)
     console.log("user:",  user?.userId)
@@ -137,9 +165,10 @@ const APIKeySection = () => {
         </CardContent>
         <CardFooter className="flex gap-2 flex-wrap">
           {!apiKey ? (
-            <Button onClick={() => { handleCreateKey() }} disabled={loading}>
-              Create API Key
-            </Button>
+           /*  <ShowUserUpdate/> */
+              <Button onClick={() => { handleCreateKey() }} disabled={loading}>
+          Create API Key
+        </Button>
           ) : (
             <>
             {apiKey.isActive ? (

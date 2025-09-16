@@ -21,7 +21,7 @@ export interface IUser {
 
 const userSchema = new mongoose.Schema<IUser>({
     uid: { type: String, required: true, unique: true },
-    email: { type: String, required: true, unique: true },
+    email: { type: String, unique: true },
    /*  password: { type: String },
     piWallet: { type: String }, */
     scopes: [String],
@@ -39,10 +39,10 @@ const userSchema = new mongoose.Schema<IUser>({
 });
 
 // Email validation
-userSchema.path('email').validate(async function(email: string) {
+/* userSchema.path('email').validate(async function(email: string) {
   const emailCount = await mongoose.models.User.countDocuments({ email });
   return !emailCount;
-}, 'Email already exists');
+}, 'Email already exists'); */
 
 const user = mongoose.models.User || mongoose.model<IUser>('User', userSchema);
 export const User =  user;

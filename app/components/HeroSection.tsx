@@ -13,9 +13,10 @@ interface DashboardHeroProps {
 }
 
 export default function HeroSection({ username, plan }: DashboardHeroProps) {
-    const {user} = useAppSelector((state) => state.piAuth);
+    const {user,apikey,loading} = useAppSelector((state) => state.piAuth);
 
    const [open, setOpen] = useState(false);
+
    const router =  useRouter();
   // Function to trigger the Sheet conditionally
   const triggerSheet = () => {
@@ -50,12 +51,12 @@ export default function HeroSection({ username, plan }: DashboardHeroProps) {
           </div>
         </div>
 
-        <div className="flex flex-col items-start md:items-end gap-2">
+         { !loading && !apikey ? <div className="flex flex-col items-start md:items-end gap-2">
           <p className="text-sm text-muted-foreground">Need a new API key?</p>
 {/*           <Button size="sm" className="bg-secondary text-white">
  */}            <div className="flex items-center gap-1">
               <Sheet open={open} onOpenChange={setOpen}>
-                    <Button onClick={()=>{triggerSheet()}}>              <Sparkles className="w-4 h-4" />
+                 <Button onClick={()=>{triggerSheet()}}>              <Sparkles className="w-4 h-4" />
                      Generate API Key</Button>
                {user && <EditUser />}
               </Sheet>
@@ -64,7 +65,7 @@ export default function HeroSection({ username, plan }: DashboardHeroProps) {
 
             </div>
          {/*  </Button> */}
-        </div>
+        </div>:""}
       </div>
     </section>
   );

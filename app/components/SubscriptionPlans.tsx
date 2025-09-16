@@ -23,6 +23,7 @@ import { useRouter } from "next/navigation";
     highlighted: false,
   },
   
+  
   {
     name: "Pro",
     price: 120, /*  in GHS */
@@ -57,6 +58,7 @@ export default function SubscriptionPlans() {
 
 
   useEffect(() => {
+    
     if (loading) return;
     if (user && user.userId) {
       console.log("User authenticated:", user);
@@ -100,15 +102,35 @@ export default function SubscriptionPlans() {
       }
     } else {
       console.log("Pi SDK not loaded");
-    }},[]) */
-
+    }},[]) 
+ const checkInCompletePayment=useCallback(async () => {
+    if (!user || !user._id) {
+      console.error("User not authenticated");
+      return;
+    }
+    try {
+      const res = await axiosClient.get(`api/v1/pi/incomplete/${user._id}`, config);
+      console.log(res);
+    } catch (error) {
+      console.error("Error fetching incomplete payments:", error);
+    }
+  }, [user]);*/
     useEffect(() => {
+
+   /*  if (!isIncompletepaymentChecked) {
+      checkInCompletePayment();
+    } */
       //const ticker = cointickerapi.getTicker();
     if (typeof window.Pi !== "undefined") {
       window.Pi.init({ version: "2.0" ,sandbox: process.env.NODE_ENV !== 'production' });
       const onIncompletePaymentFound = (payment: any) => {
-        console.warn("Incomplete payment found:", payment);
-      };
+      if (payment && payment.length > 0) {
+        console.log("Incomplete payment found:", payment);
+        payment.forEach((p: any) => {
+          axiosClient.post('/api/v1/pi/complete', { paymentId: p.paymentId, txid: p.txid, userId: user ? user.userId : '' }, config);
+        });
+      }
+    };
       window.Pi
         .authenticate(["payments","username","wallet_address"], onIncompletePaymentFound)
         .then((auth) => {
@@ -119,7 +141,8 @@ export default function SubscriptionPlans() {
         })
         .catch((err) => console.error("Auth error:", err));
     }
-  }, []);
+    
+  }, );
 
 const createPayment = async (plan: typeof plans[number]) => {
   /*   const paymentData = {
@@ -158,8 +181,14 @@ const createPayment = async (plan: typeof plans[number]) => {
     try {
       
       if (window.Pi) {
+        console.log("Creating payment with data:", paymentData);
+        
         const payment = await window.Pi.createPayment(paymentData, callbacks);
         console.log("Payment resolved:", payment);
+        if (payment.onIncompletePaymentFound.length > 0) {
+          console.warn("Incomplete payment found:", payment.onIncompletePaymentFound);
+          
+        }
       } else {
         console.error("Pi SDK not loaded");
       }
@@ -169,6 +198,7 @@ const createPayment = async (plan: typeof plans[number]) => {
   };
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto p-6">
+     
       {plans.map((plan) => (
         <Card
           key={plan.name}

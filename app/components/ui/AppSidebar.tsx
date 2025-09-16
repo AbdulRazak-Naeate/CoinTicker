@@ -1,18 +1,27 @@
 "use client"
-import { Home, HelpCircle, User2, ChevronUp,CalendarClock, Webhook, User } from "lucide-react";
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarSeparator, useSidebar } from "./sidebar";
+import { Home, User2, ChevronUp,CalendarClock, Webhook, User } from "lucide-react";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarSeparator, useSidebar } from "./sidebar";
 import Image from "next/image";
 import { DropdownMenu, DropdownMenuTrigger } from "./dropdown-menu";
 import { DropdownMenuContent, DropdownMenuItem } from "@radix-ui/react-dropdown-menu";
-import { useAppSelector } from "../../store/hooks";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { logoutFromServer } from "@/app/store/piAuthSlice";
     
     
 const AppSidebar = () => {
   const router = useRouter();
   const { state} = useSidebar();
 
+    const dispatch = useAppDispatch();
+  
+const handleLogout = () => {
+    console.log('Logging out...');
+    dispatch(logoutFromServer());
+    
+
+  };
   const { user } = useAppSelector((state) => state.piAuth);
 
     const [items] = useState([
@@ -22,8 +31,8 @@ const AppSidebar = () => {
        /*  { name: "Settings",url: "/settings", icon: Settings }, */
         /* { name: "Reports", url: "/reports", icon: ListOrdered }, */
         { name: "Account", url: `/account/${user?.username}`, icon: User },
-        { name: "Help", url: "/help", icon: HelpCircle },
-       /*  { name: "Logout",url: "/logout", icon: LogOut }, */
+        /*  { name: "Help", url: "/help", icon: HelpCircle },
+       { name: "Logout",url: "/logout", icon: LogOut }, */
     ]);
     
     const handleNavigation = (url: string) => {
@@ -48,7 +57,7 @@ const AppSidebar = () => {
            <SidebarContent>
 
               <SidebarGroup>
-                <SidebarGroupLabel>Menu</SidebarGroupLabel>
+             {/*    <SidebarGroupLabel>Menu</SidebarGroupLabel> */}
                 <SidebarGroupContent>
                     <SidebarMenu>
                         {items.map((item) => (
@@ -78,14 +87,14 @@ const AppSidebar = () => {
                     <DropdownMenuTrigger asChild>
                         <SidebarMenuButton >
                             <User2 className="w-4 h-4" />
-                            <span>Abdul Razak</span>
+                            <span>{user?.username}</span>
                             <ChevronUp className="ml-auto" />
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                         <DropdownMenuItem>Account</DropdownMenuItem>
                         <DropdownMenuItem>Settings</DropdownMenuItem>
-                        <DropdownMenuItem>Sign Out</DropdownMenuItem>
+                    <DropdownMenuItem className="text-destructive cursor-pointer" onClick={()=>{handleLogout()}}>Sign Out</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                  </SidebarMenuItem>
