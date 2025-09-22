@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '../../lib/mongodb';
 import { platformAPIClient } from '../../services/platformApiClient';
 import { SubscriptionServices } from '../../lib/SubscriptionServices';
-import { User } from '@/app/models/User';
+import { User } from '@/models/User';
 
 
 

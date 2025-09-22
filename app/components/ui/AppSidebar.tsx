@@ -7,7 +7,7 @@ import { DropdownMenuContent, DropdownMenuItem } from "@radix-ui/react-dropdown-
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { logoutFromServer } from "@/app/store/piAuthSlice";
+import { logoutFromServer } from "@/store/piAuthSlice";
     
     
 const AppSidebar = () => {

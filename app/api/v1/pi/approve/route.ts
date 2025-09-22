@@ -1,4 +1,4 @@
-import { Order } from "@/app/models/Order"
+import { Order } from "@/models/Order"
 import { NextRequest, NextResponse } from "next/server"
 import { platformAPIClient } from "../../services/platformApiClient"
 import connectDB from "../../lib/mongodb"

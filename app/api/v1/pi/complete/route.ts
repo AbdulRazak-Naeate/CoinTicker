@@ -1,7 +1,8 @@
-import { platformAPIClient } from "@/app/api/v1/services/platformApiClient";
-import { Order } from "@/app/models/Order";
-import { User } from "@/app/models/User";
+import { platformAPIClient } from "@/api/v1/services/platformApiClient";
+import { Order } from "@/models/Order";
+import { User } from "@/models/User";
 import { NextResponse } from "next/server"
+
 
 export async function POST(req: Request) {
   try {

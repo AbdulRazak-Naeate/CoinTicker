@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Ticker } from "./ticker";
-import { withRateLimit } from "@/middleware/withRateLimit";
 import path from "path";
 import fs from 'fs/promises';
 import { withCors } from "../../lib/cors";
+import { withRateLimit } from "../../../../middleware/withRateLimit";
 
 
 export const GET = withRateLimit(async function GET(request: NextRequest) {
@@ -53,8 +53,8 @@ export const GET = withRateLimit(async function GET(request: NextRequest) {
       from,
       to,
       amount: productAmount,
-      amountToPi: convertedAmountToPi,
-      ["Pi-USD"]: piPrice,
+      convertedAmount: convertedAmountToPi,
+      [`${to}-USD`]: piPrice,
       [`USD-${from}`]: rate.value,
     }, 200);
   } catch (err) {

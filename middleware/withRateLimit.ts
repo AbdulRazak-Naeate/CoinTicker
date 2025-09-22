@@ -1,15 +1,15 @@
 // /middleware/withRateLimit.ts
 import { NextRequest, NextResponse } from 'next/server';
-import { APIKey } from '@/app/models/APIKey';
-import { SubscriptionService } from '@/app/lib/SubscriptionService';
 import { withLogger } from './logger';
-import { sendEmail } from '@/app/api/v1/lib/EmailService';
-import connectDB from '@/app/api/v1/lib/mongodb';
+import connectDB from '@/api/v1/lib/mongodb';
+import { SubscriptionService } from '@/lib/SubscriptionService';
+/* import { sendEmail } from '@/api/v1/lib/EmailService';
+ */import { APIKey } from '@/models/APIKey';
 
 export function withRateLimit(
-  handler: (req: NextRequest, context: any) => Promise<NextResponse>
+  handler: (req: NextRequest, context: unknown) => Promise<NextResponse>
 ) {
-  return async (req: NextRequest, context: any) => {
+  return async (req: NextRequest, context: unknown) => {
     await connectDB();
         const { searchParams } = new URL(req.url);
 
@@ -36,7 +36,7 @@ export function withRateLimit(
       if (remainingCredits <= 0) {
         return NextResponse.json({ error: 'Rate limit exceeded' }, { status: 429 });
       }
-      console.log('User:',  subscriptionService.getPlanLimit(user.subscriptionPlan));
+      console.log('User:',  subscriptionService.getPlanLimit(user.subscriptionPlan));/* 
       const checkAndSendEmail = async () => {
         const balance = remainingCredits / subscriptionService.getPlanLimit(user.subscriptionPlan);
         const percentage = Math.floor(balance * 100);
@@ -88,11 +88,11 @@ export function withRateLimit(
             </div>`
           );
         }
-      };
-    //  await checkAndSendEmail();
-      
-      // Wrap handler with logger
-      const loggedHandler = withLogger(
+    };
+    await checkAndSendEmail();
+     */
+    // Wrap handler with logger
+    const loggedHandler = withLogger(
         async (req: NextRequest) => {
           const response = await handler(req, context);
           response.headers.set(

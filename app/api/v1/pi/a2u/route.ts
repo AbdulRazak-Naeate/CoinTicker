@@ -1,8 +1,8 @@
 import { NextResponse,NextRequest } from "next/server";
 import PiNetwork from "pi-backend";
 import connectDB from "../../lib/mongodb";
-import { Payment } from "@/app/models/Payment";
-import { Order } from "@/app/models/Order";
+import { Payment } from "@/models/Payment";
+import { Order } from "@/models/Order";
 export async function POST(req: NextRequest) {
     await connectDB();
   

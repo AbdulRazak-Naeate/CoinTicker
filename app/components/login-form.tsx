@@ -8,10 +8,7 @@ import { Pi } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { authenticateWithPi } from "../store/piAuthSlice";
-import { APIKey, AuthResult } from "../types/piAuth";
-import { axiosClient, axiosPiClient, config } from "../lib/axiosClient";
-/* import { IUser } from "../models/User";
- */
+
 interface LoginFormProps {
   onLogin: () => void;
 }
@@ -73,8 +70,8 @@ const handleLogin = async() => {
         </CardContent>
       </Card>
       <div className="text-muted-foreground *:[a]:hover:text-primary text-center text-xs text-balance *:[a]:underline *:[a]:underline-offset-4">
-        By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
-        and <a href="#">Privacy Policy</a>.
+        By clicking continue, you agree to our <a href="/privacy">Terms of Service</a>
+        and <a href="/privacy">Privacy Policy</a>.
       </div>
     </div>
   )

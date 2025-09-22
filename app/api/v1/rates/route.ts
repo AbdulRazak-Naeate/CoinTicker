@@ -1,9 +1,9 @@
 import { NextRequest,  } from "next/server";
-import { withRateLimit } from "@/middleware/withRateLimit";
 import path from "path";
 import fs from 'fs/promises';
 import { Ticker } from "../ticker/ticker";
 import { withCors } from "../../lib/cors";
+import { withRateLimit } from "middleware/withRateLimit";
 
 
 export const GET = withRateLimit(async function GET(request: NextRequest) {

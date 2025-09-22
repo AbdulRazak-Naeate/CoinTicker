@@ -1,4 +1,4 @@
-import { APIKey } from "@/app/models/APIKey";
+import { APIKey } from "@/models/APIKey";
 import { NextRequest } from "next/server";
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ userId: string }> }) {

@@ -29,7 +29,8 @@ const userSchema = new mongoose.Schema<IUser>({
     subscriptionPlan: { 
         type: String, 
         enum: ['free', 'pro', 'enterprise'],
-        default: 'free'
+        default: 'free',
+        date: { type: Date, default: Date.now() }
     },
     isActive: { type: Boolean, default: true },
     dailyRequestCount: { type: Number, default: 0 },

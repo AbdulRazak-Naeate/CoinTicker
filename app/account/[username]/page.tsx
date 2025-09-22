@@ -6,7 +6,7 @@ import EditUser from '../../components/EditUser'
 import TransactionList from '../../components/TransactionList'
 import { useAppSelector } from '../../store/hooks'
 import UserProfile from '../../components/UserProfile'
-import AuthLayout from '@/app/components/AuthLayout'
+import AuthLayout from '@/components/AuthLayout'
 const Page = () => {
 
   const { user ,loading} = useAppSelector((state) => state.piAuth);

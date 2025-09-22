@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Ticker } from "../ticker";
-import { withRateLimit } from "@/middleware/withRateLimit";
+import { withRateLimit } from "middleware/withRateLimit";
 import path from "path";
 import fs from 'fs/promises';
 import { withCors } from "../../../lib/cors";

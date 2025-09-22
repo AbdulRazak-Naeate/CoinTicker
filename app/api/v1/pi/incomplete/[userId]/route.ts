@@ -1,14 +1,14 @@
-import { NextRequest, NextResponse } from "next/server";
+import {  NextRequest, NextResponse } from "next/server";
 import PiNetwork from "pi-backend";
-import { Order } from "@/app/models/Order";
 import connectDB from "../../../lib/mongodb";
+import { Order } from "@/models/Order";
 
 
 
-export async function GET(request: NextRequest, { params }: { params: { userId: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ userId: string }> }) {
 
 
-    const { userId } = params;
+    const { userId } = await params;
     console.log("userId", userId)
   if (!userId) {
     
@@ -27,8 +27,8 @@ export async function GET(request: NextRequest, { params }: { params: { userId: 
     try {
         const inCompletePayment = await pi.getIncompleteServerPayments()
 
-  console.log(inCompletePayment)
-  const inCompletePayments = inCompletePayment || []
+        console.log(inCompletePayment)
+        const inCompletePayments = inCompletePayment || []
 
 if (inCompletePayments.length >0){
     for (let i=0;i<inCompletePayments.length;i++){
