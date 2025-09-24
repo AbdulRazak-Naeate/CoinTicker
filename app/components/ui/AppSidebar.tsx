@@ -12,7 +12,7 @@ import { logoutFromServer } from "@/store/piAuthSlice";
     
 const AppSidebar = () => {
   const router = useRouter();
-  const { state} = useSidebar();
+  const { state, toggleSidebar} = useSidebar();
 
     const dispatch = useAppDispatch();
   
@@ -36,6 +36,7 @@ const handleLogout = () => {
     ]);
     
     const handleNavigation = (url: string) => {
+      toggleSidebar(); // Close the sidebar
       router.push(url);
     };
   

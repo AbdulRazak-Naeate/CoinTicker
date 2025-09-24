@@ -39,7 +39,7 @@ export default async function RootLayout({
   //const isLoggedIn = !!cookieStore.get("auth_token"); // Or whatever you use
   console.log(cookieStore.get("auth_token"))
   console.log(cookieStore.get("sidebar_state"))
-    const defaultOpen = cookieStore.get("sidebar_state")?.value === "true"
+    const defaultOpen = cookieStore.get("sidebar_state")?.value === "false"
 
    //if(!nonce) return <div>nonce not found</div> 
   return (
