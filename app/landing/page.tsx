@@ -9,7 +9,8 @@ import SubscriptionPlans from "../components/SubscriptionPlans";
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "../store/hooks";
 import { useEffect, useState } from "react";
-
+import  Video  from "../components/Video";
+//import { showAuthLayout } from "../store/layoutSlice";
  // Import showAuthLayout action creator if needed
      
 export default function ApiLandingPage() {
@@ -135,8 +136,10 @@ export default function ApiLandingPage() {
         viewport={{ once: true }}
         className="max-w-5xl mx-auto mt-24 text-center"
         id="pricing"
-      > {/*   <iframe width="1265" height="480" src="https://www.youtube.com/embed/8re9hdEvlss" title="CoinTicker API – Real-Time Pi Pricing, Secure &amp; Reliable" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe> */}
+      > 
+        {/*  <Video/> */}
         <SubscriptionPlans />
+        
       </motion.div>
       {/* Trusted By */}
       <motion.div

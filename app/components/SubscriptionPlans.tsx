@@ -23,19 +23,11 @@ import { toast } from "sonner"
     buttonText: "Get Started",
     highlighted: false,
   },
-  {
-    name: "Basic",
-    price: 20,
-    description: "For developers exploring our API.",
-    features: ["1000 requests/month", "Basic support", "Community access"],
-    buttonText: "Get Started",
-    highlighted: false,
-  },
-  
+ 
   
   {
     name: "Pro",
-    price: 20, /*  in GHS */
+    price: 120, /*  in GHS */
     description: "For growing teams and production use.",
     features: ["20,000 requests/month", "Email support", "Access to analytics"],
     buttonText: "Upgrade to Pro",
@@ -189,7 +181,22 @@ const createPayment = async (plan: typeof plans[number]) => {
         axiosClient.post('/api/v1/pi/complete', {paymentId, txid,userId: user?.userId}, config);
       },
       onCancel: (paymentId: string) => console.log("Cancelled:", paymentId),
-      onError: (error: any, payment?: any) => console.error("Payment error:", error, payment),
+      onError: (error: any, payment?: any) =>{ console.error("Payment error:", error, payment)
+             const user = payment ? payment.metadata.user : null;
+              console.log("User from payment metadata:", user);
+             const paymentId = payment ? payment.identifier : null;
+             const txid = payment.transaction ? payment.transaction.txid : null;
+             if (txid ) {
+               axiosClient.post('/api/v1/pi/complete', { paymentId: paymentId, txid: txid, userId: user ? user.userId : '' }, config);
+             }
+           
+          /*  payment.onIncompletePaymentFound.forEach((p: any) => {
+            
+            console.log("Handling incomplete payment:", p);
+            
+          axiosClient.post('/api/v1/pi/complete', { paymentId: p.paymentId, txid: p.txid, userId: user ? user.userId : '' }, config);
+        }); */
+      },
     };
 
     try {
@@ -205,7 +212,13 @@ const createPayment = async (plan: typeof plans[number]) => {
         console.log("Payment resolved:", payment);
         if (payment.onIncompletePaymentFound.length > 0) {
           console.warn("Incomplete payment found:", payment.onIncompletePaymentFound);
-          
+
+           payment.onIncompletePaymentFound.forEach((p: any) => {
+
+            console.log("Handling incomplete payment:", p);
+
+          axiosClient.post('/api/v1/pi/complete', { paymentId: p.paymentId, txid: p.txid, userId: user ? user.userId : '' }, config);
+        });
         }
       } else {
         console.error("Pi SDK not loaded");

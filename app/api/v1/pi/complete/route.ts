@@ -19,17 +19,22 @@ export async function POST(req: Request) {
       { pi_payment_id: paymentId },
       { $set: { txid, paid: true, status: 'Paid' } }
     );
-     // Notify Pi server
-    await platformAPIClient.post(`/v2/payments/${paymentId}/complete`, { txid });
-    // Optional: You can verify txid with Pi Network if needed
+   
 
     // Example: Lookup payment record from earlier `/approve` step
     // Assume you stored it in DB: { paymentId, plan, username }
 
     // 🔁 Simulated: Fetch payment record by paymentId
     const paymentRecord = await getPaymentById(paymentId) 
-    if (!paymentRecord) {
-      return NextResponse.json({ error: "Payment record not found" }, { status: 404 })
+    if (paymentRecord) {
+        // Notify Pi server
+    await platformAPIClient.post(`/v2/payments/${paymentId}/complete`, { txid });
+    
+    }else{
+          await platformAPIClient.post(`/v2/payments/${paymentId}/cancel`, { txid });
+
+// Optional: You can verify txid with Pi Network if needed
+      return NextResponse.json({ error: "Payment record not found cancelling ..." }, { status: 404 })
     }
 
     const { username, plan } = paymentRecord
