@@ -20,11 +20,10 @@ export async function POST(req: NextRequest) {
 
     //return NextResponse.json({ currentPayment }, { status: 200 })
     // console.log("currentPayment.data", currentPayment.data)
-     const { metadata } = currentPayment.data; // axios wraps server JSON in currentPayment.data
+     const { metadata,amount} = currentPayment.data; // axios wraps server JSON in currentPayment.data
      console.log("metadata", metadata)
      const user = metadata.user;
      const plan = metadata.plan;
-     const amount = metadata.amount;
      const userId = user.userId
      const username =  user.username
      
@@ -34,8 +33,11 @@ export async function POST(req: NextRequest) {
     if (payment) {
       return NextResponse.json({ error: "Payment already exists" }, { status: 400 })
     }
-    console.log("username", username)
-    console.log("userId", userId)
+   
+
+    if (!amount) {
+      return NextResponse.json({ error: "Missing amount in metadata" }, { status: 401 })
+    }
    const savedPayment = {user:userId,username:username, plan:plan,amount:amount, quantity: 1, status: "Pending", pi_payment_id: paymentId, txid: "null", createdAt: new Date(), updatedAt: new Date()}
        console.log("savedPayment", savedPayment)
      Order.create(savedPayment)

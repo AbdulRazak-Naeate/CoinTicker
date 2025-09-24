@@ -12,6 +12,7 @@ export interface IUser {
     scopes: string[];
     username: string;
     subscriptionPlan: SubscriptionPlan;
+    planRenewedDate: Date;
     isActive: boolean;
     dailyRequestCount: number;
     lastRequestDate: Date;
@@ -30,8 +31,9 @@ const userSchema = new mongoose.Schema<IUser>({
         type: String, 
         enum: ['free', 'pro', 'enterprise'],
         default: 'free',
-        date: { type: Date, default: Date.now() }
+      
     },
+    planRenewedDate: { type: Date, default: Date.now },
     isActive: { type: Boolean, default: true },
     dailyRequestCount: { type: Number, default: 0 },
     lastRequestDate: { type: Date },

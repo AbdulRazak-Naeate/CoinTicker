@@ -67,7 +67,7 @@ async function updateUserPlanByUsername(username: string, plan: string) {
   console.log(`Updating ${username}'s plan to ${plan}...`)
 
   // update user...
- const user =  await User.findOneAndUpdate({ username }, { subscriptionPlan: plan },{ new: true })
+ const user =  await User.findOneAndUpdate({ username }, { subscriptionPlan: plan, planRenewedDate: new Date() },{ new: true })
   if (!user) {
     return null
   }

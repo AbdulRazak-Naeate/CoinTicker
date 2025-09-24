@@ -49,13 +49,18 @@ export const GET = withRateLimit(async function GET(request: NextRequest) {
       ["Pi-USD"]: piPrice,
       [`USD-${from}`]: rate.value,
     }); */
+  
+
     return withCors(request, {
       from,
       to,
       amount: productAmount,
-      convertedAmount: convertedAmountToPi,
-      [`${to}-USD`]: piPrice,
-      [`USD-${from}`]: rate.value,
+      converted_amount: convertedAmountToPi,
+      exchange_rates: {
+        [`${to}_to_USD`]: piPrice,
+      [`USD_to_${from}`]: rate.value
+      },
+      timestamp: new Date().toISOString()
     }, 200);
   } catch (err) {
     console.error(err);

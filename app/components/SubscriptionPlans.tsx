@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import Ticker from "./Ticker";
 import { Tickerts } from "./Tickerts";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner"
  // if you use the classnames util from ShadCN
  const plans = [
   {
@@ -26,7 +27,7 @@ import { useRouter } from "next/navigation";
   
   {
     name: "Pro",
-    price: 120, /*  in GHS */
+    price: 20, /*  in GHS */
     description: "For growing teams and production use.",
     features: ["20,000 requests/month", "Email support", "Access to analytics"],
     buttonText: "Upgrade to Pro",
@@ -58,7 +59,6 @@ export default function SubscriptionPlans() {
 
 
   useEffect(() => {
-    
     if (loading) return;
     if (user && user.userId) {
       console.log("User authenticated:", user);
@@ -156,12 +156,18 @@ const createPayment = async (plan: typeof plans[number]) => {
       console.error("User not authenticated");
       return;
     }
-      const price = await tickerts.getTicker("GHS",  plan.price)
-    console.log("Price in Pi:", price);
-    const paymentData = {
-       amount: price?.amountToPi, memo: "Upgrade to " + plan.name, metadata: { plan: plan.name, user: user }
+      const data = await tickerts.getTicker("GHS",  plan.price)
+
+    console.log("Price in Pi:", data?.converted_amount);
+   if (!data) {
+     console.error("Error converting price to Pi");
+     toast("Error converting price to Pi");
+     return;
+   }
+     const paymentData = {
+       amount: data?.converted_amount, memo: "Upgrade to " + plan.name, metadata: { plan: plan.name, user: user }
     };
-           
+    console.log("Payment data:", paymentData);
 
 
 
@@ -182,8 +188,12 @@ const createPayment = async (plan: typeof plans[number]) => {
       
       if (window.Pi) {
         console.log("Creating payment with data:", paymentData);
-        
+        if (paymentData.amount <= 0 || isNaN(paymentData.amount)) {
+          toast("Invalid payment amount");
+          return;
+        }
         const payment = await window.Pi.createPayment(paymentData, callbacks);
+
         console.log("Payment resolved:", payment);
         if (payment.onIncompletePaymentFound.length > 0) {
           console.warn("Incomplete payment found:", payment.onIncompletePaymentFound);
@@ -236,7 +246,7 @@ const createPayment = async (plan: typeof plans[number]) => {
               className="w-full transition-all duration-200 group-hover:shadow-md"
               onClick={() => {createPayment(plan)}}
               >
-               {isAuthenticated ? `${plan.buttonText}` : <>{user ? "Get Started" : "Authenticating ..." }</>}
+               {isAuthenticated ? `${plan.buttonText}` : <>{user ? "Get Started" : "Sign In to Get Started" }</>}
             </Button>
           </CardContent>
         </Card>

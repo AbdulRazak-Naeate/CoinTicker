@@ -16,8 +16,8 @@ const Ticker = ({currency,amount}) => {
             return;
             }
       if (ticker) {
-        console.log("TickerClient:", ticker.amountToPi.toFixed(2));
-        setConvertedAmount(ticker.amountToPi.toFixed(2));
+        console.log("TickerClient:", ticker.converted_amount.toFixed(2));
+        setConvertedAmount(ticker.converted_amount.toFixed(2));
       }
     });     
      

@@ -1,5 +1,5 @@
 "use client"
-import { LogOut, Moon, Settings, Sun, User, } from 'lucide-react'
+import { LogOut, Moon, Sun, User, } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar'
@@ -50,7 +50,7 @@ const Navbar = () => {
     <DropdownMenuSeparator />
     <DropdownMenuItem > <Link href={`/account/${user?.username}`}><User className='h-[1.2rem] w-[1.2rem] mr-2'/> Profile</Link>
       </DropdownMenuItem>
-    <DropdownMenuItem><Link href={`/settings`}><Settings className='h-[1.2rem] w-[1.2rem] mr-2'/> Settings</Link></DropdownMenuItem>
+ {/*    <DropdownMenuItem><Link href={`/settings`}><Settings className='h-[1.2rem] w-[1.2rem] mr-2'/> Settings</Link></DropdownMenuItem> */}
     <DropdownMenuItem variant='destructive'  onClick={()=>{handleLogout()}}><LogOut className='h-[1.2rem] w-[1.2rem] mr-2' /> Log out</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>

@@ -46,7 +46,7 @@ const handleLogout = () => {
                 <SidebarMenuItem>
                     <SidebarMenuButton asChild>
                         <button onClick={() => handleNavigation("/dashboard")} className="cursor-pointer">
-                            {  state ==='expanded' ? <Image src="/cointicker-banner-2.png" alt="Logo" width={400} className="h-auto w-auto" height={20}  /> :<Image src="/apple-touch-icon.png" alt="Logo" width={100} className="h-auto w-auto" height={40}  />}
+                            {  state ==='expanded' ? <Image src="/cointicker-banner-2.png" alt="Logo" width={400} className="h-auto w-auto" height={20}  /> :<Image src="/cointicker-banner-2.png" alt="Logo" width={400} className="h-auto w-auto" height={40}  />}
                          
                         </button>
                     </SidebarMenuButton>
