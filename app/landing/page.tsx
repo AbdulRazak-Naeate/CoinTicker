@@ -9,7 +9,7 @@ import SubscriptionPlans from "../components/SubscriptionPlans";
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "../store/hooks";
 import { useEffect, useState } from "react";
-import  Video  from "../components/Video";
+//import  Video  from "../components/Video";
 //import { showAuthLayout } from "../store/layoutSlice";
  // Import showAuthLayout action creator if needed
      
