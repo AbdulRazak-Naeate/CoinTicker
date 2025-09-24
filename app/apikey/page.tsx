@@ -12,7 +12,7 @@ export default function APIKeyPage() {
      
  
   return (
-   <AuthLayout defaultOpen={true}>
+   <AuthLayout >
               {!loading && user && <APIKeySection  />}
      
    </AuthLayout>

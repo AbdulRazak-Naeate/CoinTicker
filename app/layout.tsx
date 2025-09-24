@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "CoinTicker API",
-  description: "CoinTicker is a dynamic pricing and monitoring tool that provides current updates on the Pi price in relation to the product value in fiat, as provided by the merchant.",
+  description:"Real-time Pi-to-fiat conversion API that keeps transactions fair, stable, and reliable for merchants, developers, and users." /* "CoinTicker is a dynamic pricing and monitoring tool that provides current updates on the Pi price in relation to the product value in fiat, as provided by the merchant." */,
     icons: {
     icon: '/favicon.ico', // or '/my-logo.png'
     
@@ -38,7 +38,8 @@ export default async function RootLayout({
   const nonce =  (await cookies()).get('csp-nonce')?.value;
   //const isLoggedIn = !!cookieStore.get("auth_token"); // Or whatever you use
   console.log(cookieStore.get("auth_token"))
-    const defaultOpen = cookieStore.get("sidebar_state")?.value === "true"
+  console.log(cookieStore.get("sidebar_state"))
+    const defaultOpen = cookieStore.get("sidebar_state")?.value === "false"
 
    //if(!nonce) return <div>nonce not found</div> 
   return (

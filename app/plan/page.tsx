@@ -6,7 +6,7 @@ import AuthLayout from '../components/AuthLayout';
 const page = () => {
         
   return (
-      <AuthLayout defaultOpen={true}>
+      <AuthLayout >
       <SubscriptionPlans />
     </AuthLayout>
   )

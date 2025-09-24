@@ -1,25 +1,24 @@
 "use client"
 import React from 'react'
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '../../components/ui/breadcrumb'
 import { Sheet, SheetTrigger } from '../../components/ui/sheet'
 import { Button } from '../../components/ui/button'
 import EditUser from '../../components/EditUser'
 import TransactionList from '../../components/TransactionList'
 import { useAppSelector } from '../../store/hooks'
 import UserProfile from '../../components/UserProfile'
-import AuthLayout from '@/app/components/AuthLayout'
+import AuthLayout from '@/components/AuthLayout'
 const Page = () => {
 
   const { user ,loading} = useAppSelector((state) => state.piAuth);
      console.log(user)
   return (
 
-     <AuthLayout defaultOpen={true}>
+     <AuthLayout >
               <div>
-            <Breadcrumb>
+          {/*   <Breadcrumb>
             <BreadcrumbList>
                 <BreadcrumbItem>
-                <BreadcrumbLink href="/">Dashboard</BreadcrumbLink>
+                <BreadcrumbLink href="/dashboard">Dashboard</BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
@@ -31,13 +30,13 @@ const Page = () => {
                 </BreadcrumbItem>
             </BreadcrumbList>
             </Breadcrumb>
-
+ */}
   {/* CONTAINER */}
   <div className='mt-4 flex flex-col xl:flex-row gap-8'>
 
    {/*  LEFT  */}
 
-   <div className='w-full xl:w-1/3  space-y-6'>
+   <div className='w-full xl:w-1/3  space-y-6 '>
    
 
     {/*  INFORMATION BADGES CONTAINER  */}
@@ -47,7 +46,8 @@ const Page = () => {
       <Sheet>
         <SheetTrigger asChild>
             <Button>Update
-            </Button></SheetTrigger>
+              </Button>
+        </SheetTrigger>
          <EditUser/>
        </Sheet>
 

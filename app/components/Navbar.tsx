@@ -1,5 +1,5 @@
 "use client"
-import { LogOut, Moon, Settings, Sun, User } from 'lucide-react'
+import { LogOut, Moon, Sun, User, } from 'lucide-react'
 import Link from 'next/link'
 import React from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar'
@@ -35,14 +35,14 @@ const Navbar = () => {
 
        {/* RIGHT */}
        <div className='flex items-center gap-4'>
-        <Link href='/'>Dashboard</Link>
-               {/*  USER MENU */} 
+{/*         <Link href='/'>Dashboard</Link>
+ */}               {/*  USER MENU */} 
         <DropdownMenu>
     
        <DropdownMenuTrigger asChild> 
             <Avatar>
-            <AvatarImage src="/favicon.ico" />
-            <AvatarFallback>CN</AvatarFallback>
+            <AvatarImage className='cursor-pointer' src={useTheme().theme === 'dark' ? '/user-round-white.png' : '/user-round.png'} />
+            <AvatarFallback>Me</AvatarFallback>
             </Avatar>
         </DropdownMenuTrigger>
   <DropdownMenuContent sideOffset={10}>
@@ -50,7 +50,7 @@ const Navbar = () => {
     <DropdownMenuSeparator />
     <DropdownMenuItem > <Link href={`/account/${user?.username}`}><User className='h-[1.2rem] w-[1.2rem] mr-2'/> Profile</Link>
       </DropdownMenuItem>
-    <DropdownMenuItem><Link href={`/settings`}><Settings className='h-[1.2rem] w-[1.2rem] mr-2'/> Settings</Link></DropdownMenuItem>
+ {/*    <DropdownMenuItem><Link href={`/settings`}><Settings className='h-[1.2rem] w-[1.2rem] mr-2'/> Settings</Link></DropdownMenuItem> */}
     <DropdownMenuItem variant='destructive'  onClick={()=>{handleLogout()}}><LogOut className='h-[1.2rem] w-[1.2rem] mr-2' /> Log out</DropdownMenuItem>
   </DropdownMenuContent>
 </DropdownMenu>
@@ -58,8 +58,8 @@ const Navbar = () => {
 <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="icon">
-          <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+          <Sun className="cursor-pointer h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+          <Moon className="cursor-pointer absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
           <span className="sr-only">Toggle theme</span>
         </Button>
       </DropdownMenuTrigger>

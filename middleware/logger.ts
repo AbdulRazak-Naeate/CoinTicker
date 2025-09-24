@@ -1,7 +1,7 @@
 // /middleware/logger.ts
 import { NextRequest, NextResponse } from 'next/server';
 import mongoose from 'mongoose';
-import { Usage } from '@/app/models/Usage';
+import { Usage } from '@/models/Usage';
 
 export function withLogger(
   handler: (req: NextRequest) => Promise<NextResponse>,

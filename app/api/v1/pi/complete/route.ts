@@ -1,7 +1,8 @@
-import { platformAPIClient } from "@/app/api/v1/services/platformApiClient";
-import { Order } from "@/app/models/Order";
-import { User } from "@/app/models/User";
+import { platformAPIClient } from "@/api/v1/services/platformApiClient";
+import { Order } from "@/models/Order";
+import { User } from "@/models/User";
 import { NextResponse } from "next/server"
+
 
 export async function POST(req: Request) {
   try {
@@ -66,7 +67,7 @@ async function updateUserPlanByUsername(username: string, plan: string) {
   console.log(`Updating ${username}'s plan to ${plan}...`)
 
   // update user...
- const user =  await User.findOneAndUpdate({ username }, { subscriptionPlan: plan },{ new: true })
+ const user =  await User.findOneAndUpdate({ username }, { subscriptionPlan: plan, planRenewedDate: new Date() },{ new: true })
   if (!user) {
     return null
   }

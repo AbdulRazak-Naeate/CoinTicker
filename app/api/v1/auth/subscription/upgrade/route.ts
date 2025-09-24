@@ -1,6 +1,7 @@
+import connectDB from '@/api/v1/lib/mongodb';
+import { User } from '@/models/User';
+import { SubscriptionPlan } from '@/types/piAuth';
 import { NextRequest } from 'next/server';
-import connectDB from '@/app/api/v1/lib/mongodb';
-import { SubscriptionPlan, User } from '@/app/models/User';
 
 export async function POST(request: NextRequest) {
   await connectDB();
@@ -8,7 +9,7 @@ export async function POST(request: NextRequest) {
   try {
     const { userId, plan } = await request.json();
 
-    if (!userId || !plan) {
+    if (!userId || !plan){
       return Response.json(
         { error: 'User ID and plan are required' },
         { status: 400 }

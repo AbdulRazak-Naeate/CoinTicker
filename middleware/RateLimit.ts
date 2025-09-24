@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import mongoose from 'mongoose';
-import { APIKey } from '@/app/models/APIKey';
-import { SubscriptionService } from '@/app/lib/SubscriptionService';
-import { Usage } from '@/app/models/Usage';
-import connectDB from '@/app/api/v1/lib/mongodb';
+import connectDB from '@/api/v1/lib/mongodb';
+import { APIKey } from '@/models/APIKey';
+import { SubscriptionService } from '@/lib/SubscriptionService';
+import { Usage } from '@/models/Usage';
+
 
 export async function RateLimitMiddleware(request: NextRequest) {
    await connectDB();

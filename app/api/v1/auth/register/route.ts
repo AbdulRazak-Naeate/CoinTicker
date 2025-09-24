@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '../../lib/mongodb';
 import { platformAPIClient } from '../../services/platformApiClient';
 import { SubscriptionServices } from '../../lib/SubscriptionServices';
-import { User } from '@/app/models/User';
+import { User } from '@/models/User';
 
 
 
@@ -84,8 +84,8 @@ export async function POST(request: NextRequest) {
             sameSite: "none",
               });
               return response;
-      }
-      const user = await createUser(authResult)
+      }else{
+        const user = await createUser(authResult)
       
     const subscriptionService = SubscriptionServices.getInstance();
 
@@ -120,6 +120,8 @@ export async function POST(request: NextRequest) {
 
     return response
   
+      }
+      
 }
 
 
@@ -129,13 +131,11 @@ const createUser = async(auth: { user: { credentials: unknown; username: string;
   const scopes = cred.scopes;
   const uid = auth.user.uid;
   const username = auth.user.username;
-  const email = 'null';
    
     const user = await User.create({
           uid,
           scopes,
           username,
-          email,
           subscriptionPlan: 'free'
           });
 

@@ -1,4 +1,4 @@
-import { Usage } from "@/app/models/Usage";
+import { Usage } from "@/models/Usage";
 import { SubscriptionServices } from "../lib/SubscriptionServices";
 
 export async function GET(request: Request, { params }: { params: Promise<{ userId: string } >}) {

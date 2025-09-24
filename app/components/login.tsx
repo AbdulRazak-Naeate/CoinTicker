@@ -7,7 +7,6 @@ import { usePiNetwork } from "../hooks/usePiNetwork";
 import { Pi } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { axiosPiClient, config } from "../lib/axiosClient";
 
 interface LoginFormProps {
   onLogin?: () => void;

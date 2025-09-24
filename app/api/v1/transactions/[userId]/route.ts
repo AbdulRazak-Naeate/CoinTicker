@@ -1,4 +1,4 @@
-import { Order } from "@/app/models/Order";
+import { Order } from "@/models/Order";
 import { NextResponse,NextRequest } from "next/server";
 
 export async function GET(req: NextRequest,params: { params: Promise<{ userId: string }> }) {

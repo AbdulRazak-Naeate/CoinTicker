@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 import Ticker from "./Ticker";
 import { Tickerts } from "./Tickerts";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { toast } from "sonner"
  // if you use the classnames util from ShadCN
  const plans = [
   {
@@ -32,9 +32,10 @@ import { toast } from "sonner";
     highlighted: false,
   },
   
+  
   {
     name: "Pro",
-    price: 120, /*  in GHS */
+    price: 20, /*  in GHS */
     description: "For growing teams and production use.",
     features: ["20,000 requests/month", "Email support", "Access to analytics"],
     buttonText: "Upgrade to Pro",
@@ -109,15 +110,35 @@ export default function SubscriptionPlans() {
       }
     } else {
       console.log("Pi SDK not loaded");
-    }},[]) */
-
+    }},[]) 
+ const checkInCompletePayment=useCallback(async () => {
+    if (!user || !user._id) {
+      console.error("User not authenticated");
+      return;
+    }
+    try {
+      const res = await axiosClient.get(`api/v1/pi/incomplete/${user._id}`, config);
+      console.log(res);
+    } catch (error) {
+      console.error("Error fetching incomplete payments:", error);
+    }
+  }, [user]);*/
     useEffect(() => {
+
+   /*  if (!isIncompletepaymentChecked) {
+      checkInCompletePayment();
+    } */
       //const ticker = cointickerapi.getTicker();
     if (typeof window.Pi !== "undefined") {
       window.Pi.init({ version: "2.0" ,sandbox: process.env.NODE_ENV !== 'production' });
       const onIncompletePaymentFound = (payment: any) => {
-        console.warn("Incomplete payment found:", payment);
-      };
+      if (payment && payment.length > 0) {
+        console.log("Incomplete payment found:", payment);
+        payment.forEach((p: any) => {
+          axiosClient.post('/api/v1/pi/complete', { paymentId: p.paymentId, txid: p.txid, userId: user ? user.userId : '' }, config);
+        });
+      }
+    };
       window.Pi
         .authenticate(["payments","username","wallet_address"], onIncompletePaymentFound)
         .then((auth) => {
@@ -128,7 +149,8 @@ export default function SubscriptionPlans() {
         })
         .catch((err) => console.error("Auth error:", err));
     }
-  }, []);
+    
+  }, );
 
 const createPayment = async (plan: typeof plans[number]) => {
   /*   const paymentData = {
@@ -142,14 +164,18 @@ const createPayment = async (plan: typeof plans[number]) => {
       console.error("User not authenticated");
       return;
     }
-      const price = await tickerts.getTicker("GHS",  plan.price)
-    console.log("Price in Pi:", price);
-    
-    const paymentData = {
-       amount: price?.amountToPi, memo: "Upgrade to " + plan.name, metadata: { plan: plan.name, user: user }
-    };
+      const data = await tickerts.getTicker("GHS",  plan.price)
 
-    toast.info(JSON.stringify(paymentData) + " Pi will be deducted from your Pi wallet.", {duration: 8000})
+    console.log("Price in Pi:", data?.converted_amount);
+   if (!data) {
+     console.error("Error converting price to Pi");
+     toast("Error converting price to Pi");
+     return;
+   }
+     const paymentData = {
+       amount: data?.converted_amount, memo: "Upgrade to " + plan.name, metadata: { plan: plan.name, user: user }
+    };
+    console.log("Payment data:", paymentData);
 
 
 
@@ -169,8 +195,18 @@ const createPayment = async (plan: typeof plans[number]) => {
     try {
       
       if (window.Pi) {
+        console.log("Creating payment with data:", paymentData);
+        if (paymentData.amount <= 0 || isNaN(paymentData.amount)) {
+          toast("Invalid payment amount");
+          return;
+        }
         const payment = await window.Pi.createPayment(paymentData, callbacks);
+
         console.log("Payment resolved:", payment);
+        if (payment.onIncompletePaymentFound.length > 0) {
+          console.warn("Incomplete payment found:", payment.onIncompletePaymentFound);
+          
+        }
       } else {
         console.error("Pi SDK not loaded");
       }
@@ -180,6 +216,7 @@ const createPayment = async (plan: typeof plans[number]) => {
   };
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto p-6">
+     
       {plans.map((plan) => (
         <Card
           key={plan.name}
@@ -217,7 +254,7 @@ const createPayment = async (plan: typeof plans[number]) => {
               className="w-full transition-all duration-200 group-hover:shadow-md"
               onClick={() => {createPayment(plan)}}
               >
-               {isAuthenticated ? `${plan.buttonText}` : <>{user ? "Get Started" : "Authenticating ..." }</>}
+               {isAuthenticated ? `${plan.buttonText}` : <>{user ? "Get Started" : "Sign In to Get Started" }</>}
             </Button>
           </CardContent>
         </Card>

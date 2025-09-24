@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
 import { Check } from "lucide-react"
 import { Button } from "../components/ui/button"
 import { usePiNetwork } from "../hooks/usePiNetwork"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/app/components/ui/dialog"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "../components/ui/dialog"
 import { cn } from "../lib/utils"
 const plans = [
   {

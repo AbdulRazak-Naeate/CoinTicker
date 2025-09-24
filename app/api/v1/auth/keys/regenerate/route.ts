@@ -1,4 +1,4 @@
-import connectDB from "@/app/api/v1/lib/mongodb";
+import connectDB from "@/api/v1/lib/mongodb";
 import { NextRequest } from "next/server";
 import { SubscriptionServices } from "../../../lib/SubscriptionServices";
 

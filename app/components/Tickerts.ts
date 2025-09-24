@@ -3,9 +3,9 @@
 export interface TickerResponse {
   currency: string;
   amount: number;
-  amountToPi: number;
-  "Pi-USD": number;
-  "USD-GHS": number;
+  converted_amount: number;
+  "PI_to_USD": number;
+  "USD_to_GHS": number;
 }
 
 export class Tickerts {
@@ -37,7 +37,7 @@ export class Tickerts {
       const data = await response.json();
       console.log("Ticker response:", data);
 
-      return data?.amountToPi ? data as TickerResponse : null;
+      return data?.converted_amount ? data as TickerResponse : null;
     } catch (error) {
       console.error("Ticker fetch error:", error);
       return null;

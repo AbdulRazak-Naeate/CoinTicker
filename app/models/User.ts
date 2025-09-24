@@ -12,6 +12,7 @@ export interface IUser {
     scopes: string[];
     username: string;
     subscriptionPlan: SubscriptionPlan;
+    planRenewedDate: Date;
     isActive: boolean;
     dailyRequestCount: number;
     lastRequestDate: Date;
@@ -21,7 +22,7 @@ export interface IUser {
 
 const userSchema = new mongoose.Schema<IUser>({
     uid: { type: String, required: true, unique: true },
-    email: { type: String, required: true, unique: true },
+    email: { type: String, unique: true },
    /*  password: { type: String },
     piWallet: { type: String }, */
     scopes: [String],
@@ -29,8 +30,10 @@ const userSchema = new mongoose.Schema<IUser>({
     subscriptionPlan: { 
         type: String, 
         enum: ['free', 'pro', 'enterprise'],
-        default: 'free'
+        default: 'free',
+      
     },
+    planRenewedDate: { type: Date, default: Date.now },
     isActive: { type: Boolean, default: true },
     dailyRequestCount: { type: Number, default: 0 },
     lastRequestDate: { type: Date },
@@ -39,10 +42,10 @@ const userSchema = new mongoose.Schema<IUser>({
 });
 
 // Email validation
-userSchema.path('email').validate(async function(email: string) {
+/* userSchema.path('email').validate(async function(email: string) {
   const emailCount = await mongoose.models.User.countDocuments({ email });
   return !emailCount;
-}, 'Email already exists');
+}, 'Email already exists'); */
 
 const user = mongoose.models.User || mongoose.model<IUser>('User', userSchema);
 export const User =  user;

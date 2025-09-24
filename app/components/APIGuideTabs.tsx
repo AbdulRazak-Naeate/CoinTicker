@@ -143,10 +143,12 @@ export default function APIGuideTabs() {
                 {`{
   "from": "GHS",
   "to": "PI",
-  "amount": 345,
-  "amountToPi": 59.50,
-  "Pi-USD": 0.5629,
-  "USD-GHS": 10.3
+  "amount": 340,
+  "converted_amount": 119.12821519990096,
+  "exchange_rates": {
+    "PI_to_USD": 0.27178,
+    "USD_to_GHS": 10.50139
+  }
 }`}
               </code>
             </pre>

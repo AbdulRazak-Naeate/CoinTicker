@@ -1,10 +1,10 @@
 
 import mongoose from 'mongoose';
 
-import type { APIKey as APIKeyType } from '@/app/types/piAuth';
-import { IUser, SubscriptionPlan, User } from '@/app/models/User';
-import { APIKey } from '@/app/models/APIKey';
-import { Usage } from '@/app/models/Usage';
+import type { APIKey as APIKeyType } from '@/types/piAuth';
+import { IUser, SubscriptionPlan, User } from '@/models/User';
+import { APIKey } from '@/models/APIKey';
+import { Usage } from '@/models/Usage';
 export const revalidate = 0; // this is the new line added
 
 export class SubscriptionServices {

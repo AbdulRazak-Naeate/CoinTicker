@@ -8,7 +8,7 @@ async function TickerClient(currency: string, amount: number, apiKey: string) {
       tickerdata = data;
     } else {
       console.error('No ticker data found');
-      return null;
+      //return null;
     }
   })
   if (tickerdata) {
@@ -35,7 +35,7 @@ async function TickerClient(currency: string, amount: number, apiKey: string) {
      
     // You can return entire response or a specific value
     console.log('Ticker response:', data);
-    return data?.amountToPi ? data : null;
+    return data?.converted_amount ? data : null;
   } catch (error) {
     console.error('Ticker fetch error:', error);
     return null;

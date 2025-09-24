@@ -2,14 +2,14 @@ import path from "path";
 import { Ticker } from "../../ticker/ticker";
 import { NextRequest } from "next/server";
 import fs from 'fs/promises';
-import { withCors } from "@/app/api/lib/cors";
+import { withCors } from "@/api/lib/cors";
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ fiat: string }> }) {
     const { fiat } = await params;
     const currency = fiat.toUpperCase();
 
 
-  try {
+   try {
     const ticker = new Ticker("64883", "GHS", 345);
 
     const CACHE_PATH = path.resolve(process.cwd(),'lib/cache/tickerCache.json');

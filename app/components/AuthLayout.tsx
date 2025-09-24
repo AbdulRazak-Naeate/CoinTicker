@@ -3,19 +3,17 @@
 
 import { useEffect, useState } from "react";
 import { usePiNetwork } from "../hooks/usePiNetwork";
-import LoginPage from "../login/page";
+import HeroLogin from "./HeroLogIn";
 import { useAppSelector } from "../store/hooks";
 import Navbar from "./Navbar";
-import { SidebarProvider } from "./ui/sidebar";
 import AppSidebar from "./ui/AppSidebar";
 
 
 interface AuthLayoutProps {
     children: React.ReactNode;
-    defaultOpen: boolean;
   }
   
-  export default function AuthLayout({ children, defaultOpen }: AuthLayoutProps) {
+  export default function AuthLayout({ children}: AuthLayoutProps) {
    const { sdkLoaded } = usePiNetwork()
   const { user } = useAppSelector((state) => state.piAuth);
 
@@ -32,7 +30,7 @@ interface AuthLayoutProps {
     return (
       <div className="h-screen w-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-gray-900" />
-      </div>
+       </div>
     );
   }
   const isLoggedIn = !!user;
@@ -40,20 +38,21 @@ interface AuthLayoutProps {
   if (!isLoggedIn){
     return (
         <main className="w-full">
-          <LoginPage />
+          <HeroLogin />
         </main>
     );
   }
-  
+
+
   
   return /* isLoggedIn ? */ (
-    <SidebarProvider defaultOpen={defaultOpen}>
+      <>
       <AppSidebar />
       <main className="w-full">
         <Navbar />
         <div className="px-4">{children}</div>
       </main>
-    </SidebarProvider>
+      </>
   ) /* : (
     <SidebarProvider defaultOpen={true}>
       <main className="w-full">

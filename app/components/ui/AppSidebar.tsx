@@ -1,17 +1,27 @@
-import { Home, HelpCircle, User2, ChevronUp,CalendarClock, Webhook, User } from "lucide-react";
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarSeparator } from "./sidebar";
-import Link from "next/link";
+"use client"
+import { Home, User2, ChevronUp,CalendarClock, Webhook, User } from "lucide-react";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarSeparator, useSidebar } from "./sidebar";
 import Image from "next/image";
 import { DropdownMenu, DropdownMenuTrigger } from "./dropdown-menu";
 import { DropdownMenuContent, DropdownMenuItem } from "@radix-ui/react-dropdown-menu";
-import { useAppSelector } from "../../store/hooks";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { useState } from "react";
-/* import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react"; */
+import { useRouter } from "next/navigation";
+import { logoutFromServer } from "@/store/piAuthSlice";
     
     
 const AppSidebar = () => {
+  const router = useRouter();
+  const { state, toggleSidebar} = useSidebar();
 
+    const dispatch = useAppDispatch();
+  
+const handleLogout = () => {
+    console.log('Logging out...');
+    dispatch(logoutFromServer());
+    
+
+  };
   const { user } = useAppSelector((state) => state.piAuth);
 
     const [items] = useState([
@@ -21,37 +31,43 @@ const AppSidebar = () => {
        /*  { name: "Settings",url: "/settings", icon: Settings }, */
         /* { name: "Reports", url: "/reports", icon: ListOrdered }, */
         { name: "Account", url: `/account/${user?.username}`, icon: User },
-        { name: "Help", url: "/help", icon: HelpCircle },
-       /*  { name: "Logout",url: "/logout", icon: LogOut }, */
+        /*  { name: "Help", url: "/help", icon: HelpCircle },
+       { name: "Logout",url: "/logout", icon: LogOut }, */
     ]);
+    
+    const handleNavigation = (url: string) => {
+      toggleSidebar(); // Close the sidebar
+      router.push(url);
+    };
+  
     return (
         <Sidebar collapsible="icon">
-            <SidebarHeader className="py-4">
+            <SidebarHeader className="py-4">    
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton asChild>
-                        <Link href="/dashboard">
-                           <Image src="/cointickerapilogo0.png" alt="Logo" width={400} height={10} className="w-80 h-16 rounded-full" />
+                        <button onClick={() => handleNavigation("/dashboard")} className="cursor-pointer">
+                            {  state ==='expanded' ? <Image src="/cointicker-banner-2.png" alt="Logo" width={400} className="h-auto w-auto" height={20}  /> :<Image src="/cointicker-banner-2.png" alt="Logo" width={400} className="h-auto w-auto" height={40}  />}
                          
-                        </Link>
+                        </button>
                     </SidebarMenuButton>
-                </SidebarMenuItem> 
+                </SidebarMenuItem>
             </SidebarMenu>
-            <SidebarSeparator /> 
+            <SidebarSeparator />
            </SidebarHeader>
            <SidebarContent>
 
               <SidebarGroup>
-                <SidebarGroupLabel>Application</SidebarGroupLabel>
+             {/*    <SidebarGroupLabel>Menu</SidebarGroupLabel> */}
                 <SidebarGroupContent>
                     <SidebarMenu>
                         {items.map((item) => (
                             <SidebarMenuItem key={item.name}>
                                 <SidebarMenuButton asChild>
-                                    <Link href={item.url}>
+                                    <button onClick={() => handleNavigation(item.url)} className="flex items-center gap-2 w-full cursor-pointer">
                                         <item.icon />
                                         <span>{item.name}</span>
-                                    </Link>
+                                    </button>
                                 </SidebarMenuButton>
                                 {item.name === "Inbox" && (
                                     <SidebarMenuBadge>31</SidebarMenuBadge>
@@ -63,7 +79,7 @@ const AppSidebar = () => {
                 </SidebarGroupContent>
               </SidebarGroup>
 
-            </SidebarContent> 
+            </SidebarContent>
 
             <SidebarFooter>
                <SidebarMenu>
@@ -72,18 +88,18 @@ const AppSidebar = () => {
                     <DropdownMenuTrigger asChild>
                         <SidebarMenuButton >
                             <User2 className="w-4 h-4" />
-                            <span>Abdul Razak</span>
+                            <span>{user?.username}</span>
                             <ChevronUp className="ml-auto" />
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                         <DropdownMenuItem>Account</DropdownMenuItem>
                         <DropdownMenuItem>Settings</DropdownMenuItem>
-                        <DropdownMenuItem>Sign Out</DropdownMenuItem>
+                    <DropdownMenuItem className="text-destructive cursor-pointer" onClick={()=>{handleLogout()}}>Sign Out</DropdownMenuItem>
                     </DropdownMenuContent>
-                  </DropdownMenu>    
-                 </SidebarMenuItem> 
-            </SidebarMenu> 
+                  </DropdownMenu>
+                 </SidebarMenuItem>
+            </SidebarMenu>
                 
             </SidebarFooter>
 
