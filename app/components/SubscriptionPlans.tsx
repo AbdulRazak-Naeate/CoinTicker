@@ -13,7 +13,7 @@ import { Tickerts } from "./Tickerts";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner"
 
-import { CoinTickerComponent, configureCoinTicker, createTickerClient } from 'cointickerapi';
+import { CoinTickerComponent, configureCoinTicker/* , createTickerClient */ } from 'cointickerapi';
 
 configureCoinTicker({
   apiKey: process.env.NEXT_PUBLIC_CHAINTICKER_API_KEY ||'',
@@ -62,8 +62,8 @@ export default function SubscriptionPlans() {
   //const [accessToken,setAccessToken] = useState<string>("");
 
    const tickerts = new Tickerts(process.env.NEXT_PUBLIC_CHAINTICKER_API_KEY ||'');
-  const ticker = createTickerClient();
-
+  /* const ticker = createTickerClient();
+ */
   useEffect(() => {
     if (loading) return;
     if (user && user.userId) {
