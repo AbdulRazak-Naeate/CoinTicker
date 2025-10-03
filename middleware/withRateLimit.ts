@@ -39,7 +39,7 @@ export function withRateLimit(
       const checkAndSendEmail = async () => {
         const balance = remainingCredits / subscriptionService.getPlanLimit(user.subscriptionPlan);
         const percentage = Math.floor(balance * 100);
-        const brandHeader = `<div style="background:#0a2540;padding:24px 0;text-align:center;"><img src='https://cointicker.com/logo.png' alt='CoinTicker' style='height:40px;'/></div>`;
+        const brandHeader = `<div style="background:#0a2540;padding:24px 0;text-align:center;"><img src='https://cointickerapi.com/apple-touch-icon.png' alt='CoinTicker' style='height:40px;'/></div>`;
          
          
         if (percentage <= 50 && percentage > 10) {
@@ -49,9 +49,9 @@ export function withRateLimit(
             'API Key Low Credits Warning',
             `${brandHeader}
             <div style='font-family:sans-serif;background:#f9f9f9;padding:32px;'>
-              <h2 style='color:#0a2540;'>API Key Usage Alert</h2>
+              <h2 style='color:#0a2540;'>API  Usage Alert</h2>
               <p>Dear ${user.name || user.email},</p>
-              <p>Your API key <b>${apiKey}</b> is running low on credits.</p>
+              <p>Your API subscription is running low on credits.</p>
               <p><b>${percentage}%</b> of your monthly quota remains.</p>
               <p>Please consider upgrading your plan or monitoring your usage to avoid service interruption.</p>
               <hr style='margin:24px 0;border:none;border-top:1px solid #eee;'>
@@ -66,7 +66,7 @@ export function withRateLimit(
             <div style='font-family:sans-serif;background:#fff3cd;padding:32px;'>
               <h2 style='color:#856404;'>Critical API Key Usage Alert</h2>
               <p>Dear ${user.name || user.email},</p>
-              <p>Your API key <b>${apiKey}</b> is <b>critically low</b> on credits.</p>
+              <p>Your API key subscription is <b>critically low</b> on credits.</p>
               <p>Only <b>${percentage}%</b> of your monthly quota remains.</p>
               <p>Immediate action is recommended to avoid disruption.</p>
               <hr style='margin:24px 0;border:none;border-top:1px solid #eee;'>
@@ -81,7 +81,7 @@ export function withRateLimit(
             <div style='font-family:sans-serif;background:#f8d7da;padding:32px;'>
               <h2 style='color:#721c24;'>API Key Credits Exhausted</h2>
               <p>Dear ${user.name || user.email},</p>
-              <p>Your API key <b>${apiKey}</b> has <b>exhausted all credits</b> for this period.</p>
+              <p>Your API subscription has <b>exhausted all credits</b> for this period.</p>
               <p>Service is now restricted until your quota resets or you upgrade your plan.</p>
               <hr style='margin:24px 0;border:none;border-top:1px solid #eee;'>
               <p style='font-size:12px;color:#888;'>This is an automated message from CoinTicker.</p>

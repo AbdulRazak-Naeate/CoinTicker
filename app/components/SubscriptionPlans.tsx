@@ -13,7 +13,7 @@ import { Tickerts } from "./Tickerts";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner"
 
-import { CoinTickerComponent, configureCoinTicker } from 'cointickerapi';
+import { CoinTickerComponent, configureCoinTicker, createTickerClient } from 'cointickerapi';
 
 configureCoinTicker({
   apiKey: process.env.NEXT_PUBLIC_CHAINTICKER_API_KEY ||'',
@@ -62,7 +62,7 @@ export default function SubscriptionPlans() {
   //const [accessToken,setAccessToken] = useState<string>("");
 
    const tickerts = new Tickerts(process.env.NEXT_PUBLIC_CHAINTICKER_API_KEY ||'');
-
+  const ticker = createTickerClient();
 
   useEffect(() => {
     if (loading) return;
@@ -251,7 +251,7 @@ const createPayment = async (plan: typeof plans[number]) => {
             <p className="text-3xl mt-2 font-semibold text-foreground">
              {/* <Ticker currency={'GHS'} amount={plan.price} />  */}
               <span>{typeof plan.price === "number" && plan.price > 0 ?   <CoinTickerComponent
-        currency="USD"
+        currency="GHS"
         refreshInterval={30000}
         amount={typeof plan.price === "number" && plan.price > 0 ? plan.price : 0}
         onSuccess={(data: any) => console.log('Success:', data)}
