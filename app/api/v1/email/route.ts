@@ -1,6 +1,6 @@
 import { sendEmail } from "../lib/EmailService";
 
-export async function POST(req: Request) {
+export async function POST() {
     
 const result = await sendEmail(
             'abdulrazakneate@gmail.com',
