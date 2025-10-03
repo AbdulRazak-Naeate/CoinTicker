@@ -9,10 +9,16 @@ import { axiosClient, config } from "../lib/axiosClient";
 import { useAppSelector } from "../store/hooks";
 
 import { useEffect, useState } from "react";
-import Ticker from "./Ticker";
 import { Tickerts } from "./Tickerts";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner"
+
+import { CoinTickerComponent, configureCoinTicker } from 'cointickerapi';
+
+configureCoinTicker({
+  apiKey: process.env.NEXT_PUBLIC_CHAINTICKER_API_KEY ||'',
+  baseUrl: '/api/v1' // optional
+});
  // if you use the classnames util from ShadCN
  const plans = [
   {
@@ -243,14 +249,20 @@ const createPayment = async (plan: typeof plans[number]) => {
           <CardHeader>
             <CardTitle className="text-2xl font-bold text-foreground">{plan.name}</CardTitle>
             <p className="text-3xl mt-2 font-semibold text-foreground">
-             
-              <span>{typeof plan.price === "number" && plan.price > 0 ?  <Ticker currency={'GHS'} amount={plan.price} /> : `${plan.name === "Free" ? "0" : ""}`}</span>
+             {/* <Ticker currency={'GHS'} amount={plan.price} />  */}
+              <span>{typeof plan.price === "number" && plan.price > 0 ?   <CoinTickerComponent
+        currency="USD"
+        refreshInterval={30000}
+        amount={typeof plan.price === "number" && plan.price > 0 ? plan.price : 0}
+        onSuccess={(data: any) => console.log('Success:', data)}
+        onError={(error: unknown) => console.error('Error:', error)}
+      />: `${plan.name === "Free" ? "0" : ""}`}</span>
               
               {plan.name !== "Enterprise" && (
                 <span className="text-sm text-muted-foreground"> /mo</span>
-              )}
+              )}</p>
 
-            </p>
+           
             <p className="text-muted-foreground mt-2">{plan.description}</p>
           </CardHeader>
           <CardContent className="flex flex-col flex-grow justify-between">

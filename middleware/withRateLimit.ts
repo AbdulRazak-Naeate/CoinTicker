@@ -1,10 +1,9 @@
-// /middleware/withRateLimit.ts
 import { NextRequest, NextResponse } from 'next/server';
 import { withLogger } from './logger';
 import connectDB from '@/api/v1/lib/mongodb';
 import { SubscriptionService } from '@/lib/SubscriptionService';
-/* import { sendEmail } from '@/api/v1/lib/EmailService';
- */import { APIKey } from '@/models/APIKey';
+import { APIKey } from '@/models/APIKey';
+import { sendEmail } from '@/api/v1/lib/EmailService';
 
 export function withRateLimit(
   handler: (req: NextRequest, context: unknown) => Promise<NextResponse>
@@ -36,7 +35,7 @@ export function withRateLimit(
       if (remainingCredits <= 0) {
         return NextResponse.json({ error: 'Rate limit exceeded' }, { status: 429 });
       }
-      console.log('User:',  subscriptionService.getPlanLimit(user.subscriptionPlan));/* 
+      console.log('User:',  subscriptionService.getPlanLimit(user.subscriptionPlan));
       const checkAndSendEmail = async () => {
         const balance = remainingCredits / subscriptionService.getPlanLimit(user.subscriptionPlan);
         const percentage = Math.floor(balance * 100);
@@ -44,6 +43,7 @@ export function withRateLimit(
          
          
         if (percentage <= 50 && percentage > 10) {
+          
           await sendEmail(
             user.email,
             'API Key Low Credits Warning',
@@ -90,7 +90,7 @@ export function withRateLimit(
         }
     };
     await checkAndSendEmail();
-     */
+    
     // Wrap handler with logger
     const loggedHandler = withLogger(
         async (req: NextRequest) => {
