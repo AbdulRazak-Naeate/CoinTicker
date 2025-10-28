@@ -3,6 +3,7 @@ import connectDB from '../../lib/mongodb';
 import { SubscriptionServices } from '../../lib/SubscriptionServices';
 
 
+
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   // For example, fetch data from your DB here    
   const { id } =(await params);    
@@ -61,9 +62,9 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   await connectDB();
-  const { userId, oldKey } = await request.json();
+  const { userId, oldkeyId } = await request.json();
 
-  if (!userId || !oldKey) {
+  if (!userId || !oldkeyId) {
     return Response.json(
       { error: 'User ID and current API key are required' },
       { status: 400 }
@@ -71,9 +72,10 @@ export async function PUT(request: NextRequest) {
   }
 
   try {
-    const subscriptionService = SubscriptionServices.getInstance();
-    const newKey = await subscriptionService.regenerateApiKey(userId, oldKey);
 
+    const subscriptionService = SubscriptionServices.getInstance();
+    const newKey = await subscriptionService.regenerateApiKey(userId);
+    
     return Response.json({ apiKey: newKey });
   } catch (error) {
     console.error('API key regeneration error:', error);
@@ -98,7 +100,7 @@ export async function PATCH(request: NextRequest) {
 
   try {
     const subscriptionService = SubscriptionServices.getInstance();
-    const apiKey =await subscriptionService.deactivateApiKey(userId, key);
+    const apiKey =await subscriptionService.deactivateApiKey(userId);
 
     return Response.json({apiKey: apiKey, success: true });
   } catch (error) {

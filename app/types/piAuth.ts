@@ -26,6 +26,7 @@ export interface AuthResult {
   
   export type SubscriptionPlan = 'free' | 'pro' | 'enterprise';
   export interface APIKey {
+    _id: string;
     userId: string;
     key: string;
     isActive: boolean;

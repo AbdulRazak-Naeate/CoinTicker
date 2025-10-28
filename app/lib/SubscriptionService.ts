@@ -49,34 +49,49 @@ export class SubscriptionService {
 
     return Math.max(0, this.getPlanLimit(user.subscriptionPlan) - await this.getCurrentUsage(userId));
   }
-  async getApiKey(userId: string): Promise<string | null> {
-    console.log('Fetching API key for user:', userId);
-    const key = await APIKey.findOne({ userId: new mongoose.Types.ObjectId(userId), isActive: true });
-    return key ? key.key : null;
+async getApiKey(userId: string): Promise<string | null> {
+  console.log('Fetching API key for user:', userId);
+  const key = await APIKey.findOne({ userId: new mongoose.Types.ObjectId(userId), isActive: true });
+
+  if (key) {
+    const decrypted = key.getDecryptedKey();
+    console.log("Decrypted:", decrypted);
+    if (decrypted == null) return null;
+    return decrypted.toString();
   }
-  
+  return null;
+}
+
   async createApiKey(userId: string): Promise<string> {
     const existingKey = await APIKey.findOne({ userId: new mongoose.Types.ObjectId(userId) });
 
     if (existingKey) {
       return existingKey.key;
     }
-    const key = this.generateApiKey();
-    await APIKey.create({
+    if (!process.env.ENCRYPTION_API_SECRET_KEY) {
+      throw new Error('ENCRYPTION_API_SECRET_KEY is not set in environment variables');
+    }
+    const key = this.generateApiKey(userId, process.env.ENCRYPTION_API_SECRET_KEY );
+   /*  await APIKey.create({
       key,
       userId: new mongoose.Types.ObjectId(userId),
       isActive: true
-    });
+    }); */
 
     return key;
   }
 
   async regenerateApiKey(userId: string, oldKey: string): Promise<string> {
-    const newKey = this.generateApiKey();
+    console.log("old key:", oldKey);
+    if (!process.env.ENCRYPTION_API_SECRET_KEY) {
+      throw new Error('ENCRYPTION_API_SECRET_KEY is not set in environment variables');
+    }
+    const newKey = this.generateApiKey(userId, process.env.ENCRYPTION_API_SECRET_KEY);
     await APIKey.findOneAndUpdate(
       { userId: new mongoose.Types.ObjectId(userId), key: oldKey },
       { key: newKey, lastUsed: new Date() }
     );
+    console.log('Regenerated API key for user:', newKey);
     return newKey;
   }
 
@@ -87,11 +102,17 @@ export class SubscriptionService {
     );
   }
 
-  private generateApiKey(): string {
-    const bytes = crypto.getRandomValues(new Uint8Array(32));
-    return Array.from(bytes)
+  private async generateApiKey(userId: string, key: string): Promise<string> {
+     const apiKey = new APIKey({ userId, key,isActive: true
+ });
+     await apiKey.save();
+     console.log("Saved encrypted:", apiKey.key);
+    return apiKey.key;
+  
+/*     const bytes = crypto.getRandomValues(new Uint8Array(32));
+ */     /* Array.from(bytes)
       .map(b => b.toString(16).padStart(2, '0'))
-      .join('');
+      .join(''); */
   }
 
   async getUsageStats(userId: string): Promise<{

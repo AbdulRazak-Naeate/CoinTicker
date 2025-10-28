@@ -2,27 +2,27 @@
   "response": [
     {
       "name": "AED",
-      "value": 3.67302038,
+      "value": 3.6725,
       "country": "United Arab Emirates Dirham"
     },
     {
       "name": "AFN",
-      "value": 68.76261,
+      "value": 66.38531,
       "country": "Afghan Afghani"
     },
     {
       "name": "ALL",
-      "value": 84.17615,
+      "value": 83.3977,
       "country": "Albanian Lek"
     },
     {
       "name": "AMD",
-      "value": 384.0122,
+      "value": 382.54,
       "country": "Armenian Dram"
     },
     {
       "name": "ANG",
-      "value": 1.78902046,
+      "value": 1.789,
       "country": "Netherlands Antillean Guilder"
     },
     {
@@ -32,17 +32,17 @@
     },
     {
       "name": "ARS",
-      "value": 1357.506,
+      "value": 1478,
       "country": "Argentine Peso"
     },
     {
       "name": "AUD",
-      "value": 1.54801158,
+      "value": 1.5362517,
       "country": "Australian Dollar"
     },
     {
       "name": "AWG",
-      "value": 1.80244451,
+      "value": 1.8025,
       "country": "Aruban Florin"
     },
     {
@@ -52,37 +52,37 @@
     },
     {
       "name": "BAM",
-      "value": 1.68999,
+      "value": 1.687984,
       "country": "Bosnia-Herzegovina Convertible Mark"
     },
     {
       "name": "BBD",
-      "value": 2.019208,
+      "value": 2.01431,
       "country": "Barbadian Dollar"
     },
     {
       "name": "BCH",
-      "value": 0.00178046318,
+      "value": 0.00206174047,
       "country": "Bitcoin Cash"
     },
     {
       "name": "BDT",
-      "value": 121.894806,
+      "value": 122.5381,
       "country": "Bangladeshi Taka"
     },
     {
       "name": "BGN",
-      "value": 1.69016217,
+      "value": 1.68583,
       "country": "Bulgarian Lev"
     },
     {
       "name": "BHD",
-      "value": 0.376946978,
+      "value": 0.3769603,
       "country": "Bahraini Dinar"
     },
     {
       "name": "BIF",
-      "value": 2981.36083,
+      "value": 2948.429,
       "country": "Burundian Franc"
     },
     {
@@ -92,82 +92,82 @@
     },
     {
       "name": "BND",
-      "value": 1.287636,
+      "value": 1.300181,
       "country": "Brunei Dollar"
     },
     {
       "name": "BOB",
-      "value": 6.92144027,
+      "value": 6.910539,
       "country": "Bolivian Boliviano"
     },
     {
       "name": "BRL",
-      "value": 5.49690057,
+      "value": 5.38130009,
       "country": "Brazilian Real"
     },
     {
       "name": "BSD",
-      "value": 1.000056,
+      "value": 1.000121,
       "country": "Bahamian Dollar"
     },
     {
       "name": "BTC",
-      "value": 0.00000875197685,
+      "value": 0.00000913515647,
       "country": "Bitcoin"
     },
     {
       "name": "BTG",
-      "value": 1.666821468,
+      "value": 0.787513,
       "country": "Bitcoin Gold"
     },
     {
       "name": "BWP",
-      "value": 14.2922152,
+      "value": 13.4094,
       "country": "Botswanan Pula"
     },
     {
       "name": "BZD",
-      "value": 2.00782369,
+      "value": 2.011409,
       "country": "Belize Dollar"
     },
     {
       "name": "CAD",
-      "value": 1.37853076,
+      "value": 1.39859,
       "country": "Canadian Dollar"
     },
     {
       "name": "CDF",
-      "value": 2912.03641,
+      "value": 2280.01607,
       "country": "Congolese Franc"
     },
     {
       "name": "CHF",
-      "value": 0.809665,
+      "value": 0.7967,
       "country": "Swiss Franc"
     },
     {
       "name": "CLP",
-      "value": 966.183575,
+      "value": 947.91,
       "country": "Chilean Peso"
     },
     {
       "name": "CNH",
-      "value": 7.18845247,
+      "value": 7.123795,
       "country": "Chinese Yuan (offshore)"
     },
     {
       "name": "CNY",
-      "value": 7.17875,
+      "value": 7.1265,
       "country": "Chinese Yuan"
     },
     {
       "name": "COP",
-      "value": 4098.25,
+      "value": 3897.66,
       "country": "Colombian Peso"
     },
     {
       "name": "CRC",
-      "value": 505.3075,
+      "value": 502.464,
       "country": "Costa Rican Colón"
     },
     {
@@ -177,122 +177,122 @@
     },
     {
       "name": "CUP",
-      "value": 24.00145,
+      "value": 24.00273,
       "country": "Cuban Peso"
     },
     {
       "name": "CVE",
-      "value": 95.28151,
+      "value": 95.16597,
       "country": "Cape Verdean Escudo"
     },
     {
       "name": "CZK",
-      "value": 21.2879191,
+      "value": 20.9684004,
       "country": "Czech Republic Koruna"
     },
     {
       "name": "DASH",
-      "value": 0.047,
+      "value": 0.0241,
       "country": "DASH"
     },
     {
       "name": "DJF",
-      "value": 178.0815,
+      "value": 178.089,
       "country": "Djiboutian Franc"
     },
     {
       "name": "DKK",
-      "value": 6.46132573,
+      "value": 6.43532,
       "country": "Danish Krone"
     },
     {
       "name": "DOP",
-      "value": 60.1744819,
+      "value": 63.8566,
       "country": "Dominican Peso"
     },
     {
       "name": "DZD",
-      "value": 130.149258,
+      "value": 130.468,
       "country": "Algerian Dinar"
     },
     {
       "name": "EGP",
-      "value": 48.4357904,
+      "value": 47.545,
       "country": "Egyptian Pound"
     },
     {
       "name": "EOS",
-      "value": 1.970903766,
+      "value": 3.421407,
       "country": "EOS"
     },
     {
       "name": "ETB",
-      "value": 138.624,
+      "value": 151.423,
       "country": "Ethiopian Birr"
     },
     {
       "name": "ETH",
-      "value": 0.000274073568,
+      "value": 0.00025940911,
       "country": "Ethereum"
     },
     {
       "name": "EUR",
-      "value": 0.865729659,
+      "value": 0.86157,
       "country": "Euro"
     },
     {
       "name": "FJD",
-      "value": 2.26447686,
+      "value": 2.2989,
       "country": "Fijian Dollar"
     },
     {
       "name": "GBP",
-      "value": 0.75321056,
+      "value": 0.750415,
       "country": "British Pound Sterling"
     },
     {
       "name": "GEL",
-      "value": 2.7,
+      "value": 2.71,
       "country": "Georgian Lari"
     },
     {
       "name": "GHS",
-      "value": 10.50139,
+      "value": 10.82625,
       "country": "Ghanaian Cedi"
     },
     {
       "name": "GIP",
-      "value": 0.75321056,
+      "value": 0.750415,
       "country": "Gibraltar Pound"
     },
     {
       "name": "GMD",
-      "value": 72.5,
+      "value": 71.9861,
       "country": "Gambian Dalasi"
     },
     {
       "name": "GNF",
-      "value": 8674.389,
+      "value": 8679.854,
       "country": "Guinean Franc"
     },
     {
       "name": "GTQ",
-      "value": 7.675191,
+      "value": 7.66313,
       "country": "Guatemalan Quetzal"
     },
     {
       "name": "GYD",
-      "value": 209.2329,
+      "value": 209.2018,
       "country": "Guyanaese Dollar"
     },
     {
       "name": "HKD",
-      "value": 7.84980497,
+      "value": 7.771405,
       "country": "Hong Kong Dollar"
     },
     {
       "name": "HNL",
-      "value": 26.27916,
+      "value": 26.26932,
       "country": "Honduran Lempira"
     },
     {
@@ -302,47 +302,47 @@
     },
     {
       "name": "HTG",
-      "value": 131.227982,
+      "value": 130.8633,
       "country": "Haitian Gourde"
     },
     {
       "name": "HUF",
-      "value": 345.771,
+      "value": 335.951,
       "country": "Hungarian Forint"
     },
     {
       "name": "IDR",
-      "value": 16381.7337,
+      "value": 16611.05,
       "country": "Indonesian Rupiah"
     },
     {
       "name": "ILS",
-      "value": 3.42339,
+      "value": 3.2995,
       "country": "Israeli New Sheqel"
     },
     {
       "name": "INR",
-      "value": 87.8398855,
+      "value": 87.8328646,
       "country": "Indian Rupee"
     },
     {
       "name": "IQD",
-      "value": 1310.135,
+      "value": 1310.1,
       "country": "Iraqi Dinar"
     },
     {
       "name": "IRR",
-      "value": 42125,
+      "value": 42075,
       "country": "Iranian Rial"
     },
     {
       "name": "ISK",
-      "value": 123.81,
+      "value": 122.53,
       "country": "Icelandic Króna"
     },
     {
       "name": "JMD",
-      "value": 160.0032,
+      "value": 160.4785,
       "country": "Jamaican Dollar"
     },
     {
@@ -352,12 +352,12 @@
     },
     {
       "name": "JPY",
-      "value": 147.316628,
+      "value": 152.664,
       "country": "Japanese Yen"
     },
     {
       "name": "KES",
-      "value": 129.194576,
+      "value": 129.15,
       "country": "Kenyan Shilling"
     },
     {
@@ -367,247 +367,247 @@
     },
     {
       "name": "KHR",
-      "value": 4010.11,
+      "value": 4031.364,
       "country": "Cambodian Riel"
     },
     {
       "name": "KMF",
-      "value": 425.499323,
+      "value": 424,
       "country": "Comorian Franc"
     },
     {
       "name": "KRW",
-      "value": 1389.57,
+      "value": 1440.17,
       "country": "South Korean Won"
     },
     {
       "name": "KWD",
-      "value": 0.305772153,
+      "value": 0.30659,
       "country": "Kuwaiti Dinar"
     },
     {
       "name": "KYD",
-      "value": 0.833043157,
+      "value": 0.8334592,
       "country": "Cayman Islands Dollar"
     },
     {
       "name": "KZT",
-      "value": 540.389524,
+      "value": 538.1422,
       "country": "Kazakhstani Tenge"
     },
     {
       "name": "LAK",
-      "value": 21633.7365,
+      "value": 21711.59,
       "country": "Laotian Kip"
     },
     {
       "name": "LBP",
-      "value": 89604.129,
+      "value": 89557.52,
       "country": "Lebanese Pound"
     },
     {
       "name": "LKR",
-      "value": 300.830593,
+      "value": 303.5238,
       "country": "Sri Lankan Rupee"
     },
     {
       "name": "LRD",
-      "value": 200.5314,
+      "value": 183.0178,
       "country": "Liberian Dollar"
     },
     {
       "name": "LSL",
-      "value": 18.01527,
+      "value": 17.36953,
       "country": "Lesotho Loti"
     },
     {
       "name": "LTC",
-      "value": 0.008139617028,
+      "value": 0.01068059987,
       "country": "Litecoin"
     },
     {
       "name": "LYD",
-      "value": 5.4632897,
+      "value": 5.43974,
       "country": "Libyan Dinar"
     },
     {
       "name": "MAD",
-      "value": 9.06110629,
+      "value": 9.262748,
       "country": "Moroccan Dirham"
     },
     {
       "name": "MDL",
-      "value": 17.10049,
+      "value": 16.97212,
       "country": "Moldovan Leu"
     },
     {
       "name": "MKD",
-      "value": 53.16754,
+      "value": 53.0768,
       "country": "Macedonian Denar"
     },
     {
       "name": "MMK",
-      "value": 3247.83199,
+      "value": 3247.961,
       "country": "Myanma Kyat"
     },
     {
       "name": "MOP",
-      "value": 8.086513,
+      "value": 8.005627,
       "country": "Macanese Pataca"
     },
     {
       "name": "MUR",
-      "value": 46,
+      "value": 45.53,
       "country": "Mauritian Rupee"
     },
     {
       "name": "MVR",
-      "value": 15.4,
+      "value": 15.3,
       "country": "Maldivian Rufiyaa"
     },
     {
       "name": "MWK",
-      "value": 1734.10816,
+      "value": 1734.114,
       "country": "Malawian Kwacha"
     },
     {
       "name": "MXN",
-      "value": 18.92834,
+      "value": 18.40207,
       "country": "Mexican Peso"
     },
     {
       "name": "MYR",
-      "value": 4.22899858,
+      "value": 4.229,
       "country": "Malaysian Ringgit"
     },
     {
       "name": "MZN",
-      "value": 63.9523581,
+      "value": 63.9,
       "country": "Mozambican Metical"
     },
     {
       "name": "NAD",
-      "value": 18.01573,
+      "value": 17.36953,
       "country": "Namibian Dollar"
     },
     {
       "name": "NGN",
-      "value": 1520.96922,
+      "value": 1462.48,
       "country": "Nigerian Naira"
     },
     {
       "name": "NIO",
-      "value": 36.7956304,
+      "value": 36.80113,
       "country": "Nicaraguan Córdoba"
     },
     {
       "name": "NOK",
-      "value": 10.2880129,
+      "value": 9.9867,
       "country": "Norwegian Krone"
     },
     {
       "name": "NPR",
-      "value": 140.1917,
+      "value": 140.5454,
       "country": "Nepalese Rupee"
     },
     {
       "name": "NZD",
-      "value": 1.69774963,
+      "value": 1.7398415,
       "country": "New Zealand Dollar"
     },
     {
       "name": "OMR",
-      "value": 0.384490425,
+      "value": 0.3844961,
       "country": "Omani Rial"
     },
     {
       "name": "PAB",
-      "value": 0.999633135,
+      "value": 1.000095,
       "country": "Panamanian Balboa"
     },
     {
       "name": "PEN",
-      "value": 3.58170807,
+      "value": 3.407384,
       "country": "Peruvian Nuevo Sol"
     },
     {
       "name": "PGK",
-      "value": 4.21206571,
+      "value": 4.209909,
       "country": "Papua New Guinean Kina"
     },
     {
       "name": "PHP",
-      "value": 57.6805,
+      "value": 58.6155,
       "country": "Philippine Peso"
     },
     {
       "name": "PKR",
-      "value": 283.696152,
+      "value": 283.0788,
       "country": "Pakistani Rupee"
     },
     {
       "name": "PLN",
-      "value": 3.702505,
+      "value": 3.644715,
       "country": "Polish Zloty"
     },
     {
       "name": "PYG",
-      "value": 7488.80237,
+      "value": 7073.689,
       "country": "Paraguayan Guarani"
     },
     {
       "name": "QAR",
-      "value": 3.64074842,
+      "value": 3.645332,
       "country": "Qatari Rial"
     },
     {
       "name": "RON",
-      "value": 4.394,
+      "value": 4.3792,
       "country": "Romanian Leu"
     },
     {
       "name": "RSD",
-      "value": 101.450478,
+      "value": 101.002,
       "country": "Serbian Dinar"
     },
     {
       "name": "RUB",
-      "value": 79.99931,
+      "value": 81.22293,
       "country": "Russian Ruble"
     },
     {
       "name": "RWF",
-      "value": 1446.637,
+      "value": 1452.189,
       "country": "Rwandan Franc"
     },
     {
       "name": "SAR",
-      "value": 3.751899,
+      "value": 3.7503,
       "country": "Saudi Riyal"
     },
     {
       "name": "SBD",
-      "value": 8.237372,
+      "value": 8.2305,
       "country": "Solomon Islands Dollar"
     },
     {
       "name": "SCR",
-      "value": 14.6421803,
+      "value": 13.67661,
       "country": "Seychellois Rupee"
     },
     {
       "name": "SDG",
-      "value": 600.5,
+      "value": 601.5,
       "country": "Sudanese Pound"
     },
     {
       "name": "SEK",
-      "value": 9.68537073,
+      "value": 9.392,
       "country": "Swedish Krona"
     },
     {
       "name": "SGD",
-      "value": 1.2881535,
+      "value": 1.29908,
       "country": "Singapore Dollar"
     },
     {
@@ -617,77 +617,77 @@
     },
     {
       "name": "SOS",
-      "value": 571.5002,
+      "value": 570.5704,
       "country": "Somali Shilling"
     },
     {
       "name": "SRD",
-      "value": 36.9,
+      "value": 39.6405,
       "country": "Surinamese Dollar"
     },
     {
       "name": "SVC",
-      "value": 8.750502,
+      "value": 8.750626,
       "country": "Salvadoran Colón"
     },
     {
       "name": "SZL",
-      "value": 18.01553,
+      "value": 17.36538,
       "country": "Swazi Lilangeni"
     },
     {
       "name": "THB",
-      "value": 32.375,
+      "value": 32.784,
       "country": "Thai Baht"
     },
     {
       "name": "TJS",
-      "value": 9.426343,
+      "value": 9.260803,
       "country": "Tajikistani Somoni"
     },
     {
       "name": "TMT",
-      "value": 3.51,
+      "value": 3.5036,
       "country": "Turkmenistani Manat"
     },
     {
       "name": "TND",
-      "value": 2.948702,
+      "value": 2.938049,
       "country": "Tunisian Dinar"
     },
     {
       "name": "TOP",
-      "value": 2.3421,
+      "value": 2.3414,
       "country": "Tongan Paʻanga"
     },
     {
       "name": "TRY",
-      "value": 40.6810992,
+      "value": 41.9848,
       "country": "Turkish Lira"
     },
     {
       "name": "TTD",
-      "value": 6.77868,
+      "value": 6.786975,
       "country": "Trinidad and Tobago Dollar"
     },
     {
       "name": "TWD",
-      "value": 29.9313,
+      "value": 30.8458,
       "country": "New Taiwan Dollar"
     },
     {
       "name": "TZS",
-      "value": 2534.46364,
+      "value": 2480.644,
       "country": "Tanzanian Shilling"
     },
     {
       "name": "UAH",
-      "value": 41.7694892,
+      "value": 41.90991,
       "country": "Ukrainian Hryvnia"
     },
     {
       "name": "UGX",
-      "value": 3579.097,
+      "value": 3490.239,
       "country": "Ugandan Shilling"
     },
     {
@@ -697,69 +697,69 @@
     },
     {
       "name": "UYU",
-      "value": 40.21655,
+      "value": 39.8803589,
       "country": "Uruguayan Peso"
     },
     {
       "name": "UZS",
-      "value": 12726.34,
+      "value": 12102.51,
       "country": "Uzbekistan Som"
     },
     {
       "name": "VND",
-      "value": 26190,
+      "value": 26332,
       "country": "Vietnamese Dong"
     },
     {
       "name": "XAF",
-      "value": 566.79703,
+      "value": 566.1317,
       "country": "CFA Franc BEAC"
     },
     {
       "name": "XAG",
-      "value": 0.02678430332687832,
+      "value": 0.02025451827666457,
       "country": "Silver (troy ounce)"
     },
     {
       "name": "XAU",
-      "value": 0.00029698949176930746,
+      "value": 0.0002412610716213649,
       "country": "Gold (troy ounce)"
     },
     {
       "name": "XCD",
-      "value": 2.70255,
+      "value": 2.7026,
       "country": "East Caribbean Dollar"
     },
     {
       "name": "XLM",
-      "value": 2.462243314,
+      "value": 3.189792663,
       "country": "Stellar Lumens"
     },
     {
       "name": "XOF",
-      "value": 566.7823,
+      "value": 566.134085,
       "country": "CFA Franc BCEAO"
     },
     {
       "name": "XRP",
-      "value": 0.330581116,
+      "value": 0.4165278241,
       "country": "Ripple"
     },
     {
       "name": "YER",
-      "value": 240.349487,
+      "value": 238.9,
       "country": "Yemeni Rial"
     },
     {
       "name": "ZAR",
-      "value": 17.9654,
+      "value": 17.3182484,
       "country": "South African Rand"
     },
     {
       "name": "ZMW",
-      "value": 22.92595,
+      "value": 22.1266303,
       "country": "Zambian Kwacha"
     }
   ],
-  "updatedAt": "2025-08-05T07:40:01.233Z"
+  "updatedAt": "2025-10-23T14:44:00.826Z"
 }

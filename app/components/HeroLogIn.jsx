@@ -6,8 +6,14 @@ import { loadFull } from "tsparticles";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { LoginForm } from "./login-form";
 import Image from "next/image";
+import { useTheme } from "next-themes";
 
 export default function HeroLogin() {
+  const theme  = useTheme().theme;
+   // Change particle colors based on the theme
+  const particleColor = theme === "dark" ? "#ffffff" : "#000000";
+  const linkColor = theme === "dark" ? "#ffffff" : "#000000";
+
   const particlesInit = useCallback(async (engine) => {
     await loadFull(engine);
   }, []);
@@ -23,8 +29,8 @@ export default function HeroLogin() {
         options={{
           background: { color: { value: "transparent" } },
           particles: {
-            color: { value: "#ffffff" },
-            links: { enable: true, color: "#ffffff" },
+            color: { value: particleColor },
+            links: { enable: true, color: linkColor },
             move: { enable: true, speed: 2 },
             number: { value: 50 },
             opacity: { value: 0.5 },
@@ -38,8 +44,8 @@ export default function HeroLogin() {
       <div className="relative z-10 flex flex-col items-center justify-center w-full p-20">
         <div className="flex justify-center gap-2 md:justify-start">
           <a href="#" className="flex items-center gap-2 font-medium">
-            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <Image src="/favicon.ico" alt="Logo" width={20} height={20} />
+            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-primary-foreground" style={{ backgroundColor: "#ffffff" }}>
+              <Image style={{ objectFit: "contain", backgroundColor: "#ffffff" }} src="/favicon.ico" alt="Logo" width={20} height={20} />
             </div>
             CoinTicker Inc.
            </a>

@@ -16,7 +16,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
   try {
     const subscriptionService = SubscriptionServices.getInstance();
-    const apiKey = await subscriptionService.regenerateApiKey(userId, key);
+    const apiKey = await subscriptionService.regenerateApiKey(userId);
 
     return Response.json({ apiKey });
   } catch (error) {

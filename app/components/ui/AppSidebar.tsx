@@ -8,12 +8,13 @@ import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { logoutFromServer } from "@/store/piAuthSlice";
+import { useIsMobile } from "hooks/use-mobile";
     
     
 const AppSidebar = () => {
   const router = useRouter();
   const { state, toggleSidebar} = useSidebar();
-
+  const isMobile = useIsMobile();
     const dispatch = useAppDispatch();
   
 const handleLogout = () => {
@@ -36,7 +37,8 @@ const handleLogout = () => {
     ]);
     
     const handleNavigation = (url: string) => {
-      toggleSidebar(); // Close the sidebar
+      // Close the sidebar
+      if (isMobile) toggleSidebar();
       router.push(url);
     };
   

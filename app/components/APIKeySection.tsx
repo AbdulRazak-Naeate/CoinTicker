@@ -6,7 +6,7 @@ import APIGuideTabs from "./APIGuideTabs"
 import UsageCard from "./UsageCard"
 import { useEffect, useState } from "react"
 import { useAppDispatch, useAppSelector } from "../store/hooks"
-import { activateApiKey, createApiKey, regenerateApiKey } from "../store/piAuthSlice"
+import { activateApiKey, createApiKey, deactivateApiKey, regenerateApiKey } from "../store/piAuthSlice"
 import { toast } from "sonner"
 import { APIKey } from "../types/piAuth"
 import { cn } from "../lib/utils"
@@ -24,20 +24,22 @@ const APIKeySection = () => {
       /* const res = await axiosClient.post("/api/auth/keys",{userId:user?.userId})
       c
       const data = await res.data */
-     if (user && user.email) {
-          if(user._id) {
-             console.log("User ID:", user._id);
+      console.log("User info:", user);
+     if (user /* && user.email */) {
+          if(user.userId) {
+             console.log("User ID:", user.userId);
              
-             dispatch(createApiKey( user._id.toString() /**/))
+             dispatch(createApiKey( user.userId.toString()))
           }
       }else{
         toast("Error",{description: "Update email and try again." })
         return
       }
+        console.log("API Key from state:", apikey);
+       if(!loading && apikey) {
+        setApiKey(apikey)
 
-       if(!loading && apikey) setApiKey(apikey)
-
-      toast( "API Key created",{description: "You can now use this key in your requests." })
+      toast( "API Key created",{description: "You can now use this key in your requests." })}
     } catch {
       toast("Error",{description: "Failed to create API key." })
     } finally {
@@ -49,7 +51,7 @@ const APIKeySection = () => {
     if (!apiKey) return
     //setLoading(true)
     try {
-      dispatch(regenerateApiKey({ userId: user?.userId ? user?.userId.toString() : '', oldKey: apiKey.key }))
+      dispatch(regenerateApiKey({ userId: user?.userId ? user?.userId.toString() : '', oldkeyId: apiKey._id }))
       
       toast("Success", {
         description: "Regenerate new API key,remember to copy the new key and replace in your app."
@@ -80,7 +82,7 @@ const APIKeySection = () => {
     toast( "API Key activated")
   }
   }
-  /* const handleDeactivateKey = async () => {
+   const handleDeactivateKey = async () => {
       
     try {
       if (!apiKey) return
@@ -96,7 +98,7 @@ const APIKeySection = () => {
     } finally {
       //setLoading(false)
     }
-  } */
+  } 
 
   const handleCopy = () => {
     if (!apiKey) return
@@ -173,12 +175,12 @@ const APIKeySection = () => {
             <>
             {apiKey.isActive ? (
               <>
-                <Button onClick={handleRegenerateKey} variant="secondary" disabled={loading}>
+                <Button onClick={()=>{handleRegenerateKey()}} variant="secondary" disabled={loading}>
                   <RefreshCcw className="w-4 h-4 mr-1" /> Regenerate
                 </Button>
-                {/* <Button onClick={handleDeactivateKey} variant="destructive" disabled={loading}>
+                <Button onClick={()=>{handleDeactivateKey()}} variant="destructive" disabled={loading}>
                   <ShieldOff className="w-4 h-4 mr-1" /> Deactivate
-                </Button> */}
+                </Button>
               </>
             ) : (
               <Button onClick={handleActivateKey} disabled={loading}>

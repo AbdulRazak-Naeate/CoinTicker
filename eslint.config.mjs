@@ -9,8 +9,12 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
-const eslintConfig = [
+const eslintConfig = {
   ...compat.extends("next/core-web-vitals", "next/typescript"),
-];
+  rules: {
+    // Custom rules can be added here
+   '@typescript-eslint/no-require-imports': 'off',
+  },
+};
 
 export default eslintConfig;

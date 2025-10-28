@@ -4,8 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { DropdownMenu, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { DropdownMenuContent, DropdownMenuItem } from "@radix-ui/react-dropdown-menu";
+import { useRouter } from "next/navigation";
     const items = [
-        { name: "Dashboard",url: "/dashboard", icon: Home },
+        { name: "Dashboard",url: `${process.env.NEXT_PUBLIC_CHAINTICKER_API_URL}/dashboard`, icon: Home },
          {name :"Plan Upgrade", url: "/plan", icon: CalendarClock},
          {name :"API", url: "/apikey", icon: Webhook },
        /*  { name: "Settings",url: "/settings", icon: Settings }, */
@@ -14,7 +15,10 @@ import { DropdownMenuContent, DropdownMenuItem } from "@radix-ui/react-dropdown-
        /*  { name: "Logout",url: "/logout", icon: LogOut }, */
     ];
 const AppSidebar = () => {
-
+    const router = useRouter();/* 
+    setTimeout(() => {
+        router.push('/dashboard');
+      }, 1000); */
     return (
         <Sidebar collapsible="icon">
             <SidebarHeader className="py-4">

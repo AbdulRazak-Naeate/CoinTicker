@@ -1,9 +1,8 @@
 
 import mongoose from 'mongoose';
 
-import type { APIKey as APIKeyType } from '@/types/piAuth';
 import { IUser, SubscriptionPlan, User } from '@/models/User';
-import { APIKey } from '@/models/APIKey';
+import { APIKey, IAPIKey } from '@/models/APIKey';
 import { Usage } from '@/models/Usage';
 export const revalidate = 0; // this is the new line added
 
@@ -28,7 +27,21 @@ export class SubscriptionServices {
     };
     return limits[plan.toLocaleLowerCase() as SubscriptionPlan];
   }
-
+  
+  async resetsubscriptionUsage(): Promise<void> {
+      await User.find().then(userDoc => {
+      if (!userDoc) throw new Error('User not found');
+      for(const user of userDoc){
+       if (user.subscriptionPlan === 'free' && new Date(user.createdAt).getDate() === new Date().getDate()) {
+        Usage.deleteMany({
+         userId: new mongoose.Types.ObjectId(user._id.toString())
+       });
+     console.log(`✅ Reset usage for user ${user._id}, plan ${user.subscriptionPlan}`);
+      }
+     }
+  });
+    
+  }
 
   async upgradePlan(userId: string, newPlan: SubscriptionPlan): Promise<void> {
     await User.findByIdAndUpdate(userId, { subscriptionPlan: newPlan });
@@ -50,33 +63,16 @@ export class SubscriptionServices {
     return Math.max(0, this.getPlanLimit(user.subscriptionPlan) - await this.getUsageStats(userId).then((usage) => usage.total));
   }
 
-  async createApiKey(userId: string): Promise<string> {
-    const key = this.generateApiKey();
-    const existingKey = await APIKey.findOne({ userId: new mongoose.Types.ObjectId(userId)});
-    console.log(existingKey)
-
-    if (existingKey) return existingKey;
-
-   const apikey = await APIKey.create({
-      key:key,
-      userId: new mongoose.Types.ObjectId(userId),
-      isActive: true,
-      forceUpdate: this.generateRandValue(), // 👈 Dummy field to force write (optional)
-    });
-    return apikey;
+  async createApiKey(userId: string): Promise<IAPIKey> {
+   const { doc, plainKey } = await APIKey.generateKey(userId);
+   console.log("Show user this key once:", plainKey);
+   return doc;
   }
 
-  async regenerateApiKey(userId: string, oldKey: string): Promise<string> {
-    console.log(userId, oldKey)
-    const newKey = this.generateApiKey();
-    const apiKey = await APIKey.findOneAndUpdate(
-      { userId: new mongoose.Types.ObjectId(userId), key: oldKey },
-      {$set: { key: newKey, lastUsed: new Date() } },
-      { new: true }
-    );
-    if (!apiKey) throw new Error('API key not found');
-    console.log(apiKey)
-    return apiKey ;
+  async regenerateApiKey(userId: string): Promise<IAPIKey> {
+   const { doc, plainKey } = await APIKey.generateKey(userId);
+   console.log("Show user this key once:", plainKey);
+   return doc;
   }
   async getApiKey(userId: string): Promise<string> {
     const apiKey = await APIKey.findOne({ userId: new mongoose.Types.ObjectId(userId) });
@@ -84,27 +80,23 @@ export class SubscriptionServices {
     return apiKey.key;
   }
   
-async activateApikey(userId: string, key: string): Promise<APIKeyType> {
-  const updated = await APIKey.findOneAndUpdate(
-    { userId: new mongoose.Types.ObjectId(userId), key },
-    {
-      $set: {
-        isActive: true,
-        lastUsed: new Date(), // ✅ Date is always new
-        forceUpdate: this.generateRandValue(), // 👈 Dummy field to force write (optional)
-      },
-    },
-    { new: true }
-  );
+async activateApikey(userId: string): Promise<IAPIKey> {
+ 
 
-  if (!updated) throw new Error("API key not found");
-  return updated;
+  const activatedKey = await APIKey.activateApikey(userId);
+  console.log("✅ Key reactivated:", activatedKey._id);
+  return activatedKey;
 }
 
 
 
-  async deactivateApiKey(userId: string, key: string): Promise<APIKeyType> {
-     const apikey = await APIKey.findOneAndUpdate(
+  async deactivateApiKey(userId: string): Promise<IAPIKey> {
+
+    
+  const deactivatedKey = await APIKey.deactivateApikey(userId);
+  console.log("✅ Key deactivated:", deactivatedKey._id);
+  return deactivatedKey;
+     /* const apikey = await APIKey.findOneAndUpdate(
       { userId: new mongoose.Types.ObjectId(userId),key: key },
       { $set: { isActive: false,  forceUpdate: this.generateRandValue(), // 👈 Dummy field to force write (optional)
  }},{
@@ -116,17 +108,24 @@ async activateApikey(userId: string, key: string): Promise<APIKeyType> {
 
   // 👇 Optional but safe: re-fetch to guarantee latest
   const freshapikey = await APIKey.findById(apikey._id);
-      return freshapikey as APIKeyType;
+      return freshapikey ; */
    
   }
 
  
 
-  private generateApiKey(): string {
-    const bytes = crypto.getRandomValues(new Uint8Array(32));
+  private async generateApiKey(userId: string, key: string): Promise<string> {
+       const apiKey = new APIKey({ userId, key,isActive: true
+     });
+         await apiKey.save();
+         console.log("Saved encrypted:", apiKey.key);
+        return apiKey.key;
+
+   /*  const bytes = crypto.getRandomValues(new Uint8Array(32));
+    
     return Array.from(bytes)
       .map(b => b.toString(16).padStart(2, '0'))
-      .join('');
+      .join(''); */
   }
 
    private generateRandValue(): string {
@@ -165,13 +164,12 @@ async activateApikey(userId: string, key: string): Promise<APIKeyType> {
         const userDoc = await User.findById(userId);
         if (!userDoc) throw new Error('User not found');
         const user = userDoc.toObject() as IUser;
-        console.log(user.subscriptionPlan)
-    console.log('Usage stats:', {
+   /*  console.log('Usage stats:', {
       today: todayCount,
       thisMonth: monthCount,
       total: totalCount,
       remainingMonthCredits:  this.getPlanLimit(user.subscriptionPlan) - monthCount
-    });
+    }); */
     
     return {
       today: todayCount,

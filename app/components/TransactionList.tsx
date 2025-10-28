@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { Card, CardContent, CardFooter, CardTitle } from './ui/card'
 import { axiosClient } from '../lib/axiosClient';
+import { toast } from "sonner"
+import { CopyIcon } from 'lucide-react';
 // Remove incorrect import
 
 
@@ -22,7 +24,6 @@ const TransactionList = ({ user}: { user: string }) => {
 
      const [transactions, setTransactions] = useState<Transaction[]>([]);
    const [isLoadTransactions, setLoadTransactions] = useState(false);
-
 
     useEffect(() => {
       console.log('Fetching transactions for user:', user);
@@ -51,10 +52,27 @@ const TransactionList = ({ user}: { user: string }) => {
             <Card key={transaction?._id} className='flex-row items-center justify-between gap-4 p-4'>
               <CardContent className='flex-1 p-0'>
                 <CardTitle className='text-sm font-medium'>{transaction.plan}</CardTitle>
-              <div className='flex items-center justify-between mt-2'>
-                <div className='text-sm'>π{transaction.amount}</div>
-                <div className='text-sm text-muted-foreground'>{truncate(transaction.txid, 20)}</div>
-                <div className='text-sm'>{new Date(transaction.createdAt).toLocaleDateString()}</div>
+              <div className='flex flex-start flex-wrap items-center justify-between mt-2 md:flex-nowrap md:items-start'>
+                <div className='text-sm flex-shrink-0'>π{transaction.amount}</div>
+                <div className="text-sm text-muted-foreground flex items-center gap-2">
+  <span className="hidden md:block">
+    {truncate(transaction.txid, 30)}
+  </span>
+  <span className="md:hidden">
+    {truncate(transaction.txid, 10)}
+  </span>
+  <button
+    className="text-muted-foreground hover:text-primary focus-visible:ring-ring focus-visible:ring-2 focus:outline-none"
+    onClick={() => {
+      navigator.clipboard.writeText(transaction.txid);
+      toast.success("Transaction ID copied to clipboard!");
+    }}
+  >
+    <CopyIcon className="inline-block w-4 h-4" />
+  </button>
+</div>
+
+                <div className='text-sm flex-shrink-0'>{new Date(transaction.createdAt).toLocaleDateString()}</div>
               </div>
          </CardContent>
             <CardFooter className='p-0'>{/* new Date(transaction.createdAt).toLocaleDateString() */}</CardFooter>

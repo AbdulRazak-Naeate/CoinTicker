@@ -41,6 +41,10 @@ interface AuthLayoutProps {
           <HeroLogin />
         </main>
     );
+  }else {
+    /* if (window.location.pathname !=='/dashboard'){
+       router.push(`${process.env.NEXT_PUBLIC_CHAINTICKER_API_URL}/dashboard`)
+    } */
   }
 
 

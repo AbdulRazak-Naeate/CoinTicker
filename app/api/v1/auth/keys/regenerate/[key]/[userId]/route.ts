@@ -19,7 +19,6 @@ import { NextRequest } from "next/server";
   try {
     const subscriptionService = SubscriptionService.getInstance();
     const apiKey = await subscriptionService.regenerateApiKey(userId, key);
-
     return Response.json({ apiKey });
   } catch (error) {
     console.error('API key regeneration error:', error);

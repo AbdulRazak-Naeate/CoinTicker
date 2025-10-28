@@ -3,6 +3,7 @@ import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import { APIKey, AuthResult } from '../types/piAuth';
 import { axiosClient, axiosPiClient, config } from '../lib/axiosClient';
 import { IUser } from '../models/User';
+import { decrypt } from '@/lib/cryptoUtils';
 
 interface PiAuthState {
   authResult: AuthResult | null;
@@ -82,10 +83,16 @@ export const createApiKey = createAsyncThunk<
   'piAuth/apiKey/create',
   async (userId, { rejectWithValue }) => {
     try {
+      console.log("Creating API key for userId:", userId);
       const response = await axiosClient.post('/api/v1/auth/keys', { userId });
+      // If the API returns the APIKey object directly, use it as is
+      // If you need to decrypt, ensure the result matches the APIKey type
+      const apiKey: APIKey = response.data.apiKey;
+      console.log("API key creation response:", apiKey);
+      // Return the full APIKey object, but replace the key with the decrypted value
       return {
-        apikey: response.data.apiKey,
-        userId: response.data.apiKey.userId,
+        apikey: { ...apiKey, key: decrypt(apiKey.key).toString() },
+        userId: apiKey.userId,
       };
     } catch (error: any) {
       return rejectWithValue(error.message || 'API key creation failed');
@@ -96,7 +103,7 @@ export const createApiKey = createAsyncThunk<
 // Regenerate API key
 interface RegenerateApiKeyArgs {
   userId: string;
-  oldKey: string;
+  oldkeyId: string;
 }
 
 export const regenerateApiKey = createAsyncThunk<
@@ -105,11 +112,12 @@ export const regenerateApiKey = createAsyncThunk<
   { rejectValue: string }
 >(
   'piAuth/apiKey/regenerate',
-  async ({ userId, oldKey }, { rejectWithValue }) => {
+  async ({ userId, oldkeyId }, { rejectWithValue }) => {
     try {
-      const response = await axiosClient.put('/api/v1/auth/keys', { userId, oldKey });
+      const response = await axiosClient.put('/api/v1/auth/keys', { userId, oldkeyId });
+      console.log(response);
       return {
-        apikey: response.data.apiKey,
+        apikey: { ...response.data.apiKey, key: decrypt(response.data.apiKey.key).toString() },
         userId: response.data.apiKey.userId,
       };
     } catch (error: any) {
@@ -134,7 +142,7 @@ export const deactivateApiKey = createAsyncThunk<
     try {
       const response = await axiosClient.patch('/api/v1/auth/keys', { userId, key });
       return {
-        apikey: response.data.apiKey,
+        apikey:  { ...response.data.apiKey, key: decrypt(response.data.apiKey.key).toString() },
         userId: response.data.apiKey.userId,
       };
     } catch (error: any) {
@@ -153,7 +161,7 @@ export const activateApiKey = createAsyncThunk<
     try {
       const response = await axiosClient.patch('/api/v1/auth/keys/activate', { userId, key });
       return {
-        apikey: response.data.apiKey,
+        apikey: { ...response.data.apiKey, key: decrypt(response.data.apiKey.key).toString() },
         userId: response.data.apiKey.userId,
       };
     } catch (error: any) {
@@ -255,7 +263,7 @@ export const authenticateWithPi = createAsyncThunk<
       }
     }
 
-    const result = { authResult, user, apikey };
+    const result = { authResult, user, apikey: apikey ? { ...apikey, key: decrypt(apikey.key).toString() } : null };
 
     if (typeof window !== 'undefined') {
       localStorage.setItem('piAuth', JSON.stringify(result));

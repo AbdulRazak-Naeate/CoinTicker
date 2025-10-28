@@ -2,8 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { withLogger } from './logger';
 import connectDB from '@/api/v1/lib/mongodb';
 import { SubscriptionService } from '@/lib/SubscriptionService';
-import { APIKey } from '@/models/APIKey';
+import { APIKey, fingerprintApiKey } from '@/models/APIKey';
 import { sendEmail } from '@/api/v1/lib/EmailService';
+import { User } from '@/models/User';
+import mongoose from 'mongoose';
+
 
 export function withRateLimit(
   handler: (req: NextRequest, context: unknown) => Promise<NextResponse>
@@ -12,19 +15,32 @@ export function withRateLimit(
     await connectDB();
         const { searchParams } = new URL(req.url);
 
-      const apiKey = searchParams.get('key'); // getAoumt of product/service in fiat/stable coin
+      const apiKey = searchParams.get('key'); 
 
     //const apiKey = req.headers.get('x-api-key');
     if (!apiKey) {
       return NextResponse.json({ error: 'API key required' }, { status: 401 });
     }
-
-    const keyDoc = await APIKey.findOne({ key: apiKey, isActive: true }).populate('userId');
-    if (!keyDoc) {
-      return NextResponse.json({ error: 'Invalid API key' }, { status: 401 });
+  interface APIKeyDocument extends mongoose.Document {
+    _id: mongoose.Types.ObjectId;
+    userId: mongoose.Types.ObjectId;
+    key: string;
+    isActive: boolean;
+  }
+   let keyDoc;
+    // Deterministic fingerprint for DB lookup (HMAC)
+    const keyFingerprint = fingerprintApiKey(apiKey);
+    if(apiKey.startsWith('admin')) {
+       keyDoc = await APIKey.findOne({ key: apiKey, isActive: true }).populate('userId') as APIKeyDocument;
+    } else {
+       keyDoc = await APIKey.findOne({ keyFingerprint: keyFingerprint, isActive: true }).populate('userId') as APIKeyDocument;
     }
 
-    const user = keyDoc.userId;
+      if (!keyDoc) {
+        return NextResponse.json({ error: 'Invalid API key' }, { status: 401 });
+      }
+  
+      const user = await User.findById(keyDoc.userId);
     const subscriptionService = SubscriptionService.getInstance();
 
     try {
@@ -35,7 +51,7 @@ export function withRateLimit(
       if (remainingCredits <= 0) {
         return NextResponse.json({ error: 'Rate limit exceeded' }, { status: 429 });
       }
-      console.log('User:',  subscriptionService.getPlanLimit(user.subscriptionPlan));
+
       const checkAndSendEmail = async () => {
         const balance = remainingCredits / subscriptionService.getPlanLimit(user.subscriptionPlan);
         const percentage = Math.floor(balance * 100);

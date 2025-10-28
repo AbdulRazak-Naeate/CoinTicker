@@ -110,7 +110,7 @@ export async function POST(request: NextRequest) {
       sameSite: "none",
     });
 
-    response.cookies.set("api_key", apiKey, {
+    response.cookies.set("api_key", apiKey.key, {
       httpOnly: true,
       secure: true/* process.env.NODE_ENV === "production" */,
       path: "/",    

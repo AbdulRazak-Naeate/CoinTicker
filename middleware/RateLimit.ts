@@ -5,6 +5,7 @@ import connectDB from '@/api/v1/lib/mongodb';
 import { APIKey } from '@/models/APIKey';
 import { SubscriptionService } from '@/lib/SubscriptionService';
 import { Usage } from '@/models/Usage';
+import { User } from '@/models/User';
 
 
 export async function RateLimitMiddleware(request: NextRequest) {
@@ -21,7 +22,8 @@ export async function RateLimitMiddleware(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid API key' }, { status: 401 });
   }
 
-  const user = keyDoc.userId;
+  const user = await User.findById(keyDoc.userId);
+
   const subscriptionService = SubscriptionService.getInstance();
   
 

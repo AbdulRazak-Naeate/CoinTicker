@@ -50,7 +50,7 @@ export default function ApiLandingPage() {
           {user && (
             
           <Button size="lg"
-            onClick={() =>{ router.push("/dashboard")}}
+            onClick={() =>{ router.push(`${process.env.NEXT_PUBLIC_CHAINTICKER_API_URL}/dashboard`)}}
           >
             Go to Dashboard
           </Button>

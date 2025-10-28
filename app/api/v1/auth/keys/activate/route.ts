@@ -16,7 +16,7 @@ export async function PATCH(request: NextRequest) {
 
   try {
     const subscriptionService = SubscriptionServices.getInstance();
-    const apiKey = await subscriptionService.activateApikey(userId, key);
+    const apiKey = await subscriptionService.activateApikey(userId);
     return Response.json({apiKey: apiKey, success: true });
   } catch (error) {
     console.error('API key deactivation error:', error);

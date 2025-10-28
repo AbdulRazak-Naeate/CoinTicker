@@ -14,7 +14,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getPiTicker = getPiTicker;
 const axios_1 = __importDefault(require("axios"));
-function getPiTicker(apiKey_1, currency_1, amount_1) {
+
+function getPiTicker() {
     return __awaiter(this, arguments, void 0, function* (apiKey, currency, amount, baseUrl = 'http://localhost:3000') {
         try {
             const response = yield axios_1.default.get(`${baseUrl}/api/ticker`, {

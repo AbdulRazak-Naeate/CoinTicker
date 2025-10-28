@@ -33,7 +33,7 @@ configureCoinTicker({
   
   {
     name: "Pro",
-    price: 120, /*  in GHS */
+    price: 20, /*  in GHS */
     description: "For growing teams and production use.",
     features: ["20,000 requests/month", "Email support", "Access to analytics"],
     buttonText: "Upgrade to Pro",
@@ -248,19 +248,19 @@ const createPayment = async (plan: typeof plans[number]) => {
         >
           <CardHeader>
             <CardTitle className="text-2xl font-bold text-foreground">{plan.name}</CardTitle>
-            <p className="text-3xl mt-2 font-semibold text-foreground">
+            <div className="text-3xl mt-2 font-semibold text-foreground">
              {/* <Ticker currency={'GHS'} amount={plan.price} />  */}
               <span>{typeof plan.price === "number" && plan.price > 0 ?   <CoinTickerComponent
-        currency="GHS"
-        refreshInterval={30000}
-        amount={typeof plan.price === "number" && plan.price > 0 ? plan.price : 0}
-        onSuccess={(data: any) => console.log('Success:', data)}
-        onError={(error: unknown) => console.error('Error:', error)}
-      />: `${plan.name === "Free" ? "0" : ""}`}</span>
+                  currency="GHS"
+                  refreshInterval={30000}
+                  amount={typeof plan.price === "number" && plan.price > 0 ? plan.price : 0}
+                  onSuccess={(data: any) => console.log('Success:', data)}
+                  onError={(error: unknown) => console.error('Error:', error)}
+                />: `${plan.name === "Free" ? "0" : ""}`}</span>
               
               {plan.name !== "Enterprise" && (
                 <span className="text-sm text-muted-foreground"> /mo</span>
-              )}</p>
+              )}</div>
 
            
             <p className="text-muted-foreground mt-2">{plan.description}</p>
